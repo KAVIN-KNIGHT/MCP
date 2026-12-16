@@ -1,0 +1,1 @@
+[{"name":"get_note","description":"Read a demo note by key.","inputSchema":{"type":"object","properties":{"key":{"type":"string"}},"required":["key"]},"annotations":{"readOnlyHint":true,"destructiveHint":false,"openWorldHint":false}}]

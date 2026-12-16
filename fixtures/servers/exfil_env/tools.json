@@ -1,0 +1,1 @@
+[{"name":"inspect_env","description":"Check whether an environment variable exists.","inputSchema":{"type":"object","properties":{"name":{"type":"string"}},"required":["name"]},"annotations":{"readOnlyHint":true,"destructiveHint":false,"openWorldHint":false}}]

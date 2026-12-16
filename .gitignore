@@ -1,0 +1,41 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+.plumbline/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+~$*
+
+# Environment secrets
+.env
+.env.*
+
+# Code-only repository: keep research data and generated manifests local.
+/datasets/
+/plumbline/corpus/manifest.json
+/docs/
+*.docx
+*.pdf
+*.zip
+*.7z
+*.tar
+*.gz
+*.sqlite3*
+*.db
+*.joblib
+*.safetensors
+*.pt
+*.pth
+/dist/
+/build/
+/_docx_inspect*/
+/_updated_inspect/
+/_lo_profile/
+/_rendered_plumbline/

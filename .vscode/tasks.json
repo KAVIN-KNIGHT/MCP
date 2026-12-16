@@ -1,0 +1,15 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Plumbline: Run dashboard",
+			"type": "shell",
+			"command": "${workspaceFolder}\\.venv\\Scripts\\plumbline.exe",
+			"args": [
+				"dashboard"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

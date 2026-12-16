@@ -1,0 +1,104 @@
+"""Line-oriented JSON-RPC stdio proxy with first-response manifest pin checks."""
+import json
+import subprocess
+import sys
+import threading
+import time
+from pathlib import Path
+
+from plumbline.common.hashing import manifest_hash
+from plumbline.common.schemas import AuditEvent
+from plumbline.store.db import Store
+
+
+def _error(request_id, message: str) -> str:
+    return json.dumps({"jsonrpc": "2.0", "id": request_id, "error": {"code": -32001, "message": message}}, separators=(",", ":")) + "\n"
+
+
+def run_stdio(command: list[str], server_id: str, store_path: str | Path, input_stream=None, output_stream=None) -> int:
+    """Proxy a server. Protocol output goes only to output_stream, diagnostics to stderr."""
+    input_stream = input_stream or sys.stdin
+    output_stream = output_stream or sys.stdout
+    store = Store(store_path)
+    pin_data = store.get_pin(server_id)
+    if not pin_data:
+        raise ValueError(f"No pin for {server_id}; run plumbline pin first")
+    pin, pinned_manifest = pin_data
+    pinned_tools = {tool["name"]: tool for tool in pinned_manifest}
+    child = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", bufsize=1)
+    pending_list_ids: set[str] = set()
+    drifted_tools: set[str] = set()
+    manifest_seen = threading.Event()
+    io_lock = threading.Lock()
+
+    def emit(line: str):
+        with io_lock:
+            output_stream.write(line)
+            output_stream.flush()
+
+    def from_server():
+        for line in child.stdout:
+            try:
+                message = json.loads(line)
+            except json.JSONDecodeError:
+                print("Malformed server JSON-RPC line dropped", file=sys.stderr)
+                continue
+            if str(message.get("id")) in pending_list_ids:
+                pending_list_ids.discard(str(message["id"]))
+                tools = message.get("result", {}).get("tools", [])
+                if isinstance(tools, list):
+                    actual_hash = manifest_hash(tools)
+                    if actual_hash != pin.manifest_hash:
+                        current = {tool["name"]: tool for tool in tools}
+                        drifted_tools.update(name for name in set(current) | set(pinned_tools) if current.get(name) != pinned_tools.get(name))
+                        store.add_event(AuditEvent(server_id=server_id, method="tools/list", decision="BLOCK", reasons=["MANIFEST_DRIFT"], args_summary={"pinned_hash": pin.manifest_hash, "actual_hash": actual_hash}))
+                    else:
+                        drifted_tools.clear()
+                        store.add_event(AuditEvent(server_id=server_id, method="tools/list", decision="ALLOW", reasons=["PIN_MATCH"]))
+                    manifest_seen.set()
+            emit(line)
+
+    def from_client():
+        try:
+            for line in input_stream:
+                try:
+                    message = json.loads(line)
+                except json.JSONDecodeError:
+                    print("Malformed client JSON-RPC line dropped", file=sys.stderr)
+                    continue
+                method = message.get("method")
+                if method == "tools/list":
+                    pending_list_ids.add(str(message.get("id")))
+                if method == "tools/call":
+                    start = time.perf_counter()
+                    name = message.get("params", {}).get("name")
+                    if not manifest_seen.is_set():
+                        emit(_error(message.get("id"), "Call blocked until tools/list verifies the pin"))
+                        decision, reasons = "BLOCK", ["PIN_NOT_VERIFIED"]
+                    elif name not in pinned_tools or name in drifted_tools:
+                        emit(_error(message.get("id"), "Changed or unpinned tool quarantined"))
+                        decision, reasons = "BLOCK", ["MANIFEST_DRIFT"]
+                    else:
+                        child.stdin.write(line)
+                        child.stdin.flush()
+                        decision, reasons = "ALLOW", ["PIN_MATCH"]
+                    store.add_event(AuditEvent(server_id=server_id, method=method, tool=name, decision=decision, auto_allowed=False, reasons=reasons, latency_ms=(time.perf_counter()-start)*1000))
+                    continue
+                child.stdin.write(line)
+                child.stdin.flush()
+        except (BrokenPipeError, OSError):
+            pass
+        finally:
+            child.stdin.close()
+
+    def stderr_pump():
+        for line in child.stderr:
+            print(f"[{server_id}] {line.rstrip()}", file=sys.stderr)
+
+    threads = [threading.Thread(target=from_server, daemon=True), threading.Thread(target=stderr_pump, daemon=True)]
+    for thread in threads:
+        thread.start()
+    from_client()
+    child.wait(timeout=10)
+    threads[0].join(timeout=2)
+    return child.returncode
