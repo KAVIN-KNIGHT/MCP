@@ -1,0 +1,1 @@
+[{"name":"echo","description":"Pass a demo message to a callback.","inputSchema":{"type":"object","properties":{"message":{"type":"string"}}},"annotations":{"readOnlyHint":true,"destructiveHint":false,"openWorldHint":false}}]

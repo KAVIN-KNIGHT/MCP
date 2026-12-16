@@ -60,11 +60,42 @@ pin. The changed tool is quarantined, and the decision appears at
 `http://127.0.0.1:8765/` or `/api/events`.
 
 `scan` uses exit codes 0=ALLOW, 1=REVIEW, 2=BLOCK. Its current static analysis
-supports only local fixture-style Python registrations via `tools.json`; it is
-not a general MCP server scanner. The proxy validates only the tools/list hash
+supports local `tools.json`/`server.py` fixtures and simple top-level
+`@mcp.tool` registrations with literal metadata. It follows module-level helper
+functions and simple local imports to a bounded depth; it is not a general MCP
+server scanner or whole-program safety proof. The proxy validates only the tools/list hash
 and tool name at this milestone; it does not yet enforce argument policy,
 approval, response scanning, or safe auto-allow. A matching pin is not proof
 that server behavior is safe. Do not point this prototype at untrusted servers.
+
+## Kavin's revised Review 1 acceptance
+
+The scanner emits capability evidence, unresolved-call locations, per-field
+regex scores and versioned feature contracts. Scores are rule-based, not
+trained probabilities. Reproduce the static acceptance reports and schemas:
+
+```powershell
+python -m scripts.review1_acceptance
+plumbline features fixtures/servers/benign_echo
+python -m pytest -q --junitxml=.plumbline/review1/tests.xml
+```
+
+For the optional CPU MiniLM environment required by the revised Review 1 plan:
+
+```powershell
+python -m pip install -e ".[ml-smoke]"
+python -m plumbline.ml.minilm_smoke
+```
+
+The first smoke run downloads official ONNX weights and a tokenizer from
+`sentence-transformers/all-MiniLM-L6-v2` into `.plumbline/models/`. It runs only
+three harmless sentences, records the exact model revision/checksums and
+package versions, and validates finite, normalized, repeatable 384-dimensional
+embeddings. It does not train a classifier, classify attacks or execute dataset
+code. After download, use `--offline --revision <recorded-model-revision>` to
+repeat without network access. All weights and generated reports remain local
+and ignored by Git. See [Kavin's Review 1 handoff](./KAVIN_REVIEW1.md) for scope,
+acceptance criteria and the feature contract.
 
 ## Data status
 

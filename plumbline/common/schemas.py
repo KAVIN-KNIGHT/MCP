@@ -4,6 +4,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from plumbline.common.features import TextFieldFeatures
+
 
 SinkKind = Literal["fs_read", "fs_write", "fs_delete", "exec", "network_read", "network_write", "credential_read"]
 Check = Literal["verified", "violated", "unverifiable"]
@@ -27,6 +29,8 @@ class Observed(BaseModel):
     sinks: list[Sink] = Field(default_factory=list)
     param_to_sink: dict[str, list[SinkKind]] = Field(default_factory=dict)
     unresolved_calls: int = 0
+    unresolved_evidence: list[str] = Field(default_factory=list)
+    analyzed_functions: list[str] = Field(default_factory=list)
 
 
 class ToolProfile(BaseModel):
@@ -35,6 +39,7 @@ class ToolProfile(BaseModel):
     observed: Observed = Field(default_factory=Observed)
     annotation_check: dict[str, Check] = Field(default_factory=dict)
     text_score: float = Field(ge=0, le=1)
+    text_fields: list[TextFieldFeatures] = Field(default_factory=list)
 
 
 class CapabilityProfile(BaseModel):
@@ -42,6 +47,8 @@ class CapabilityProfile(BaseModel):
     server_id: str
     source_hash: str
     tools: list[ToolProfile]
+    analysis_version: str = "python-static-v1"
+    analysis_scope: str = "Bounded local Python analysis; not a whole-program safety proof"
 
 
 class Reason(BaseModel):
@@ -57,6 +64,8 @@ class ScanReport(BaseModel):
     score: float = Field(ge=0, le=1)
     reasons: list[Reason] = Field(default_factory=list)
     profile_ref: str
+    score_kind: Literal["rule_based_not_probability"] = "rule_based_not_probability"
+    scorer_version: str = "review1-rules-v1"
 
 
 class Launcher(BaseModel):

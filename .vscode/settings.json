@@ -1,0 +1,11 @@
+{
+    "python-envs.defaultEnvManager": "ms-python.python:venv",
+    "files.exclude": {
+        "**/__pycache__": true,
+        ".pytest_cache": true,
+        "*.egg-info": true,
+        ".venv": true,
+        ".plumbline": true,
+        "~$*": true
+    }
+}

@@ -5,6 +5,7 @@ from pathlib import Path
 import typer
 
 from plumbline.common.hashing import manifest_hash
+from plumbline.common.features import extract_fusion_features
 from plumbline.common.schemas import Launcher, PinRecord
 from plumbline.dashboard.app import serve
 from plumbline.proxy.stdio import run_stdio
@@ -55,6 +56,13 @@ def dashboard(db: Path = typer.Option(DEFAULT_DB), host: str = "127.0.0.1", port
 @app.command()
 def events(db: Path = typer.Option(DEFAULT_DB)):
     typer.echo(json.dumps(Store(db).list_events(), indent=2))
+
+
+@app.command()
+def features(source: Path, server_id: str = typer.Option(None)):
+    """Export versioned static/text feature records, without training a model."""
+    _, profile, _ = scan_server(source, server_id)
+    typer.echo(json.dumps([item.model_dump() for item in extract_fusion_features(profile)], indent=2))
 
 
 if __name__ == "__main__":

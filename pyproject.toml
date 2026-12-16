@@ -11,6 +11,7 @@ dependencies = ["pydantic>=2.10,<3", "typer>=0.15,<1"]
 
 [project.optional-dependencies]
 test = ["pytest>=8,<10"]
+ml-smoke = ["numpy>=1.26,<3", "onnxruntime>=1.20,<2", "huggingface-hub>=0.27,<2", "tokenizers>=0.21,<1"]
 
 [project.scripts]
 plumbline = "plumbline.cli.main:app"
