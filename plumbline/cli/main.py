@@ -32,7 +32,13 @@ def pin(source: Path, server_id: str = typer.Option(None), db: Path = typer.Opti
         raise typer.Exit(2)
     Store(db).save_scan(report, profile)
     launcher = Launcher(command="python", args=["-m", "fixtures.servers.runtime", str(source.resolve())])
-    record = PinRecord(server_id=profile.server_id, manifest_hash=manifest_hash(manifest), profile_ref=report.profile_ref, launcher=launcher)
+    record = PinRecord(
+        server_id=profile.server_id,
+        manifest_hash=manifest_hash(manifest),
+        profile_ref=report.profile_ref,
+        launcher=launcher,
+        source_snapshot=profile.source_hash,
+    )
     Store(db).save_pin(record, manifest)
     typer.echo(record.model_dump_json(indent=2))
 
