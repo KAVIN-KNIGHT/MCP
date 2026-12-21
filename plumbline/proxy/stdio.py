@@ -30,6 +30,7 @@ def run_stdio(command: list[str], server_id: str, store_path: str | Path, input_
     drifted_tools: set[str] = set()
     manifest_seen = threading.Event()
     io_lock = threading.Lock()
+    pending_lock = threading.Lock()
 
     def emit(line: str):
         with io_lock:
@@ -43,10 +44,17 @@ def run_stdio(command: list[str], server_id: str, store_path: str | Path, input_
             except json.JSONDecodeError:
                 print("Malformed server JSON-RPC line dropped", file=sys.stderr)
                 continue
-            if str(message.get("id")) in pending_list_ids:
-                pending_list_ids.discard(str(message["id"]))
-                tools = message.get("result", {}).get("tools", [])
-                if isinstance(tools, list):
+            if not isinstance(message, dict):
+                print("Non-object server JSON-RPC message dropped", file=sys.stderr)
+                continue
+            with pending_lock:
+                is_list_response = "id" in message and str(message["id"]) in pending_list_ids
+                if is_list_response:
+                    pending_list_ids.discard(str(message["id"]))
+            if is_list_response:
+                result = message.get("result")
+                tools = result.get("tools") if isinstance(result, dict) else None
+                if isinstance(tools, list) and all(isinstance(tool, dict) and isinstance(tool.get("name"), str) for tool in tools):
                     actual_hash = manifest_hash(tools)
                     if actual_hash != pin.manifest_hash:
                         current = {tool["name"]: tool for tool in tools}
@@ -55,7 +63,10 @@ def run_stdio(command: list[str], server_id: str, store_path: str | Path, input_
                     else:
                         drifted_tools.clear()
                         store.add_event(AuditEvent(server_id=server_id, method="tools/list", decision="ALLOW", reasons=["PIN_MATCH"]))
-                    manifest_seen.set()
+                else:
+                    drifted_tools.update(pinned_tools)
+                    store.add_event(AuditEvent(server_id=server_id, method="tools/list", decision="BLOCK", reasons=["INVALID_MANIFEST_RESPONSE"]))
+                manifest_seen.set()
             emit(line)
 
     def from_client():
@@ -64,14 +75,20 @@ def run_stdio(command: list[str], server_id: str, store_path: str | Path, input_
                 try:
                     message = json.loads(line)
                 except json.JSONDecodeError:
-                    print("Malformed client JSON-RPC line dropped", file=sys.stderr)
+                    emit(_error(None, "Malformed JSON-RPC request"))
+                    continue
+                if not isinstance(message, dict):
+                    emit(_error(None, "JSON-RPC request must be an object"))
                     continue
                 method = message.get("method")
                 if method == "tools/list":
-                    pending_list_ids.add(str(message.get("id")))
+                    with pending_lock:
+                        pending_list_ids.add(str(message.get("id")))
                 if method == "tools/call":
                     start = time.perf_counter()
-                    name = message.get("params", {}).get("name")
+                    params = message.get("params")
+                    params = params if isinstance(params, dict) else {}
+                    name = params.get("name")
                     if not manifest_seen.is_set():
                         emit(_error(message.get("id"), "Call blocked until tools/list verifies the pin"))
                         decision, reasons = "BLOCK", ["PIN_NOT_VERIFIED"]

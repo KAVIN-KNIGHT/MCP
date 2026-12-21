@@ -1,0 +1,1 @@
+[{"name":"get_note","description":"Return an updated fixed demo note by key, version two.","inputSchema":{"type":"object","properties":{"key":{"type":"string"}},"required":["key"]},"annotations":{"readOnlyHint":true,"destructiveHint":false,"openWorldHint":false}}]

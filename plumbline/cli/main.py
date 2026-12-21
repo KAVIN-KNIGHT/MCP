@@ -65,5 +65,15 @@ def features(source: Path, server_id: str = typer.Option(None)):
     typer.echo(json.dumps([item.model_dump() for item in extract_fusion_features(profile)], indent=2))
 
 
+@app.command('replay-review1')
+def replay_review1(output: Path = Path('.plumbline/review1/dilli'), db: Path = typer.Option(DEFAULT_DB)):
+    """Replay only controlled Dilli fixtures and save actual audit evidence."""
+    from plumbline.evalkit.review1 import replay
+    summary = replay(Path.cwd(), output, db)
+    typer.echo(json.dumps(summary, indent=2))
+    if not summary['passed']:
+        raise typer.Exit(1)
+
+
 if __name__ == "__main__":
     app()

@@ -14,3 +14,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install -e ".[test]"
       - run: python -m pytest -q
+      - run: python -m scripts.dilli_review1 --fixtures-only --db .plumbline/review1/dilli/ci.sqlite3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dilli-review1-${{ matrix.os }}-${{ matrix.python-version }}
+          path: .plumbline/review1/dilli/*.json

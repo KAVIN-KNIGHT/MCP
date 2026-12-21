@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "status": "draft_review1_research_handoff_not_a_novelty_proof",
+  "papers": [
+    {
+      "role": "base_paper_1",
+      "title": "Beyond the Protocol: Unveiling Attack Vectors in the Model Context Protocol Ecosystem",
+      "paper_url": "https://arxiv.org/abs/2506.02040",
+      "artifact_url": "https://github.com/MCP-Security/MCP-Artifact",
+      "evidence_basis": "Paper abstract and publisher artifact README; not a full independent reproduction",
+      "documented_observation": "The study demonstrates tool poisoning, puppet, rug-pull and external-resource attacks, weaknesses in aggregation-platform audits, and user difficulty recognizing unsafe servers.",
+      "plumbline_response_proposed": "Provide code-backed capability evidence, explicit uncertainty, approved definitions and logged change checks.",
+      "review1_evidence": "Controlled normal-call and manifest-change replay with actual SQLite events; not replication of published attack-success rates",
+      "later_comparison": "Matched controlled scenarios and task-completion outcomes; distinguish static detection from observable runtime prevention",
+      "reproduction_status": "not_run"
+    },
+    {
+      "role": "base_paper_2",
+      "title": "A Zero-Trust Supply Chain Security Framework for Model Context Protocol-based AI Systems",
+      "paper_url": "https://doi.org/10.1109/ICCBI68589.2026.11619741",
+      "artifact_url": "https://github.com/sunilgentyala/contextguard",
+      "evidence_basis": "Published abstract and artifact README, including the author's evaluation caveats",
+      "documented_observation": "ContextGuard combines tool-definition binding and semantic/pattern checks. Its published artifact uses a small handcrafted corpus, documents a regex miss, and simulates seven supply-chain outcomes.",
+      "plumbline_response_proposed": "Compare field-level rules with supervised text models and source capability evidence on independently reviewed, grouped data.",
+      "review1_evidence": "Public artifact availability and file/revision hashes recorded; no upstream code executed",
+      "later_comparison": "Reproduce supported measured cases separately from simulated supply-chain rows; retain rug-pull pairs and use matched benign controls",
+      "reproduction_status": "not_run"
+    }
+  ],
+  "claim_boundary": "AST analysis, hashing, gateways and text models are established. Novelty and added protection require comparative experiments; Review 1 does not establish either."
+}

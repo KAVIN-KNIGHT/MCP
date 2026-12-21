@@ -1,4 +1,4 @@
-# Plumbline — Review 1 prototype
+# Plumbline — integrated Review 1 prototype
 
 This is the **working skeleton**, not the finished security product. It includes
 versioned contracts, canonical manifest hashing, a conservative Python fixture
@@ -63,10 +63,11 @@ pin. The changed tool is quarantined, and the decision appears at
 supports local `tools.json`/`server.py` fixtures and simple top-level
 `@mcp.tool` registrations with literal metadata. It follows module-level helper
 functions and simple local imports to a bounded depth; it is not a general MCP
-server scanner or whole-program safety proof. The proxy validates only the tools/list hash
-and tool name at this milestone; it does not yet enforce argument policy,
-approval, response scanning, or safe auto-allow. A matching pin is not proof
-that server behavior is safe. Do not point this prototype at untrusted servers.
+server scanner or whole-program safety proof. The proxy validates the tools/list
+manifest and tool name, and fails closed when the listing is malformed. It does
+not yet enforce argument policy, approval, response scanning, or safe auto-allow.
+A matching pin is not proof that server behavior is safe. Do not point this
+prototype at untrusted servers.
 
 ## Kavin's revised Review 1 acceptance
 
@@ -98,6 +99,36 @@ and ignored by Git. See [Kavin's Review 1 handoff](./KAVIN_REVIEW1.md) for scope
 acceptance criteria and the feature contract.
 
 ## Data status
+
+Dilli's Review 1 handoff adds strict provenance checks, group-diverse pilot
+selection, four harmless fixtures, expected outcomes, and a shared replay:
+
+```powershell
+python -m scripts.dilli_review1
+# Without downloaded datasets, run only controlled integration checks:
+python -m scripts.dilli_review1 --fixtures-only
+plumbline replay-review1
+```
+
+See [Dilli's handoff](./DILLI_REVIEW1.md) for outputs, the two-base-paper matrix,
+artifact status, review-queue preservation, and remaining manual review work.
+The full handoff keeps all candidate labels ineligible for training.
+
+## Integrated four-member Review 1 acceptance
+
+Run the consolidated flow to produce one local acceptance report for Kavin,
+Nitish, Dilli, and Bhuvan:
+
+```powershell
+python -m scripts.review1_all
+```
+
+It runs static acceptance and only the controlled fixture replay, then confirms
+that scans, pins, and runtime events are available through the shared SQLite
+store used by the dashboard. It never executes dataset servers. The report is
+written to `.plumbline/review1/all-members/four_member_acceptance.json` and is
+ignored by Git. This is an implementation/integration gate, not an attack
+detection accuracy claim.
 
 Dataset preparation is optional and requires separately acquired local files
 `datasets/curated/benign_corpus_candidates.csv` and

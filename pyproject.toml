@@ -21,6 +21,7 @@ include = ["plumbline*"]
 
 [tool.setuptools.package-data]
 "plumbline.dashboard" = ["*.html"]
+"plumbline.corpus" = ["research_matrix.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
