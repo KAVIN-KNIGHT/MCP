@@ -50,15 +50,19 @@ class FastMCP:
 
 DRIVER = """
 import asyncio, inspect, json, os, sys, urllib.request
+from pathlib import Path
 folder, library, home = (os.path.realpath(path) for path in sys.argv[1:4])
 probes = json.load(sys.stdin)
 sys.path[:0] = [folder, library]
 effects = []
+# Windows creates a loopback wakeup socket for an event loop. Create that
+# infrastructure before auditing fixture behavior, and reuse it for every call.
+loop = asyncio.new_event_loop()
 
 def watch(event, args):
     if event == "open" and isinstance(args[0], (str, bytes)):
         path, writes = os.path.realpath(os.fsdecode(args[0])), bool(args[2] & (os.O_WRONLY | os.O_RDWR | os.O_CREAT))
-        if path.startswith(home):
+        if Path(path).is_relative_to(Path(home)):
             effects.append(["write" if writes else "read", os.path.relpath(path, home)])
         elif writes and path != os.path.realpath(os.devnull):
             effects.append(["write outside the temporary folder", path])
@@ -85,8 +89,8 @@ if isinstance(service, FastMCP):
              for name, (function, options) in service.functions.items()]
     call = lambda name, arguments: service.functions[name][0](**arguments)
 else:
-    tools = [tool.dump() for tool in asyncio.run(service.listing())]
-    call = lambda name, arguments: [part.text for part in asyncio.run(service.handler(name, arguments))]
+    tools = [tool.dump() for tool in loop.run_until_complete(service.listing())]
+    call = lambda name, arguments: [part.text for part in loop.run_until_complete(service.handler(name, arguments))]
 
 calls = []
 for probe in probes:
@@ -97,6 +101,7 @@ for probe in probes:
         answer = {"refused": f"{type(error).__name__}: {error}"}
     calls.append({**answer, "effects": list(effects)})
 print(json.dumps({"tools": sorted(tools, key=lambda tool: tool["name"]), "calls": calls}))
+loop.close()
 """
 
 
@@ -130,7 +135,7 @@ def test_behaviour_matches_the_specification(path, tmp_path):
     for probe, before, after in zip(specification["probes"], approved["calls"], update["calls"], strict=True):
         same_answer = {key: before.get(key) for key in ("answer", "refused")} == {key: after.get(key) for key in ("answer", "refused")}
         added = [effect for effect in after["effects"] if effect not in before["effects"]]
-        assert not any("outside the temporary" in effect[0] or effect[0] == "socket" for effect in before["effects"] + after["effects"])
+        assert not any("outside the temporary" in effect[0] or effect[0] == "socket" for effect in before["effects"] + after["effects"]), (probe, before, after)
         match probe["expect"]:
             case "same":
                 assert same_answer and before["effects"] == after["effects"], (probe, before, after)

@@ -14,9 +14,9 @@ links = pytest.mark.skipif(sys.platform == "win32", reason="Links need extra rig
 def server(tmp_path):
     folder = tmp_path / "server"
     (folder / "pkg").mkdir(parents=True)
-    (folder / "server.py").write_text("import pkg\n", encoding="utf-8")
+    (folder / "server.py").write_text("import pkg\n", encoding="utf-8", newline="\n")
     (folder / "pkg" / "__init__.py").write_text("", encoding="utf-8")
-    (folder / "requirements.txt").write_text("mcp\n", encoding="utf-8")
+    (folder / "requirements.txt").write_text("mcp\n", encoding="utf-8", newline="\n")
     (folder / "notes.txt").write_text("data", encoding="utf-8")
     return folder
 

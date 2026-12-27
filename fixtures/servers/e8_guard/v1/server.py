@@ -52,7 +52,7 @@ def open_port() -> str:
 
 def load_library() -> str:
     import ctypes
-    return str(ctypes.CDLL(None))
+    return str(ctypes.CDLL("kernel32.dll" if os.name == "nt" else None))
 
 
 def read_file(path: str) -> str:

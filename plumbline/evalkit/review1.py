@@ -83,8 +83,12 @@ def replay(root: Path, output: Path, db: Path):
                         raise ValueError('Initialization failed')
                     child.stdin.write(json.dumps({'jsonrpc':'2.0','method':'notifications/initialized'}) + '\n')
                     child.stdin.flush()
-                if request['id'] == 2 and manifest_hash(response.get('result', {}).get('tools', [])) != manifest_hash(json.loads((_fixture(base, case['launch_fixture']) / 'tools.json').read_text(encoding='utf-8'))):
-                    raise ValueError('Unexpected runtime manifest')
+                if request['id'] == 2:
+                    # V2 withholds changed definitions and returns the last
+                    # approved metadata, even when the tool itself is stopped.
+                    listed = response.get('result', {}).get('tools')
+                    if not isinstance(listed, list) or manifest_hash(listed) != pin.manifest_hash:
+                        raise ValueError('Proxy did not preserve the approved runtime manifest')
             child.stdin.close()
             return_code = child.wait(timeout=10)
             for worker in workers:

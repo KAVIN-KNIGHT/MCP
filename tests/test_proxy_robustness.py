@@ -373,7 +373,11 @@ def first_list(process) -> dict:
 
 
 @posix_only
-@pytest.mark.parametrize("number,mode", [(signal.SIGTERM, "stays"), (signal.SIGHUP, "echo"), (signal.SIGINT, "echo")])
+@pytest.mark.parametrize("number,mode", [
+    (getattr(signal, name), mode)
+    for name, mode in (("SIGTERM", "stays"), ("SIGHUP", "echo"), ("SIGINT", "echo"))
+    if hasattr(signal, name)
+])
 def test_a_signal_ends_the_proxy_and_the_server(driver, folder, number, mode):
     process = driver(mode)
     assert first_list(process)["result"]["tools"] and running(folder)

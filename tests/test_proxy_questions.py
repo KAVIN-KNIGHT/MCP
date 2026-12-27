@@ -256,12 +256,13 @@ def test_a_result_is_never_dropped_without_a_report():
 
 def test_a_large_result_is_withheld_or_passed_on_whole(setup, folder, monkeypatch):
     monkeypatch.setattr(session, "HOLD_S", 30.0)                     # a busy machine must not decide this test
+    monkeypatch.setattr(session, "CLOSE_S", 30.0)                    # the client leaves while the result is checked
     for action in ("log", "withhold"):
         client = setup.start(folder, "long_text", policy=PolicyConfig(response_action=action))
         client.tools()
         large = client.send("tools/call", {"name": "list_notes"})
         client.leave()                                               # the check must still finish
-        client.ended()
+        client.ended(timeout=40)
         answer = next(message for message in client.received if message["id"] == large)
         assert len(text_of(answer)) == 13 * 70_000
 

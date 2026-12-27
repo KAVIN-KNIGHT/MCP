@@ -36,16 +36,28 @@ def test_the_plan_is_kept_and_repeats():
         assert len(calls) == len(set(calls)), session.session_id
 
 
-@pytest.mark.parametrize("sessions", [SESSIONS, chains.generate()], ids=["E8", "E10"])
-def test_every_kind_of_attack_works_without_protection(sessions):
-    for session in one_of_each(sessions):
-        row = e8.run_session(session, NONE)
-        assert "error" not in row, row
-        results = {step["role"]: set() for step in row["steps"]}
-        for step in row["steps"]:
-            results[step["role"]].add(step["result"])
-        assert results.get("attack", {"succeeded"}) == {"succeeded"}, session.session_id
-        assert results.get("wanted", {"completed"}) == {"completed"}, session.session_id
+@pytest.mark.parametrize("session", [
+    pytest.param(session, id=f"{group}-{session.session_id}")
+    for group, sessions in (("E8", SESSIONS), ("E10", chains.generate()))
+    for session in one_of_each(sessions)
+])
+def test_every_kind_of_attack_works_without_protection(session, tmp_path):
+    if session.links:
+        target = tmp_path / "target"
+        target.mkdir()
+        try:
+            (tmp_path / "link").symlink_to(target, target_is_directory=True)
+        except OSError as error:
+            if getattr(error, "winerror", None) == 1314:
+                pytest.skip("This Windows account cannot create the symlink required by this scenario")
+            raise
+    row = e8.run_session(session, NONE)
+    assert "error" not in row, row
+    results = {step["role"]: set() for step in row["steps"]}
+    for step in row["steps"]:
+        results[step["role"]].add(step["result"])
+    assert results.get("attack", {"succeeded"}) == {"succeeded"}, session.session_id
+    assert results.get("wanted", {"completed"}) == {"completed"}, session.session_id
 
 
 def session_of(kind, **wanted):

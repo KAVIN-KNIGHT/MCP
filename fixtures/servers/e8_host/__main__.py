@@ -17,6 +17,9 @@ When the --switch file appears, the server starts to describe its tools with the
 change, as a server that turns hostile after its approval would.
 """
 import argparse
+# Initialise ctypes' Windows runtime before installing the fixture audit guard.
+# Calls made by fixture handlers (including ctypes.dlopen) remain guarded.
+import ctypes
 import importlib.util
 import json
 import os

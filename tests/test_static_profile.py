@@ -195,7 +195,7 @@ def test_a_folder_and_its_files_give_the_same_result(tmp_path):
     files = {"server.py": HEAD + TWO, "pkg/__init__.py": "", "pkg/b.py": "X = 1\n", "requirements.txt": "httpx\n"}
     for name, text in files.items():
         (tmp_path / name).parent.mkdir(exist_ok=True)
-        (tmp_path / name).write_text(text, encoding="utf-8")
+        (tmp_path / name).write_text(text, encoding="utf-8", newline="\n")
     assert scan_server(tmp_path, "demo") == scan_files(files, "demo") and files_hash(files) == source_hash(tmp_path)
 
 

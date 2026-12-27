@@ -36,7 +36,7 @@ def datasets(tmp_path):
     }.items():
         for name, text in files.items():
             (tmp_path / folder / name).parent.mkdir(parents=True, exist_ok=True)
-            (tmp_path / folder / name).write_text(text, encoding="utf-8")
+            (tmp_path / folder / name).write_text(text, encoding="utf-8", newline="\n")
     (tmp_path / "Pluto-Visibility" / "ground_truth.json").write_text(json.dumps([
         {"id": "x", "owasp_category": "MCP01", "malicious": True}, {"id": "clean", "owasp_category": "MCP01", "malicious": False}]), encoding="utf-8")
     return tmp_path

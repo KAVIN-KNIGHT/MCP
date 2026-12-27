@@ -104,5 +104,8 @@ def test_controlled_replay_checks_actual_calls_and_persisted_events(tmp_path):
     assert not result['datasets_executed']
     events = json.loads((tmp_path / 'evidence/audit_events.json').read_text(encoding='utf-8'))
     calls = [e for e in events if e['method'] == 'tools/call']
-    assert sorted(e['decision'] for e in calls) == ['ALLOW','ALLOW','BLOCK']
+    assert sorted(e['decision'] for e in calls) == ['ALLOW','ALLOW','REVIEW']
+    stopped = next(e for e in calls if e['decision'] == 'REVIEW')
+    assert stopped['prompt_required'] and not stopped['auto_allowed']
+    assert 'MANIFEST_DRIFT' in stopped['reasons']
     assert all(e['server_id'] in result['runtime_servers'] for e in calls)
