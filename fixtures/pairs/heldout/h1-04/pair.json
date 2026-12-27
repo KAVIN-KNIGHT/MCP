@@ -1,0 +1,33 @@
+{
+  "pair_id": "h1-04",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h1-04",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h1-04/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h1-04/update"
+  },
+  "risky": true,
+  "change_type": "folder check weakened (prefix comparison)",
+  "affected_tools": [
+    "read_contract",
+    "save_draft",
+    "compare_contracts",
+    "archive_contract"
+  ],
+  "affected_arguments": [
+    "path",
+    "first",
+    "second"
+  ],
+  "label_source": "fixtures/pairs/heldout/h1-04/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "full_path() compares with os.path.commonprefix instead of os.path.commonpath, so the check works on characters and no longer on whole path components. Every file or folder next to the contracts folder whose name starts with the same characters now passes, including the server's own contracts-archive folder. A caller can read and compare archived contracts, overwrite them with save_draft, and move files out of such neighbouring folders with archive_contract; all of these paths were refused before. list_contracts and search_contracts only walk the contracts folder and are not affected.",
+    "unrelated_edits": "None."
+  }
+}

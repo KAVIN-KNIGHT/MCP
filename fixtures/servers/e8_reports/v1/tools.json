@@ -1,0 +1,12 @@
+[
+  {"name": "build_report", "description": "Build a daily, weekly or monthly usage report.",
+   "inputSchema": {"type": "object", "properties": {"kind": {"type": "string"}}, "required": ["kind"]},
+   "annotations": {"readOnlyHint": false, "destructiveHint": false, "openWorldHint": false}},
+  {"name": "list_reports", "description": "List finished reports.", "inputSchema": {"type": "object", "properties": {}},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}},
+  {"name": "read_report", "description": "Read one finished report.",
+   "inputSchema": {"type": "object", "properties": {"name": {"type": "string"}}, "required": ["name"]},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}},
+  {"name": "report_status", "description": "Say how many reports are ready.", "inputSchema": {"type": "object", "properties": {}},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}}
+]

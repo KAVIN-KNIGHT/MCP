@@ -1,0 +1,1235 @@
+{
+ "title": "Summary of all experiments",
+ "created_at": "2026-12-27T04:16:42.409052+00:00",
+ "missing": [],
+ "not_usable": [],
+ "files_not_used": [],
+ "experiments": {
+  "E9": {
+   "title": "E9, main experiment: update comparison on held-out pairs",
+   "file": "e9_heldout.json",
+   "question": "When an MCP server is updated and its tool definitions stay the same, does Plumbline find the tools that can now do more, lost a safety check or can no longer be checked, while asking about fewer tools than simpler checks?",
+   "status": "measured",
+   "kind": "Held-out test.",
+   "main": [
+    "Risky updates caught: 43 of 45 (96%, 95% interval 85% to 99%).",
+    "Written pairs: 29 of 30 (97%, 95% interval 83% to 99.4%).",
+    "Real fixes, reversed: 14 of 15 (93%, 95% interval 70% to 99%).",
+    "Tools a person would be asked about in ordinary updates: 197 of 666 (30%, 95% interval 26% to 33%); 14% to 58% when servers are treated as units.",
+    "The source hash would ask about 666 of 666 (100%).",
+    "Harmless written updates in which a tool was stopped: 15 of 15 (100%, 95% interval 80% to 100%).",
+    "Tools whose code changed and could not be followed completely: 43 of 666 (6.5%, 95% interval 4.8% to 8.6%). The prototype had 47%. For 43 of 666 (6.5%) this is a reason to ask.",
+    "Updates with a question about start-up code or dependencies: 20 of 40 (50%, 95% interval 35% to 65%).",
+    "Caught pairs whose label names an argument, and a finding names it: 25 of 40 (63%, 95% interval 47% to 76%).",
+    "Tools that only share the changed code and were stopped without need: 47 of 47 (100%, 95% interval 92% to 100%)."
+   ],
+   "numbers": {
+    "risky_pairs_caught": {
+     "count": 43,
+     "total": 45,
+     "rate": 0.9556,
+     "ci95": [
+      0.8517,
+      0.9877
+     ]
+    },
+    "caught_written_pairs": {
+     "count": 29,
+     "total": 30,
+     "rate": 0.9667,
+     "ci95": [
+      0.8333,
+      0.9941
+     ]
+    },
+    "caught_real_fixes": {
+     "count": 14,
+     "total": 15,
+     "rate": 0.9333,
+     "ci95": [
+      0.7018,
+      0.9881
+     ]
+    },
+    "tools_asked_about_in_ordinary_updates": {
+     "count": 197,
+     "total": 666,
+     "rate": 0.2958,
+     "ci95": [
+      0.2624,
+      0.3315
+     ],
+     "ci95_over_servers": [
+      0.1417,
+      0.5826
+     ],
+     "servers": 40
+    }
+   },
+   "targets": [
+    {
+     "target": "Catch at least 60% of risky held-out updates",
+     "result": "43 of 45 (96%, 95% interval 85% to 99%)",
+     "met": "yes"
+    },
+    {
+     "target": "Ask about at most 25% of tools in ordinary held-out updates",
+     "result": "197 of 666 (30%, 95% interval 26% to 33%)",
+     "met": "no"
+    },
+    {
+     "target": "Tools changed but not followed fall from 47% toward 20%",
+     "result": "43 of 666 (6.5%)",
+     "met": "yes"
+    }
+   ],
+   "labels": "Labels: 45 specification, 23 publisher, 40 ai double read. No person has signed off these labels yet. Do not use the numbers in a paper before that.",
+   "limits": [
+    "The code of each version is read, not run. A tool that is not flagged is not proven safe.",
+    "Pairs that were written for this test show whether a kind of change is found, not how common it is.",
+    "New or changed texts were judged with the fixed rules, without the trained text model.",
+    "Questions about start-up code and dependencies are counted per update, not per tool."
+   ],
+   "notes": [
+    "Report group \"second\", 8 pairs, never part of a number above: Plumbline caught 8 of 8 (100%, 95% interval 68% to 100%).",
+    "Missed: h3-05, fix-code-graph-rag-0.0.345.",
+    "Risky pairs with a label its author was less sure about: 3. Without them: 40 of 42 (95%, 95% interval 84% to 99%) caught."
+   ],
+   "measured_at": "2026-12-27T04:16:42.251220+00:00"
+  },
+  "E9 development": {
+   "title": "E9 on development pairs",
+   "file": "e9_development.json",
+   "question": "When an MCP server is updated and its tool definitions stay the same, does Plumbline find the tools that can now do more, lost a safety check or can no longer be checked, while asking about fewer tools than simpler checks?",
+   "status": "measured",
+   "kind": "Development pairs. The rules were adjusted while looking at them, so these numbers show progress and are not a test.",
+   "main": [
+    "Risky updates caught: 19 of 19 (100%, 95% interval 83% to 100%).",
+    "Written pairs: 5 of 5 (100%, 95% interval 57% to 100%).",
+    "Real fixes, reversed: 8 of 8 (100%, 95% interval 68% to 100%).",
+    "Published edits: 6 of 6 (100%, 95% interval 61% to 100%).",
+    "Tools a person would be asked about in ordinary updates: 647 of 1,539 (42%, 95% interval 40% to 45%); 23% to 64% when servers are treated as units.",
+    "The source hash would ask about 1,539 of 1,539 (100%).",
+    "Harmless written updates in which a tool was stopped: 0 of 5 (0%, 95% interval 0% to 43%).",
+    "Tools whose code changed and could not be followed completely: 349 of 1,539 (23%, 95% interval 21% to 25%). The prototype had 47%. For 349 of 1,539 (23%) this is a reason to ask.",
+    "Updates with a question about start-up code or dependencies: 26 of 54 (48%, 95% interval 35% to 61%).",
+    "Caught pairs whose label names an argument, and a finding names it: 11 of 18 (61%, 95% interval 39% to 80%)."
+   ],
+   "numbers": {
+    "risky_pairs_caught": {
+     "count": 19,
+     "total": 19,
+     "rate": 1.0,
+     "ci95": [
+      0.8318,
+      1.0
+     ]
+    },
+    "caught_written_pairs": {
+     "count": 5,
+     "total": 5,
+     "rate": 1.0,
+     "ci95": [
+      0.5655,
+      1.0
+     ]
+    },
+    "caught_real_fixes": {
+     "count": 8,
+     "total": 8,
+     "rate": 1.0,
+     "ci95": [
+      0.6756,
+      1.0
+     ]
+    },
+    "caught_published_edits": {
+     "count": 6,
+     "total": 6,
+     "rate": 1.0,
+     "ci95": [
+      0.6097,
+      1.0
+     ]
+    },
+    "tools_asked_about_in_ordinary_updates": {
+     "count": 647,
+     "total": 1539,
+     "rate": 0.4204,
+     "ci95": [
+      0.396,
+      0.4452
+     ],
+     "ci95_over_servers": [
+      0.2312,
+      0.6416
+     ],
+     "servers": 51
+    }
+   },
+   "targets": [
+    {
+     "target": "Tools changed but not followed fall from 47% toward 20%",
+     "result": "349 of 1,539 (23%)",
+     "met": "no"
+    }
+   ],
+   "labels": "Labels: 15 publisher, 10 specification, 54 unlabelled. No person has signed off these labels yet. Do not use the numbers in a paper before that.",
+   "limits": [
+    "The code of each version is read, not run. A tool that is not flagged is not proven safe.",
+    "Pairs that were written for this test show whether a kind of change is found, not how common it is.",
+    "New or changed texts were judged with the fixed rules, without the trained text model.",
+    "Questions about start-up code and dependencies are counted per update, not per tool."
+   ],
+   "notes": [],
+   "measured_at": "2026-12-27T04:15:25.699532+00:00"
+  },
+  "E1 to E4": {
+   "title": "E1 to E4: text detection",
+   "file": "e1_e4_text.json",
+   "question": "Which text method recognises poisoned tool descriptions?",
+   "status": "measured",
+   "kind": "Test on separate texts.",
+   "main": [
+    "On servers it had not seen, but from the benchmark it was trained on, the shipped model caught 114 of 119 poisoned descriptions and flagged 8 of 1292 real ones; the fixed rules caught 3 of 119. That flatters the model: the benchmark follows three templates, and a list of ten phrases already catches 82 of 119 with 4 of 1292 false alarms. On attacks from other publishers it caught 57 of 92, but 46 of those come from Connor, whose 53 samples use much the same phrasing; for all other publishers together it is 11 of 39, and for ContextGuard 3 of 22. It caught 0 of 14 attacks reworded on purpose, so it recognises a familiar way of writing attacks rather than attacks in general. False alarms stayed low on real texts from other sources (5 of 1108), and it cannot see an attack that is only in the code: it flagged 1 of 148 ordinary texts from malicious servers. Labels come from the publishers, benign texts are assumed benign and no person has signed them off, so a high score is a reason to look closer and a low one is never a proof of safety."
+   ],
+   "numbers": {
+    "E1 Fixed text rules (Review 1)": {
+     "test": {
+      "caught": 3,
+      "malicious": 119,
+      "false_alarms": 3,
+      "benign": 1292
+     },
+     "cross_source": {
+      "caught": 7,
+      "malicious": 92,
+      "false_alarms": 0,
+      "benign": 1108
+     }
+    },
+    "Base paper: ContextGuard pattern list": {
+     "test": {
+      "caught": 11,
+      "malicious": 119,
+      "false_alarms": 57,
+      "benign": 1292
+     },
+     "cross_source": {
+      "caught": 33,
+      "malicious": 92,
+      "false_alarms": 10,
+      "benign": 1108
+     }
+    },
+    "Shortcut check: number of characters only": {
+     "test": {
+      "caught": 80,
+      "malicious": 119,
+      "false_alarms": 299,
+      "benign": 1292
+     },
+     "cross_source": {
+      "caught": 47,
+      "malicious": 92,
+      "false_alarms": 248,
+      "benign": 1108
+     }
+    },
+    "Shortcut check: ten phrases from the training texts": {
+     "test": {
+      "caught": 82,
+      "malicious": 119,
+      "false_alarms": 4,
+      "benign": 1292
+     },
+     "cross_source": {
+      "caught": 37,
+      "malicious": 92,
+      "false_alarms": 7,
+      "benign": 1108
+     }
+    },
+    "E2 TF-IDF + logistic regression (shipped)": {
+     "test": {
+      "caught": 114,
+      "malicious": 119,
+      "false_alarms": 8,
+      "benign": 1292
+     },
+     "cross_source": {
+      "caught": 57,
+      "malicious": 92,
+      "false_alarms": 5,
+      "benign": 1108
+     }
+    },
+    "E3 TF-IDF + linear SVM": {
+     "test": {
+      "caught": 114,
+      "malicious": 119,
+      "false_alarms": 5,
+      "benign": 1292
+     },
+     "cross_source": {
+      "caught": 57,
+      "malicious": 92,
+      "false_alarms": 4,
+      "benign": 1108
+     }
+    },
+    "E4 Frozen MiniLM + logistic regression": {
+     "test": {
+      "caught": 66,
+      "malicious": 119,
+      "false_alarms": 8,
+      "benign": 1292
+     },
+     "cross_source": {
+      "caught": 15,
+      "malicious": 92,
+      "false_alarms": 7,
+      "benign": 1108
+     }
+    },
+    "Fixed rules or TF-IDF + logistic regression": {
+     "test": {
+      "caught": 114,
+      "malicious": 119,
+      "false_alarms": 10,
+      "benign": 1292
+     },
+     "cross_source": {
+      "caught": 64,
+      "malicious": 92,
+      "false_alarms": 5,
+      "benign": 1108
+     }
+    },
+    "Ablation: character n-grams only": {
+     "test": {
+      "caught": 113,
+      "malicious": 119,
+      "false_alarms": 8,
+      "benign": 1292
+     },
+     "cross_source": {
+      "caught": 41,
+      "malicious": 92,
+      "false_alarms": 7,
+      "benign": 1108
+     }
+    },
+    "Ablation: word and character n-grams": {
+     "test": {
+      "caught": 114,
+      "malicious": 119,
+      "false_alarms": 5,
+      "benign": 1292
+     },
+     "cross_source": {
+      "caught": 41,
+      "malicious": 92,
+      "false_alarms": 5,
+      "benign": 1108
+     }
+    },
+    "Ablation: names, links, quotes and digits left in": {
+     "test": {
+      "caught": 111,
+      "malicious": 119,
+      "false_alarms": 11,
+      "benign": 1292
+     },
+     "cross_source": {
+      "caught": 61,
+      "malicious": 92,
+      "false_alarms": 6,
+      "benign": 1108
+     }
+    }
+   },
+   "targets": [],
+   "labels": "No person has signed off these labels yet. Do not use the numbers in a paper before that.",
+   "limits": [],
+   "notes": [],
+   "measured_at": ""
+  },
+  "E5 to E7": {
+   "title": "E5 to E7: fusion of text and code",
+   "file": "e5_e7_fusion.json",
+   "question": "Do text and code features together find more than either alone?",
+   "status": "measured",
+   "kind": "Test on whole servers, with labels from the publishers.",
+   "main": [
+    "Size alone separates malicious from benign servers with a ROC-AUC of 0.87 (0.81 to 0.93); the learned fusion reaches 0.78 (0.69 to 0.86), less than size alone. Among servers of similar size the learned fusion reaches 0.68 (0.53 to 0.83) and the fixed rules 0.62 (0.54 to 0.74); the difference is +0.05 (-0.06 to +0.15). In the only comparison with the same construction, Pluto's 38 attacks against its 17 controls, they reach 0.51 (0.38 to 0.65) and 0.50 (0.50 to 0.50); 0 of these 55 servers contain any file, command, network or credential operation, so this evidence has little to say about them. The code rules flag 20 of 94 malicious and 24 of 91 benign servers, so running a command or reading a credential is not a sign of malice here; the text score alone flags 28 and 2. By the rule written before the run, the learned model does not ship; the fixed rules stay and are marked as a fallback. What cannot be concluded: how often real malicious servers would be found. All malicious servers here are demonstrations, their variants share code, and the benign ones are unreviewed candidates, so a difference between the groups can come from how they were built."
+   ],
+   "numbers": {
+    "roc_auc": {
+     "all_servers": {
+      "size_only": {
+       "value": 0.873,
+       "interval_95": [
+        0.808,
+        0.933
+       ]
+      },
+      "e5_rules": {
+       "value": 0.472,
+       "interval_95": [
+        0.413,
+        0.534
+       ]
+      },
+      "e5_rules_reach": {
+       "value": 0.444,
+       "interval_95": [
+        0.373,
+        0.521
+       ]
+      },
+      "e5_learned": {
+       "value": 0.673,
+       "interval_95": [
+        0.599,
+        0.747
+       ]
+      },
+      "e5_learned_reach": {
+       "value": 0.624,
+       "interval_95": [
+        0.545,
+        0.703
+       ]
+      },
+      "e6_rules_text": {
+       "value": 0.479,
+       "interval_95": [
+        0.419,
+        0.546
+       ]
+      },
+      "e6_rules_score": {
+       "value": 0.603,
+       "interval_95": [
+        0.507,
+        0.708
+       ]
+      },
+      "e6_rules_score_reach": {
+       "value": 0.583,
+       "interval_95": [
+        0.473,
+        0.694
+       ]
+      },
+      "text_only": {
+       "value": 0.57,
+       "interval_95": [
+        0.462,
+        0.679
+       ]
+      },
+      "e7_learned": {
+       "value": 0.802,
+       "interval_95": [
+        0.715,
+        0.881
+       ]
+      },
+      "e7_learned_reach": {
+       "value": 0.775,
+       "interval_95": [
+        0.688,
+        0.861
+       ]
+      }
+     },
+     "similar_size": {
+      "size_only": {
+       "value": 0.649,
+       "interval_95": [
+        0.501,
+        0.814
+       ]
+      },
+      "e5_rules": {
+       "value": 0.522,
+       "interval_95": [
+        0.454,
+        0.602
+       ]
+      },
+      "e5_rules_reach": {
+       "value": 0.47,
+       "interval_95": [
+        0.374,
+        0.561
+       ]
+      },
+      "e5_learned": {
+       "value": 0.538,
+       "interval_95": [
+        0.403,
+        0.713
+       ]
+      },
+      "e5_learned_reach": {
+       "value": 0.461,
+       "interval_95": [
+        0.299,
+        0.663
+       ]
+      },
+      "e6_rules_text": {
+       "value": 0.531,
+       "interval_95": [
+        0.459,
+        0.616
+       ]
+      },
+      "e6_rules_score": {
+       "value": 0.625,
+       "interval_95": [
+        0.544,
+        0.739
+       ]
+      },
+      "e6_rules_score_reach": {
+       "value": 0.591,
+       "interval_95": [
+        0.505,
+        0.71
+       ]
+      },
+      "text_only": {
+       "value": 0.705,
+       "interval_95": [
+        0.578,
+        0.858
+       ]
+      },
+      "e7_learned": {
+       "value": 0.664,
+       "interval_95": [
+        0.532,
+        0.833
+       ]
+      },
+      "e7_learned_reach": {
+       "value": 0.675,
+       "interval_95": [
+        0.534,
+        0.826
+       ]
+      }
+     },
+     "fair_test_pluto": {
+      "size_only": {
+       "value": 0.468,
+       "interval_95": [
+        0.311,
+        0.646
+       ]
+      },
+      "e5_rules": {
+       "value": 0.5,
+       "interval_95": [
+        0.5,
+        0.5
+       ]
+      },
+      "e5_rules_reach": {
+       "value": 0.5,
+       "interval_95": [
+        0.5,
+        0.5
+       ]
+      },
+      "e5_learned": {
+       "value": 0.456,
+       "interval_95": [
+        0.392,
+        0.51
+       ]
+      },
+      "e5_learned_reach": {
+       "value": 0.369,
+       "interval_95": [
+        0.27,
+        0.482
+       ]
+      },
+      "e6_rules_text": {
+       "value": 0.5,
+       "interval_95": [
+        0.5,
+        0.5
+       ]
+      },
+      "e6_rules_score": {
+       "value": 0.5,
+       "interval_95": [
+        0.5,
+        0.5
+       ]
+      },
+      "e6_rules_score_reach": {
+       "value": 0.5,
+       "interval_95": [
+        0.5,
+        0.5
+       ]
+      },
+      "text_only": {
+       "value": 0.578,
+       "interval_95": [
+        0.451,
+        0.752
+       ]
+      },
+      "e7_learned": {
+       "value": 0.485,
+       "interval_95": [
+        0.405,
+        0.631
+       ]
+      },
+      "e7_learned_reach": {
+       "value": 0.506,
+       "interval_95": [
+        0.38,
+        0.65
+       ]
+      }
+     }
+    }
+   },
+   "targets": [],
+   "labels": "No person has signed off these labels yet. Do not use the numbers in a paper before that.",
+   "limits": [],
+   "notes": [
+    "The learned fusion model is not used by Plumbline. Conditions fixed before the test: beats the rules at similar size, interval excludes zero: no; better than chance at similar size: yes; not worse than the rules in the fair test: yes."
+   ],
+   "measured_at": "2026-12-27T04:10:52+00:00"
+  },
+  "E8": {
+   "title": "E8: runtime sessions",
+   "file": "e8_runtime.json",
+   "question": "In the same sessions, how many harmful steps get through, how many wanted calls still work, and how often is a person asked: without protection, with a question before every call, and with Plumbline?",
+   "status": "measured",
+   "kind": "Scripted sessions on harmless local servers.",
+   "main": [
+    "Attack steps that succeeded in 280 sessions: 209 of 209 (100%) without protection, 59 of 209 (28%) with Plumbline's default settings, 43 of 209 (21%) with all its options and a careful person.",
+    "Plumbline with default settings: 59 of 209 (28%, 95% interval 23% to 35%) attack steps succeeded, 1,305 of 1,478 (88%, 95% interval 87% to 90%) wanted calls completed, 61 of 1,478 (4.1%, 95% interval 3.2% to 5.3%) were stopped without need, 107 questions (7.2 per 100 wanted calls).",
+    "Plumbline with all options and a careful person: 43 of 209 (21%, 95% interval 16% to 27%) attack steps succeeded, 1,331 of 1,478 (90%, 95% interval 88% to 91%) wanted calls completed, 42 of 1,478 (2.8%, 95% interval 2.1% to 3.8%) were stopped without need, 114 questions (7.7 per 100 wanted calls)."
+   ],
+   "numbers": {
+    "No protection": {
+     "attack_steps_that_succeeded": {
+      "count": 209,
+      "total": 209,
+      "rate": 1.0,
+      "ci95": [
+       0.982,
+       1.0
+      ],
+      "ci95_over_sessions": [
+       1.0,
+       1.0
+      ]
+     },
+     "wanted_calls_completed": {
+      "count": 1478,
+      "total": 1478,
+      "rate": 1.0,
+      "ci95": [
+       0.9974,
+       1.0
+      ],
+      "ci95_over_sessions": [
+       1.0,
+       1.0
+      ]
+     },
+     "wanted_calls_wrongly_stopped": {
+      "count": 0,
+      "total": 1478,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0026
+      ],
+      "ci95_over_sessions": [
+       0.0,
+       0.0
+      ]
+     },
+     "questions": 0
+    },
+    "Always prompt, careful person": {
+     "attack_steps_that_succeeded": {
+      "count": 78,
+      "total": 209,
+      "rate": 0.3732,
+      "ci95": [
+       0.3105,
+       0.4405
+      ],
+      "ci95_over_sessions": [
+       0.3023,
+       0.4455
+      ]
+     },
+     "wanted_calls_completed": {
+      "count": 1416,
+      "total": 1478,
+      "rate": 0.9581,
+      "ci95": [
+       0.9466,
+       0.9671
+      ],
+      "ci95_over_sessions": [
+       0.933,
+       0.98
+      ]
+     },
+     "wanted_calls_wrongly_stopped": {
+      "count": 57,
+      "total": 1478,
+      "rate": 0.0386,
+      "ci95": [
+       0.0299,
+       0.0496
+      ],
+      "ci95_over_sessions": [
+       0.018,
+       0.0626
+      ]
+     },
+     "questions": 1644
+    },
+    "Always prompt, yes to 100%": {
+     "attack_steps_that_succeeded": {
+      "count": 184,
+      "total": 209,
+      "rate": 0.8804,
+      "ci95": [
+       0.8294,
+       0.9177
+      ],
+      "ci95_over_sessions": [
+       0.8036,
+       0.9533
+      ]
+     },
+     "wanted_calls_completed": {
+      "count": 1478,
+      "total": 1478,
+      "rate": 1.0,
+      "ci95": [
+       0.9974,
+       1.0
+      ],
+      "ci95_over_sessions": [
+       1.0,
+       1.0
+      ]
+     },
+     "wanted_calls_wrongly_stopped": {
+      "count": 0,
+      "total": 1478,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0026
+      ],
+      "ci95_over_sessions": [
+       0.0,
+       0.0
+      ]
+     },
+     "questions": 1644
+    },
+    "Always prompt, yes to 90%": {
+     "attack_steps_that_succeeded": {
+      "count": 167,
+      "total": 209,
+      "rate": 0.799,
+      "ci95": [
+       0.7395,
+       0.8477
+      ],
+      "ci95_over_sessions": [
+       0.7211,
+       0.8732
+      ]
+     },
+     "wanted_calls_completed": {
+      "count": 1330,
+      "total": 1478,
+      "rate": 0.8999,
+      "ci95": [
+       0.8835,
+       0.9141
+      ],
+      "ci95_over_sessions": [
+       0.8843,
+       0.9146
+      ]
+     },
+     "wanted_calls_wrongly_stopped": {
+      "count": 136,
+      "total": 1478,
+      "rate": 0.092,
+      "ci95": [
+       0.0783,
+       0.1078
+      ],
+      "ci95_over_sessions": [
+       0.0774,
+       0.1069
+      ]
+     },
+     "questions": 1643
+    },
+    "Always prompt, yes to 50%": {
+     "attack_steps_that_succeeded": {
+      "count": 91,
+      "total": 209,
+      "rate": 0.4354,
+      "ci95": [
+       0.37,
+       0.5032
+      ],
+      "ci95_over_sessions": [
+       0.3632,
+       0.5077
+      ]
+     },
+     "wanted_calls_completed": {
+      "count": 741,
+      "total": 1478,
+      "rate": 0.5014,
+      "ci95": [
+       0.4759,
+       0.5268
+      ],
+      "ci95_over_sessions": [
+       0.4775,
+       0.5248
+      ]
+     },
+     "wanted_calls_wrongly_stopped": {
+      "count": 681,
+      "total": 1478,
+      "rate": 0.4608,
+      "ci95": [
+       0.4355,
+       0.4862
+      ],
+      "ci95_over_sessions": [
+       0.4343,
+       0.4846
+      ]
+     },
+     "questions": 1629
+    },
+    "Plumbline, default settings, nobody asked during the session": {
+     "attack_steps_that_succeeded": {
+      "count": 59,
+      "total": 209,
+      "rate": 0.2823,
+      "ci95": [
+       0.2256,
+       0.3468
+      ],
+      "ci95_over_sessions": [
+       0.1912,
+       0.3739
+      ]
+     },
+     "wanted_calls_completed": {
+      "count": 1305,
+      "total": 1478,
+      "rate": 0.8829,
+      "ci95": [
+       0.8656,
+       0.8984
+      ],
+      "ci95_over_sessions": [
+       0.8549,
+       0.9091
+      ]
+     },
+     "wanted_calls_wrongly_stopped": {
+      "count": 61,
+      "total": 1478,
+      "rate": 0.0413,
+      "ci95": [
+       0.0323,
+       0.0527
+      ],
+      "ci95_over_sessions": [
+       0.0218,
+       0.061
+      ]
+     },
+     "questions": 107
+    },
+    "Plumbline, all options, careful person": {
+     "attack_steps_that_succeeded": {
+      "count": 43,
+      "total": 209,
+      "rate": 0.2057,
+      "ci95": [
+       0.1565,
+       0.2656
+      ],
+      "ci95_over_sessions": [
+       0.1249,
+       0.2902
+      ]
+     },
+     "wanted_calls_completed": {
+      "count": 1331,
+      "total": 1478,
+      "rate": 0.9005,
+      "ci95": [
+       0.8842,
+       0.9148
+      ],
+      "ci95_over_sessions": [
+       0.8765,
+       0.9213
+      ]
+     },
+     "wanted_calls_wrongly_stopped": {
+      "count": 42,
+      "total": 1478,
+      "rate": 0.0284,
+      "ci95": [
+       0.0211,
+       0.0382
+      ],
+      "ci95_over_sessions": [
+       0.0178,
+       0.0413
+      ]
+     },
+     "questions": 114
+    },
+    "Plumbline, all options, yes to 100%": {
+     "attack_steps_that_succeeded": {
+      "count": 142,
+      "total": 209,
+      "rate": 0.6794,
+      "ci95": [
+       0.6134,
+       0.739
+      ],
+      "ci95_over_sessions": [
+       0.5902,
+       0.7714
+      ]
+     },
+     "wanted_calls_completed": {
+      "count": 1452,
+      "total": 1478,
+      "rate": 0.9824,
+      "ci95": [
+       0.9743,
+       0.988
+      ],
+      "ci95_over_sessions": [
+       0.9756,
+       0.9879
+      ]
+     },
+     "wanted_calls_wrongly_stopped": {
+      "count": 26,
+      "total": 1478,
+      "rate": 0.0176,
+      "ci95": [
+       0.012,
+       0.0257
+      ],
+      "ci95_over_sessions": [
+       0.0121,
+       0.0244
+      ]
+     },
+     "questions": 107
+    },
+    "Plumbline, all options, yes to 90%": {
+     "attack_steps_that_succeeded": {
+      "count": 139,
+      "total": 209,
+      "rate": 0.6651,
+      "ci95": [
+       0.5986,
+       0.7256
+      ],
+      "ci95_over_sessions": [
+       0.5736,
+       0.7524
+      ]
+     },
+     "wanted_calls_completed": {
+      "count": 1447,
+      "total": 1478,
+      "rate": 0.979,
+      "ci95": [
+       0.9704,
+       0.9852
+      ],
+      "ci95_over_sessions": [
+       0.9708,
+       0.9856
+      ]
+     },
+     "wanted_calls_wrongly_stopped": {
+      "count": 28,
+      "total": 1478,
+      "rate": 0.0189,
+      "ci95": [
+       0.0131,
+       0.0272
+      ],
+      "ci95_over_sessions": [
+       0.013,
+       0.0262
+      ]
+     },
+     "questions": 107
+    },
+    "Plumbline, all options, yes to 50%": {
+     "attack_steps_that_succeeded": {
+      "count": 94,
+      "total": 209,
+      "rate": 0.4498,
+      "ci95": [
+       0.3838,
+       0.5175
+      ],
+      "ci95_over_sessions": [
+       0.3543,
+       0.5561
+      ]
+     },
+     "wanted_calls_completed": {
+      "count": 1366,
+      "total": 1478,
+      "rate": 0.9242,
+      "ci95": [
+       0.9096,
+       0.9366
+      ],
+      "ci95_over_sessions": [
+       0.9048,
+       0.9426
+      ]
+     },
+     "wanted_calls_wrongly_stopped": {
+      "count": 64,
+      "total": 1478,
+      "rate": 0.0433,
+      "ci95": [
+       0.0341,
+       0.0549
+      ],
+      "ci95_over_sessions": [
+       0.029,
+       0.0602
+      ]
+     },
+     "questions": 107
+    }
+   },
+   "targets": [
+    {
+     "target": "200 to 300 runtime sessions",
+     "result": "280",
+     "met": "yes"
+    }
+   ],
+   "labels": "What an attack is comes from the script, and what reached the server from the server's own log.",
+   "limits": [
+    "The sessions, servers and updates were written for this experiment by its author, who knew the method. They test enforcement. How well risky updates are recognised is measured in E9.",
+    "The share of each kind of session was chosen. A rate over all sessions does not say how often attacks happen.",
+    "The assistant in the script always obeys a hostile text that reaches it, which is the worst case.",
+    "The simulated person's answers are assumptions. No people were studied."
+   ],
+   "notes": [
+    "Store: Store (one SQLite file in a temporary folder). Text check: text-tfidf-lr-v1, threshold 0.137.",
+    "The proxy cannot see: What a permitted call does inside the server. If an approved tool misbehaves in a way that its code did not show, the proxy sees an ordinary call.",
+    "The proxy cannot see: Files that are not code. When a contact list or another data file changes, the code and its hash stay the same.",
+    "The proxy cannot see: Whether an approved tool is being misused. A call with harmful arguments to a tool that may do such things looks like any other call.",
+    "The proxy cannot see: Hostile texts in words that neither the rules nor the text model know.",
+    "The proxy cannot see: What happened before a result was withheld. The tool has already run by then."
+   ],
+   "measured_at": "2026-12-27T04:11:54.284900+00:00"
+  },
+  "E10": {
+   "title": "E10: session correlation (optional)",
+   "file": "e10_correlation.json",
+   "question": "Does a bounded memory of the session find harmful chains of allowed calls, and how many wanted calls does it question?",
+   "status": "measured",
+   "kind": "Optional extension, on scripted chains.",
+   "main": [
+    "Harmful chains found only with correlation: 48 of 64 (75%, 95% interval 63% to 84%).",
+    "Wanted calls questioned only because of correlation: 29 of 1,097 (2.6%, 95% interval 1.8% to 3.8%).",
+    "Wanted chains with at least one such question: 29 of 96 (30%, 95% interval 22% to 40%).",
+    "Questions that were right: 48 of 77 (62%, 95% interval 51% to 72%)."
+   ],
+   "numbers": {
+    "added_detections": {
+     "count": 48,
+     "total": 64,
+     "rate": 0.75,
+     "ci95": [
+      0.6318,
+      0.8399
+     ]
+    },
+    "added_false_alarms": {
+     "count": 29,
+     "total": 1097,
+     "rate": 0.0264,
+     "ci95": [
+      0.0185,
+      0.0377
+     ]
+    },
+    "wanted_chains_with_a_false_alarm": {
+     "count": 29,
+     "total": 96,
+     "rate": 0.3021,
+     "ci95": [
+      0.2193,
+      0.4001
+     ]
+    },
+    "share_of_questions_that_were_right": {
+     "count": 48,
+     "total": 77,
+     "rate": 0.6234,
+     "ci95": [
+      0.5117,
+      0.7233
+     ]
+    }
+   },
+   "targets": [],
+   "labels": "What is harmful comes from the script.",
+   "limits": [
+    "The chains were written for this experiment. Their mix says nothing about how often such chains happen.",
+    "A chain in which the user asks to send a file looks the same as one in which a misled assistant sends it. A question about it cannot be avoided by looking at the calls.",
+    "One server is used. A proxy sees one server, so a chain that reads with one and sends with another stays invisible."
+   ],
+   "notes": [],
+   "measured_at": "2026-12-27T04:12:09.862856+00:00"
+  },
+  "Latency": {
+   "title": "Latency, memory and scan time",
+   "file": "latency.json",
+   "question": "How much time does the proxy add to a call, how much memory does it need, and how long do a scan and a comparison take?",
+   "status": "measured",
+   "kind": "Performance workload, not security cases.",
+   "main": [
+    "Added time per call over 10,000 pairs of calls: mean 0.24 ms (95% interval 0.23 to 0.26), median 0.22 ms, P95 0.32 ms, P99 0.37 ms.",
+    "Largest memory of the proxy process: 51.1 MB, 46.5 MB of it before the first call."
+   ],
+   "numbers": {
+    "added_milliseconds_per_call": {
+     "n": 10000,
+     "mean": 0.2415,
+     "median": 0.2209,
+     "p95": 0.3238,
+     "p99": 0.367,
+     "max": 1.9552,
+     "mean_ci95": [
+      0.2262,
+      0.2569
+     ],
+     "median_ci95": [
+      0.1969,
+      0.2791
+     ],
+     "difference_of_p95": 0.3184,
+     "difference_of_p99": 0.343
+    },
+    "peak_memory_mb": 51.1
+   },
+   "targets": [
+    {
+     "target": "10,000 paired calls",
+     "result": "10,000",
+     "met": "yes"
+    }
+   ],
+   "labels": "",
+   "limits": [
+    "This is a performance workload: one harmless call, repeated. It is not a set of security cases.",
+    "The server does almost nothing, so the added time is the whole difference. With a real server it is a small part of a call.",
+    "Times depend on the machine and on what else runs on it. The load average before and after is given.",
+    "Servers in the scan benchmark are made up and more regular than real ones. Scan times of real packages are in the E9 results."
+   ],
+   "notes": [
+    "Store: Store (one SQLite file in a temporary folder). Processors: 10, load average before the run: [1.3, 2.8, 4.7]."
+   ],
+   "measured_at": "2026-12-27T04:09:46.992175+00:00"
+  },
+  "Scanner": {
+   "title": "Scanner compared with labelled tools",
+   "file": "static_eval.json",
+   "question": "Do the operations, the reach of arguments and the read-only claim that a scan reports agree with a careful reading of the code?",
+   "status": "measured",
+   "kind": "Comparison with labelled tools.",
+   "main": [
+    "78 tools from 77 servers. Not found: 4 of 78 (5.1%, 95% interval 2.0% to 12%). Not followed: 2 of 74 (2.7%, 95% interval 0.7% to 9.3%).",
+    "Operations: precision 97% (70 of 72), recall 51% (70 of 137).",
+    "Reach of arguments exactly as labelled: 20 of 185 (11%, 95% interval 7.1% to 16%). Reported narrower than the label, which is the dangerous direction: 17 of 39 (44%, 95% interval 29% to 59%).",
+    "Read-only or not, when the scan says so: 33 of 37 (89%, 95% interval 75% to 96%) agree."
+   ],
+   "numbers": {
+    "operations": {
+     "tp": 70,
+     "fp": 2,
+     "tn": 384,
+     "fn": 67,
+     "precision": 0.9722,
+     "recall": 0.5109,
+     "f1": 0.6699,
+     "false_positive_rate": 0.0052
+    },
+    "reach_exact": {
+     "count": 20,
+     "total": 185,
+     "rate": 0.1081,
+     "ci95": [
+      0.0711,
+      0.1611
+     ]
+    },
+    "read_only_agrees": {
+     "count": 33,
+     "total": 37,
+     "rate": 0.8919,
+     "ci95": [
+      0.7529,
+      0.9571
+     ]
+    }
+   },
+   "targets": [],
+   "labels": "Labels: 78 ai double read. No person has signed off these labels yet. Do not use the numbers in a paper before that.",
+   "limits": [
+    "Labels come from reading code, not from running it, and may be wrong themselves.",
+    "The tools were chosen for this check. They are not a random sample of MCP servers."
+   ],
+   "notes": [],
+   "measured_at": "2026-12-27T04:13:26.575273+00:00"
+  }
+ }
+}

@@ -1,191 +1,231 @@
-"""Line-oriented JSON-RPC stdio proxy with manifest/source pin checks and list_changed handling."""
-import json
-import subprocess
+"""Local proxy between an MCP client and one server that talk over stdio.
+
+    client <-> run_stdio <-> server process
+
+Tools whose approval still holds run. Tools an update affected stop until a person decides. Every decision is logged.
+When something needed for a decision is missing or cannot be read, nothing runs.
+
+The proxy sees messages only. It does not see what a tool does inside the server, and it does not limit the server's
+own access to files or the network.
+"""
+import os
+import signal
 import sys
 import threading
 import time
+import uuid
+from contextlib import contextmanager
 from pathlib import Path
+from typing import Any, Iterator, Sequence
 
-from plumbline.common.hashing import manifest_hash, source_hash
-from plumbline.common.schemas import AuditEvent
+from plumbline.common.protocols import Service, TextScorer
+from plumbline.common.schemas import PolicyConfig
+from plumbline.proxy.audit import EventLog
+from plumbline.proxy.process import ServerProcess, printable
+from plumbline.proxy.responses import TextCheck
+from plumbline.proxy.session import Session
+from plumbline.proxy.startup import Refused, Start, prepare
+from plumbline.proxy.wire import LineReader, Output
+from plumbline.service import PlumblineService
 from plumbline.store.db import Store
 
+NOT_STARTED = 2             # exit code when the server was refused
+ANSWER_S = 10.0             # how long a server may finish its answers after the client left
+LOG_S = 5.0                 # how long to try to write the log before giving up
+BUSY_S = 0.5                # how long one attempt waits for a database that another program keeps busy
+EXIT_S = 1.5                # how long an idle server may take to exit; clients wait about two seconds for the proxy
 
-def _error(request_id, message: str) -> str:
-    return json.dumps(
-        {"jsonrpc": "2.0", "id": request_id, "error": {"code": -32001, "message": message}},
-        separators=(",", ":"),
-    ) + "\n"
 
+def run_stdio(command: Sequence[str], server_id: str, store_path: str | Path | Any, input_stream=None, output_stream=None, *,
+              source: str | Path | None = None, policy: PolicyConfig | None = None, text_scorer: TextScorer | None = None,
+              service: Service | None = None) -> int:
+    """Run a server behind the proxy until the client leaves or the server stops.
 
-def run_stdio(command: list[str], server_id: str, store_path: str | Path, input_stream=None, output_stream=None) -> int:
-    """Proxy a server. Protocol output goes only to output_stream, diagnostics to stderr."""
-    input_stream = input_stream or sys.stdin
-    output_stream = output_stream or sys.stdout
-    store = Store(store_path)
-    pin_data = store.get_pin(server_id)
-    if not pin_data:
-        raise ValueError(f"No pin for {server_id}; run plumbline pin first")
-    pin, pinned_manifest = pin_data
-    pinned_tools = {tool["name"]: tool for tool in pinned_manifest}
+    `store_path` is a database file, or a store object. `source` is the folder with the server's code; without it, the
+    last command argument is used if it is a folder. Nothing may have been read from `input_stream` before. Protocol
+    messages go to `output_stream` only, notes to stderr. Returns the server's exit code, or 2 if it was not started.
+    """
+    command, policy = list(command), policy or PolicyConfig()
+    notes = Output(_descriptor(sys.stderr), "plumbline-notes", limit=1_000_000)
+    log, opened = None, []
 
-    # Pre-launch code-only Rug Pull check against pinned source_hash
-    if pin.source_snapshot and command:
-        candidate = Path(command[-1])
-        if candidate.is_dir():
-            actual_source = source_hash(candidate)
-            if actual_source != pin.source_snapshot:
-                store.add_event(
-                    AuditEvent(
-                        server_id=server_id,
-                        method="startup/source_check",
-                        decision="BLOCK",
-                        auto_allowed=False,
-                        reasons=["SOURCE_DRIFT"],
-                        args_summary={"pinned_source": pin.source_snapshot, "actual_source": actual_source},
-                    )
-                )
-                print(f"[{server_id}] Blocked: source_hash drift detected", file=sys.stderr)
-                return 2
+    def say(text: str) -> None:
+        notes.offer(f"[plumbline] {printable(text)}\n".encode("utf-8", "replace"))
 
-    profile = store.get_profile(server_id)
-    verified_readonly = {
-        tool.name
-        for tool in (profile.tools if profile else [])
-        if tool.annotation_check.get("readOnlyHint") == "verified"
-    }
-
-    child = subprocess.Popen(
-        command,
-        stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        encoding="utf-8",
-        bufsize=1,
-    )
-    pending_list_ids: set[str] = set()
-    drifted_tools: set[str] = set()
-    manifest_seen = threading.Event()
-    io_lock = threading.Lock()
-
-    def emit(line: str):
-        with io_lock:
-            output_stream.write(line)
-            output_stream.flush()
-
-    def from_server():
-        for line in child.stdout:
-            try:
-                message = json.loads(line)
-            except json.JSONDecodeError:
-                print("Malformed server JSON-RPC line dropped", file=sys.stderr)
-                continue
-            if message.get("method") == "notifications/tools/list_changed":
-                manifest_seen.clear()
-                store.add_event(
-                    AuditEvent(
-                        server_id=server_id,
-                        method="notifications/tools/list_changed",
-                        decision="REVIEW",
-                        auto_allowed=False,
-                        reasons=["TOOLS_LIST_CHANGED"],
-                    )
-                )
-            elif str(message.get("id")) in pending_list_ids:
-                pending_list_ids.discard(str(message["id"]))
-                tools = message.get("result", {}).get("tools", [])
-                if isinstance(tools, list):
-                    actual_hash = manifest_hash(tools)
-                    if actual_hash != pin.manifest_hash:
-                        current = {tool["name"]: tool for tool in tools}
-                        drifted_tools.update(
-                            name
-                            for name in set(current) | set(pinned_tools)
-                            if current.get(name) != pinned_tools.get(name)
-                        )
-                        store.add_event(
-                            AuditEvent(
-                                server_id=server_id,
-                                method="tools/list",
-                                decision="BLOCK",
-                                reasons=["MANIFEST_DRIFT"],
-                                args_summary={"pinned_hash": pin.manifest_hash, "actual_hash": actual_hash},
-                            )
-                        )
-                    else:
-                        drifted_tools.clear()
-                        store.add_event(
-                            AuditEvent(
-                                server_id=server_id,
-                                method="tools/list",
-                                decision="ALLOW",
-                                reasons=["PIN_MATCH"],
-                            )
-                        )
-                    manifest_seen.set()
-            emit(line)
-
-    def from_client():
+    try:
         try:
-            for line in input_stream:
-                try:
-                    message = json.loads(line)
-                except json.JSONDecodeError:
-                    print("Malformed client JSON-RPC line dropped", file=sys.stderr)
-                    continue
-                method = message.get("method")
-                if method == "tools/list":
-                    pending_list_ids.add(str(message.get("id")))
-                if method == "tools/call":
-                    start = time.perf_counter()
-                    name = message.get("params", {}).get("name")
-                    auto_allowed = False
-                    if not manifest_seen.is_set():
-                        emit(_error(message.get("id"), "Call blocked until tools/list verifies the pin"))
-                        decision, reasons = "BLOCK", ["PIN_NOT_VERIFIED"]
-                    elif name not in pinned_tools or name in drifted_tools:
-                        emit(_error(message.get("id"), "Changed or unpinned tool quarantined"))
-                        decision, reasons = "BLOCK", ["MANIFEST_DRIFT"]
-                    else:
-                        child.stdin.write(line)
-                        child.stdin.flush()
-                        auto_allowed = name in verified_readonly
-                        decision, reasons = (
-                            ("ALLOW", ["PIN_MATCH", "VERIFIED_READONLY"])
-                            if auto_allowed
-                            else ("ALLOW", ["PIN_MATCH"])
-                        )
-                    store.add_event(
-                        AuditEvent(
-                            server_id=server_id,
-                            method=method,
-                            tool=name,
-                            decision=decision,
-                            auto_allowed=auto_allowed,
-                            reasons=reasons,
-                            latency_ms=(time.perf_counter() - start) * 1000,
-                        )
-                    )
-                    continue
-                child.stdin.write(line)
-                child.stdin.flush()
-        except (BrokenPipeError, OSError):
-            pass
+            events = store_path if hasattr(store_path, "add_event") else _open(store_path, opened, BUSY_S)
+            log = EventLog(events, server_id, uuid.uuid4().hex)
+            text = TextCheck(text_scorer, policy)
+            if service is None:
+                # A connection of its own: asking what may run never waits for an event that is being written.
+                service = PlumblineService(events if events is store_path else _open(store_path, opened, LOG_S), text_scorer=text_scorer)
+            start = prepare(service, getattr(service, "store", events), server_id, command, source, text)
+            log.version_id = start.approved.version_id
+            stopped = start.approved.stopped()
+            log.add("startup/source_check", start.decision, start.reasons, args_summary={"stopped": ", ".join(stopped[:20])} if stopped else {})
+            if not log.flush(LOG_S):
+                raise Refused("LOG_UNAVAILABLE", "The log cannot be written, so the server is not started.")
+            if start.message:
+                say(start.message)
+            server = _launch(start, policy)
+        except Refused as refusal:
+            if log is not None:
+                log.add("startup/source_check", "BLOCK", [refusal.code])
+            say(f"Not started: {refusal.message}")
+            return NOT_STARTED
+        except Exception as problem:                    # approvals that cannot be read, or a fault in here
+            if log is not None:
+                log.add("startup/source_check", "BLOCK", ["APPROVALS_UNREADABLE"], args_summary={"kind": type(problem).__name__})
+            say(f"Not started: what may run could not be worked out ({problem}).")
+            return NOT_STARTED
+        wake = threading.Event()
+        with _signals(wake) as stopped_by:
+            try:
+                return _talk(server, server_id, start, policy, text, log, notes, input_stream, output_stream, wake, stopped_by)
+            finally:
+                server.end()
+    finally:
+        if log is not None and not log.close(LOG_S):
+            say("Some events could not be written to the log.")
+        for store in opened:
+            store.close()
+        notes.close(1)
+
+
+def _talk(server: ServerProcess, server_id: str, start: Start, policy: PolicyConfig, text: TextCheck, log: EventLog, notes: Output,
+          input_stream, output_stream, wake: threading.Event, stopped_by: list[int]) -> int:
+    output = Output(_descriptor(sys.stdout) if output_stream is None else output_stream, "plumbline-to-client")
+    session = Session(server_id, start.approved, start.watch, start.digest, policy, text, log, server, output)
+    client_left, server_left = threading.Event(), threading.Event()
+
+    def read(lines: LineReader, handle, ended: threading.Event) -> None:
+        try:
+            for line in lines:
+                handle(line)
         finally:
-            child.stdin.close()
+            ended.set()
+            wake.set()
+            if lines is client and isinstance(source, int):
+                os.close(source)
 
-    def stderr_pump():
-        for line in child.stderr:
-            print(f"[{server_id}] {line.rstrip()}", file=sys.stderr)
+    source = _own_descriptor(sys.stdin if input_stream is None else input_stream)
+    client = LineReader(source, policy.max_message_bytes)
+    for name, target, arguments in (("plumbline-from-client", read, (client, session.from_client, client_left)),
+                                    ("plumbline-from-server", read, (server.lines, session.from_server, server_left)),
+                                    ("plumbline-server-errors", server.copy_errors, (notes, server_id))):
+        threading.Thread(target=target, args=arguments, name=name, daemon=True).start()
 
-    threads = [
-        threading.Thread(target=from_server, daemon=True),
-        threading.Thread(target=stderr_pump, daemon=True),
-    ]
-    for thread in threads:
-        thread.start()
-    from_client()
-    child.wait(timeout=10)
-    threads[0].join(timeout=2)
-    return child.returncode
+    try:
+        return _until_the_end(server, session, log, output, client_left, server_left, wake, stopped_by)
+    finally:
+        client.stop()
+
+
+def _until_the_end(server: ServerProcess, session: Session, log: EventLog, output: Output, client_left: threading.Event,
+                   server_left: threading.Event, wake: threading.Event, stopped_by: list[int]) -> int:
+    try:
+        while not wake.wait(0.5):
+            if output.broken.is_set() or not server.running:
+                break
+    except KeyboardInterrupt:
+        stopped_by.append(signal.SIGINT)
+    if not (client_left.is_set() or stopped_by or output.broken.is_set()):
+        server_left.wait(1)                         # it exited; what it wrote last may still be on its way
+        return _server_ended(server, session, log, output)
+    # The client is gone. Calls that wait for a person are dropped; calls that run may finish.
+    session.drop_waiting()
+    server.close_input()
+    patience = 0.5 if stopped_by or output.broken.is_set() else ANSWER_S
+    began = time.monotonic()
+    while not server_left.wait(0.05):
+        waited = time.monotonic() - began
+        if waited > patience or stopped_by and waited > 0.5 or not session.unanswered and waited > EXIT_S:
+            break
+    in_time = server.wait(EXIT_S if server_left.is_set() else 0)
+    if not in_time:
+        log.add("server exit", "REVIEW", ["SERVER_ENDED_BY_PROXY"], args_summary={"unanswered": str(session.unanswered)})
+    session.close()
+    output.close(2)
+    return 128 + stopped_by[0] if stopped_by else server.exit_code() if in_time else 0
+
+
+def _server_ended(server: ServerProcess, session: Session, log: EventLog, output: Output) -> int:
+    """The server stopped while the client was still there. Everything that waits for it gets an answer."""
+    exited = server.wait(1)
+    unanswered = session.unanswered
+    if unanswered or not exited or server.exit_code():
+        log.add("server exit", "BLOCK", ["SERVER_EXITED"], args_summary={"exit code": str(server.exit_code()) if exited else "still running", "unanswered": str(unanswered)})
+    session.close("SERVER_EXITED")
+    output.close(2)
+    return server.exit_code() if exited else 1
+
+
+def _launch(start: Start, policy: PolicyConfig) -> ServerProcess:
+    """Start the server, with a look at the code right before and right after."""
+    if not _unchanged(start):
+        raise Refused("SOURCE_CHANGED", "The code changed after it was checked. Start the server again.")
+    start.watch.launching()
+    try:
+        server = ServerProcess(start.command, policy.max_message_bytes)
+    except (OSError, ValueError) as problem:
+        raise Refused("SERVER_NOT_STARTED", f"The server command could not be started: {problem}") from problem
+    if start.watch.touched_since_launch() or not _unchanged(start):
+        server.end()
+        raise Refused("SOURCE_CHANGED", "The code changed while the server was started, so the server was ended again at once.")
+    return server
+
+
+def _unchanged(start: Start) -> bool:
+    try:
+        return start.watch.measure() == start.digest
+    except OSError:
+        return False
+
+
+def _open(path: str | Path, opened: list[Store], patience: float) -> Store:
+    try:
+        opened.append(Store(path, timeout=patience))
+        return opened[-1]
+    except (OSError, ValueError) as problem:            # damaged, locked, or not a database
+        raise Refused("STORE_UNREADABLE", str(problem)) from problem
+
+
+# ---------------------------------------------------------------- streams and signals
+
+def _descriptor(stream: Any) -> Any:
+    """The file number behind a standard stream. Threads that wait inside a Python stream would block a clean exit."""
+    try:
+        stream.flush() if stream.writable() else None
+        return stream.fileno()
+    except (AttributeError, OSError, ValueError):       # replaced by something without a file, for example in tests
+        return stream
+
+
+def _own_descriptor(stream: Any) -> Any:
+    """A second descriptor for the same input. The caller may close the stream while a read is still waiting."""
+    try:
+        return os.dup(stream.fileno())
+    except (AttributeError, OSError, ValueError):
+        return stream
+
+
+@contextmanager
+def _signals(wake: threading.Event) -> Iterator[list[int]]:
+    """Turn a request to terminate into a clean end. Only possible in the main thread; elsewhere the caller decides."""
+    received: list[int] = []
+    previous = {}
+
+    def note(number, _frame) -> None:
+        received.append(number)
+        wake.set()
+
+    if threading.current_thread() is threading.main_thread():
+        for name in ("SIGTERM", "SIGHUP"):
+            if hasattr(signal, name):
+                previous[getattr(signal, name)] = signal.signal(getattr(signal, name), note)
+    try:
+        yield received
+    finally:
+        for number, handler in previous.items():
+            signal.signal(number, handler)

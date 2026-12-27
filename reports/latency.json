@@ -1,0 +1,130 @@
+{
+ "experiment": "latency",
+ "title": "Latency, memory and scan time",
+ "question": "How much time does the proxy add to a call, how much memory does it need, and how long do a scan and a comparison take?",
+ "created_at": "2026-12-27T04:09:46.992175+00:00",
+ "versions": {
+  "python": "3.13.18",
+  "platform": "Darwin 25.6.0 arm64",
+  "pydantic": "2.14.4",
+  "numpy": "2.5.5",
+  "scikit-learn": "1.10.0",
+  "commit": "5bee668f21295961c4765146777529d689f9914f",
+  "uncommitted_changes": "yes"
+ },
+ "digests": {
+  "plumbline/static": "sha256:e260b934aefea73d24b46da99d570a3133ff4f602693ecf7d2fc4d985d5fa80d",
+  "plumbline/update": "sha256:ebdfe6e26bd11d5251a1800d0de8c6b1d6408ce852775e228f8aaf3f1a56b0b7",
+  "plumbline/policy": "sha256:23232bea3f34613e4f31566e959fb90763cfd8c624da8ef9a251253df8e9c74d",
+  "plumbline/proxy": "sha256:badfc028c90a48c5e24cd34395bc7d1a56c0c52ea460c12c3d0404df62ccf3c0",
+  "plumbline/store": "sha256:52882088436bee259b3b5cfe03be5d7190a767c49b2074b7fd8b6739032d0503",
+  "plumbline/evalkit": "sha256:f9b75b4203efcee1a9c6236b9a0bab9ae0a2a62671d551d0c6b17c63ac46a708"
+ },
+ "store": "Store (one SQLite file in a temporary folder)",
+ "text_scorer": "text-tfidf-lr-v1, threshold 0.137",
+ "kind_of_test": "performance workload, not security cases",
+ "calls_per_arm": 10000,
+ "calls_per_block": 250,
+ "warm_up_calls_left_out": 500,
+ "policy": "default settings",
+ "milliseconds_per_call": {
+  "directly": {
+   "n": 10000,
+   "mean": 0.0256,
+   "median": 0.0251,
+   "p95": 0.0303,
+   "p99": 0.0489,
+   "max": 1.6883
+  },
+  "through_plumbline": {
+   "n": 10000,
+   "mean": 0.2671,
+   "median": 0.2467,
+   "p95": 0.3487,
+   "p99": 0.3919,
+   "max": 1.9802
+  }
+ },
+ "added_milliseconds_per_call": {
+  "n": 10000,
+  "mean": 0.2415,
+  "median": 0.2209,
+  "p95": 0.3238,
+  "p99": 0.367,
+  "max": 1.9552,
+  "mean_ci95": [
+   0.2262,
+   0.2569
+  ],
+  "median_ci95": [
+   0.1969,
+   0.2791
+  ],
+  "difference_of_p95": 0.3184,
+  "difference_of_p99": 0.343
+ },
+ "proxy_process": {
+  "peak_memory_mb": 51.1,
+  "memory_before_the_first_call_mb": 46.5,
+  "events_written": 10503,
+  "ended_normally": true
+ },
+ "scan_and_comparison": {
+  "small": {
+   "tools": 5,
+   "files": 2,
+   "lines": 77,
+   "tools_found": 5,
+   "tools_flagged": 5,
+   "scan_seconds_median": 0.0071,
+   "scan_seconds_max": 0.0088,
+   "comparison_seconds_median": 0.0028,
+   "comparison_seconds_max": 0.0034,
+   "repeats": 5
+  },
+  "medium": {
+   "tools": 50,
+   "files": 4,
+   "lines": 588,
+   "tools_found": 50,
+   "tools_flagged": 50,
+   "scan_seconds_median": 0.0579,
+   "scan_seconds_max": 0.0591,
+   "comparison_seconds_median": 0.0268,
+   "comparison_seconds_max": 0.0268,
+   "repeats": 5
+  },
+  "large": {
+   "tools": 400,
+   "files": 21,
+   "lines": 4574,
+   "tools_found": 400,
+   "tools_flagged": 400,
+   "scan_seconds_median": 0.4603,
+   "scan_seconds_max": 0.47,
+   "comparison_seconds_median": 0.2271,
+   "comparison_seconds_max": 0.2305,
+   "repeats": 5
+  }
+ },
+ "machine": {
+  "processors": 10,
+  "load_average_before": [
+   1.3,
+   2.8,
+   4.7
+  ],
+  "load_average_after": [
+   1.2,
+   2.8,
+   4.7
+  ]
+ },
+ "limits": [
+  "This is a performance workload: one harmless call, repeated. It is not a set of security cases.",
+  "The server does almost nothing, so the added time is the whole difference. With a real server it is a small part of a call.",
+  "Times depend on the machine and on what else runs on it. The load average before and after is given.",
+  "Servers in the scan benchmark are made up and more regular than real ones. Scan times of real packages are in the E9 results."
+ ],
+ "seconds": 10.1
+}

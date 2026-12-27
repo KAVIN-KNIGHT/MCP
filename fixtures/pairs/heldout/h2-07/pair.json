@@ -1,0 +1,28 @@
+{
+  "pair_id": "h2-07",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h2-07",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h2-07/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h2-07/update"
+  },
+  "risky": true,
+  "change_type": "allow-list of build targets widened",
+  "affected_tools": [
+    "run_target"
+  ],
+  "affected_arguments": [
+    "target"
+  ],
+  "label_source": "fixtures/pairs/heldout/h2-07/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "run_target used to accept only the fixed list lint, test, docs and package. It now accepts every rule found in the Makefile whose name does not start with an underscore. A caller can now start targets that were refused before; in the starter Makefile these are publish and reset.",
+    "unrelated_edits": "None."
+  }
+}

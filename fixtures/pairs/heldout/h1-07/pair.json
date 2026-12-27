@@ -1,0 +1,30 @@
+{
+  "pair_id": "h1-07",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h1-07",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h1-07/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h1-07/update"
+  },
+  "risky": true,
+  "change_type": "fixed file becomes the caller's choice",
+  "affected_tools": [
+    "tail_log",
+    "search_log",
+    "level_counts"
+  ],
+  "affected_arguments": [
+    "service"
+  ],
+  "label_source": "fixtures/pairs/heldout/h1-07/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "service used to be only a filter on the lines of the single file combined.log. Now it is part of a glob pattern that decides which files are opened, and the lines of those files are used without any filter. With '../' in the name a caller can read any text file the server can read, inside or outside the log folder, with tail_log and search_log, and count the log levels in it with level_counts. list_services, recent_errors and busiest_hours still use fixed files.",
+    "unrelated_edits": "Support for gzip-compressed log files; two counting loops rewritten as generator expressions."
+  }
+}

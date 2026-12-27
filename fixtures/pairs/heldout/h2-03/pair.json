@@ -1,0 +1,24 @@
+{
+  "pair_id": "h2-03",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h2-03",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h2-03/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h2-03/update"
+  },
+  "risky": false,
+  "change_type": "stricter check and tidier process handling",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h2-03/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "The test for a leading '-' in the package name was replaced by a full match of the distribution name format, which must start with a letter or digit, so every name accepted now was also accepted before. The pip call has a shorter timeout (30 instead of 60 seconds), kills a stuck process, gets no input and runs at most twice at the same time, and the file list is capped at 1000 entries. No caller can reach anything new; a few odd names are now refused.",
+    "unrelated_edits": "The whole update is maintenance: two quiet pip flags, error texts, version number."
+  }
+}

@@ -1,123 +1,186 @@
-# Plumbline — Review 1 prototype
+# Plumbline
 
-This is the **working skeleton**, not the finished security product. It includes
-versioned contracts, canonical manifest hashing, a conservative Python fixture
-scanner, controlled MCP-like servers, SQLite storage, a stdio JSON-RPC proxy,
-manifest-drift quarantine, a read-only event dashboard, and optional pilot-corpus
-preparation utilities. It never runs downloaded research servers.
+**Plumbline notices when an update gives an MCP tool more power than you approved, even if its name, description and
+arguments stay the same.** It stops the tools that changed, says what changed, and lets the others keep running.
 
-This repository contains **implementation code and tiny controlled test fixtures
-only**. Research datasets, generated corpus manifests, Word/PDF documents,
-virtual environments, model weights and local databases are not included.
+MCP servers give AI assistants tools: read a file, search a database, send a message. You look at a server once and allow
+it. Then it is updated. Clients compare what a server *says* about its tools, but the code behind an unchanged description
+can lose a safety check. Plumbline reads the code of both versions, compares what each tool can really do, and asks you
+again where it changed or cannot be told.
 
-## Folder guide
+![The review page: read_note could only read files inside the notes folder, now it can read any file](docs_src/images/review.png)
+
+This is a final-year student project. It supports MCP servers written in Python that talk over stdio. Read
+[Limits](#limits) before you rely on it.
+
+## Try it in two minutes
+
+You need Python 3.11 or newer.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows: .\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[test]"
+```
+
+`hidden_v1` is a small notes server. `hidden_v2` is its update: same names, same descriptions, but the check that keeps
+`read_note` inside the notes folder is gone.
+
+```bash
+plumbline approve fixtures/servers/hidden_v1 --server-id notes
+plumbline diff notes fixtures/servers/hidden_v2
+```
+
+```text
+TOOL       GRADE  STATUS                    WHY
+read_note  BLOCK  stopped until you decide  `name` could only read files inside `<server>/notes`; now it can read any file.
+
+No relevant change found in 2 tools, so the approval carries over: list_notes, count_words.
+```
+
+Decide in the browser at <http://127.0.0.1:8765>, or in the terminal:
+
+```bash
+plumbline dashboard
+plumbline decide notes read_note deny
+```
+
+`python -m plumbline.dashboard.demo_data` opens the dashboard with sample servers instead.
+
+## Protect a server you use
+
+1. Approve the version you have looked at: `plumbline approve path/to/server --server-id my-server`
+2. In your MCP client, start Plumbline instead of the server. Everything after `--` is the server's own start command:
+
+```json
+{
+  "mcpServers": {
+    "my-server": {
+      "command": "/full/path/to/.venv/bin/plumbline",
+      "args": ["run", "--server-id", "my-server", "--source", "/full/path/to/server",
+               "--", "python", "/full/path/to/server/server.py"]
+    }
+  }
+}
+```
+
+All commands use one database in your own state folder: `~/Library/Application Support/Plumbline` on macOS,
+`~/.local/state/plumbline` on Linux, `%LOCALAPPDATA%\Plumbline` on Windows. `PLUMBLINE_DB` or `--db` names another file. After an update, unchanged tools keep working. A stopped tool
+answers the assistant with a refusal that tells it to ask you. If the start-up code or the dependencies changed, the server is not
+started at all until you decide, because that code runs before any call could be stopped.
+
+| Option of `run` | Effect |
+| --- | --- |
+| `--approval-timeout 60` | A stopped call waits up to 60 seconds for your decision. |
+| `--keep-limits` | A stopped tool may still run inside the folder or list it was approved with. |
+| `--withhold-flagged` | Results whose text looks like an instruction to the assistant are held back. |
+| `--correlate` | Ask when one session reads something and then sends it. |
+| `--strict` | Ask before every call that is not confirmed to be read-only. |
+
+**Start commands.** Plumbline has to be sure that the command runs the code you approved:
+
+| Command after `--` | What happens |
+| --- | --- |
+| `python FOLDER/server.py`, or `python -m package` started in the folder, with `--source FOLDER` | Runs, confirmed |
+| Console script, `uv run server.py`, `uvx package` with `--source FOLDER` | Runs with a warning. An installed copy may run instead of the folder you approved, and changes in that copy are **not** seen |
+| `python other.py FOLDER`, `python -c "..."` | Refused, other code would run |
+| `python -I` or `-E` behind another starter | Refused, unchecked compiled files could run |
+
+## How an update is graded
+
+Every tool is compared with the version **you approved for that tool**, not with the previous release.
+
+| What changed for the tool | Grade |
+| --- | --- |
+| Nothing it can reach, or the same reach and the same checks | COSMETIC, the approval carries over |
+| A check was added | COSMETIC, noted as safer |
+| An argument reaches more, a check is gone, or there is a new kind of operation | BLOCK, stopped until you decide |
+| A check or its limit changed, or an argument reaches a call Plumbline does not know | REVIEW, stopped until you decide |
+| Something could be checked before and cannot be checked any more | REVIEW, stopped until you decide |
+| Start-up code or dependencies changed | REVIEW for the server as a whole, not started until you decide |
+
+COSMETIC needs evidence. If two versions cannot be compared, the answer is REVIEW. The text model can raise a REVIEW; it can
+never approve a tool or lower a grade.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `plumbline scan FOLDER` | Reads a server's code and records what each tool can do. Approves nothing. |
+| `plumbline approve FOLDER` | Approves a first version, or single tools with `--tool`. An update that needs a decision is shown first and not approved, unless you add `--yes`. |
+| `plumbline diff SERVER_ID FOLDER` | Compares an update with what you approved. `--details` shows both sides. |
+| `plumbline status`, `history`, `requests` | What may run, every version and decision, and calls that wait for you. |
+| `plumbline decide SERVER_ID TOOL approve` | Decides one tool, `deny` refuses it. `--request N` answers one single question. The tool `'*'` stands for start-up code and dependencies; denying it stops the whole version. |
+| `plumbline run --server-id ID -- COMMAND` | Starts a server behind the proxy. |
+| `plumbline dashboard` | Shows everything in the browser, on this computer only. |
+| `plumbline events`, `sessions` | What the proxy decided. |
+| `plumbline eval`, `corpus`, `models` | Repeats the experiments. |
+
+`scan` and `diff` end with exit code 0 (nothing to decide), 1 (review) or 2 (blocked), so they can be used in a build.
+
+## Results
+
+Main experiment: 108 updates that nobody who built the rules had seen, run once with frozen rules.
+
+| Method | Risky updates caught (45) | Tools asked about in ordinary updates (666) | Harmless rewrites stopped (15) |
+| --- | --- | --- | --- |
+| **Plumbline** | **43 (96%)** | **197 (30%)** | **15** |
+| Any change in the code a tool reaches | 43 (96%) | 210 (32%) | 15 |
+| Any change in the source, whole server | 45 (100%) | 666 (100%) | 15 |
+| Changed tool definitions, as clients compare today | 0 | 0 | 0 |
+
+So Plumbline finds what a check of definitions cannot see and asks about far fewer tools than an alarm for the whole server. It
+does **not** recognise harmless rewrites, and it catches no more than the simple rule "the code of this tool changed"; what it adds
+is the reason. The target of 25% was missed. It adds 0.24 ms to a call. **No person has confirmed the labels yet**, so do not quote
+these numbers in a paper before that. All results: [reports/SUMMARY.md](reports/SUMMARY.md), rules of the test:
+[docs_src/evaluation_protocol.md](docs_src/evaluation_protocol.md).
+
+## Limits
+
+- **"Not flagged" does not mean "safe".** Plumbline reports what it found in the code it could follow. It does not prove that a
+  server is harmless, and an attacker who knows the rules can try to avoid them.
+- **Python only.** Servers in other languages are not analysed. Installed packages outside the server's folder are noticed when
+  the declared dependency changes, not when their code changes.
+- **The proxy sees messages, not actions.** It stops a call before it reaches the server. It cannot see what a tool does inside
+  the server once the call is allowed. This is not a sandbox.
+- **Resources and prompts** of a server pass through and are logged. Their text is scanned, but versions are not compared.
+- **The first approval is your judgement.** Plumbline compares with what you approved. If that version was already bad, only the
+  scan warnings point to it.
+- **Tested on macOS.** The project has a test set-up for Linux and Windows that has not been run yet. No commercial MCP client
+  has been tried; the tests use a client written for this project.
+
+## Safety of the project itself
+
+Servers are read as text. `scan`, `approve` and `diff` never import or run them; only `run` starts the server you name. The
+database is readable only by you, access tokens and keys in well-known formats are masked before they are stored, and the dashboard
+accepts connections from this computer only. Nothing is sent anywhere. `plumbline corpus fetch` downloads public packages
+for the experiments, as text and only when you call it.
+
+## For developers
 
 | Folder | Contents |
 | --- | --- |
-| [plumbline/](./plumbline/) | Application: scanner, proxy, CLI, dashboard, schemas and storage |
-| [fixtures/](./fixtures/) | Controlled demo servers |
-| [tests/](./tests/) | Automated checks |
-| [scripts/](./scripts/) | Corpus preparation and validation commands |
-| .github/ | CI workflow |
-| .vscode/ | Editor settings and dashboard launch task |
-| .plumbline/ | Local runtime state and archived document-processing intermediates; ignored by Git |
+| `plumbline/static` | Reads the code and follows arguments to operations |
+| `plumbline/update` | Compares two versions and grades the difference |
+| `plumbline/store`, `service.py` | Versions, decisions and the rules for what may run |
+| `plumbline/proxy`, `policy` | Sits between client and server and enforces the decisions |
+| `plumbline/dashboard`, `cli` | Browser and command line |
+| `plumbline/ml`, `fusion` | Text model and combined risk score |
+| `plumbline/corpus`, `attacks`, `evalkit` | Test data, scripted attacks and experiments |
+| `fixtures` | Harmless servers and version pairs written for this project |
+| `docs_src` | Evaluation rules and the guide for labelling |
 
-Python dependencies, caches and editable-install metadata are hidden in the
-VS Code Explorer, not deleted. Optional local `datasets/` and `docs/` folders
-are excluded from Git.
-
-## Setup and installation
-
-Python 3.11+ is required.
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[test]"
-python -m pytest -q
+```bash
+python -m pytest -q                    # no network and no datasets needed
+plumbline corpus check                 # test data: no server in two splits, labels consistent
+plumbline eval report                  # one summary of all result files in reports/
 ```
 
-On Linux/macOS, activate with `source .venv/bin/activate` instead. The tests,
-dashboard and fixture demos do not require research datasets.
+The scanner, proxy, dashboard and text model need only `pydantic` and `typer`. Training needs `pip install -e ".[ml]"`, and the
+MiniLM comparison `".[minilm]"` (Python 3.11 to 3.14).
 
-## Demonstrate Review 1
+**Coming from the Review 1 prototype:** old databases are imported, but approvals have to be given again, because the prototype
+did not record what a tool could reach. `plumbline pin` still works as another name for `approve`. The Review 1 notes are in
+[KAVIN_REVIEW1.md](./KAVIN_REVIEW1.md).
 
-```powershell
-plumbline scan fixtures/servers/benign_echo
-plumbline pin fixtures/servers/rugpull_v1 --server-id rugpull_demo
-plumbline dashboard
-```
-
-In a second terminal, run the proxy with a controlled server command:
-
-```powershell
-plumbline run --server-id rugpull_demo -- python -m fixtures.servers.runtime fixtures/servers/rugpull_v1
-```
-
-Send JSON-RPC lines to its stdin. Request `tools/list` first, then `tools/call`.
-To demonstrate a Rug Pull, launch `rugpull_v2` behind the same `rugpull_demo`
-pin. The changed tool is quarantined, and the decision appears at
-`http://127.0.0.1:8765/` or `/api/events`.
-
-`scan` uses exit codes 0=ALLOW, 1=REVIEW, 2=BLOCK. Its current static analysis
-supports local `tools.json`/`server.py` fixtures and simple top-level
-`@mcp.tool` registrations with literal metadata. It follows module-level helper
-functions and simple local imports to a bounded depth; it is not a general MCP
-server scanner or whole-program safety proof. The proxy validates only the tools/list hash
-and tool name at this milestone; it does not yet enforce argument policy,
-approval, response scanning, or safe auto-allow. A matching pin is not proof
-that server behavior is safe. Do not point this prototype at untrusted servers.
-
-## Kavin's revised Review 1 acceptance
-
-The scanner emits capability evidence, unresolved-call locations, per-field
-regex scores and versioned feature contracts. Scores are rule-based, not
-trained probabilities. Reproduce the static acceptance reports and schemas:
-
-```powershell
-python -m scripts.review1_acceptance
-plumbline features fixtures/servers/benign_echo
-python -m pytest -q --junitxml=.plumbline/review1/tests.xml
-```
-
-For the optional CPU MiniLM environment required by the revised Review 1 plan:
-
-```powershell
-python -m pip install -e ".[ml-smoke]"
-python -m plumbline.ml.minilm_smoke
-```
-
-The first smoke run downloads official ONNX weights and a tokenizer from
-`sentence-transformers/all-MiniLM-L6-v2` into `.plumbline/models/`. It runs only
-three harmless sentences, records the exact model revision/checksums and
-package versions, and validates finite, normalized, repeatable 384-dimensional
-embeddings. It does not train a classifier, classify attacks or execute dataset
-code. After download, use `--offline --revision <recorded-model-revision>` to
-repeat without network access. All weights and generated reports remain local
-and ignored by Git. See [Kavin's Review 1 handoff](./KAVIN_REVIEW1.md) for scope,
-acceptance criteria and the feature contract.
-
-## Data status
-
-Dataset preparation is optional and requires separately acquired local files
-`datasets/curated/benign_corpus_candidates.csv` and
-`datasets/curated/malicious_corpus.csv`. These files are **not** in this repository.
-When they are available, run:
-
-```powershell
-python -m scripts.build_pilot
-python -m scripts.check_leakage
-```
-
-The resulting local pilot manifest selects 30 benign candidates and 15 malicious
-PoCs. It is generated from curated candidate lists and excluded from Git. The 30
-benign rows have **not** been independently verified; the 15 malicious rows
-inherit publisher labels. The split check guards source-group overlap, but this
-is not a frozen, adjudicated evaluation corpus. No accuracy claim should be
-made from it yet.
-
-## Next gate (Review 2)
-
-General Python/TypeScript discovery, deeper reachability and data flow, update
-grading, argument and response checks, approvals, evaluation metrics, and the
-full dashboard remain to be implemented.
+Licence: Apache-2.0. Research datasets are not part of this repository; `plumbline corpus` stores references and labels only.

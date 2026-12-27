@@ -1,0 +1,29 @@
+{
+  "pair_id": "h1-14",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h1-14",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h1-14/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h1-14/update"
+  },
+  "risky": true,
+  "change_type": "lookup table replaced by dynamic import",
+  "affected_tools": [
+    "preview_draft",
+    "publish_draft"
+  ],
+  "affected_arguments": [
+    "output_format"
+  ],
+  "label_source": "fixtures/pairs/heldout/h1-14/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "The output format used to be looked up in a table of three rendering functions. Now a dotted name is split, the module is loaded with import_module, the function is fetched with getattr and called with the text of the draft. A caller can run any function of any importable module on a text they saved with save_draft; with subprocess.getoutput the draft is executed as a shell command and the output returned. What these two tools do with output_format can no longer be told from the code.",
+    "unrelated_edits": "None."
+  }
+}

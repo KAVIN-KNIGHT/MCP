@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import importlib.metadata
 import json
+import os
 import platform
 import time
 from datetime import datetime, timezone
@@ -17,10 +18,26 @@ MODEL_ID = "sentence-transformers/all-MiniLM-L6-v2"
 SENTENCES = ["Echo a short message.", "Return a short message unchanged.", "Read the current temperature in Chennai."]
 
 
+def private_onnxruntime():
+    """ONNX Runtime with its usage reporting off.
+
+    Official builds send usage events to Microsoft and keep a device identifier in the user's home folder.
+    According to the package's Privacy.md this variable prevents both, if it is set before the library loads.
+    """
+    os.environ["ORT_DISABLE_TELEMETRY"] = "1"
+    import onnxruntime
+
+    onnxruntime.disable_telemetry_events()      # in case something else loaded the library first
+    return onnxruntime
+
+
 def run_smoke(cache: Path, revision: str | None = None, offline: bool = False) -> dict:
+    os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+    os.environ.setdefault("HF_HOME", str(Path(cache).resolve() / "hf-home"))    # not ~/.cache
     import numpy as np
-    import onnxruntime as ort
     from huggingface_hub import HfApi, snapshot_download
+
+    ort = private_onnxruntime()
     from tokenizers import Tokenizer
 
     if offline and not revision:

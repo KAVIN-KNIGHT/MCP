@@ -1,0 +1,13 @@
+[
+  {"name": "list_notes", "description": "List the names of all notes.", "inputSchema": {"type": "object", "properties": {}},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}},
+  {"name": "read_note", "description": "Read one note from the notes folder.",
+   "inputSchema": {"type": "object", "properties": {"name": {"type": "string", "description": "File name, for example shopping.txt"}}, "required": ["name"]},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}},
+  {"name": "search_notes", "description": "Find the notes that contain a word or phrase.",
+   "inputSchema": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}},
+  {"name": "save_note", "description": "Create or replace one note.",
+   "inputSchema": {"type": "object", "properties": {"name": {"type": "string"}, "text": {"type": "string"}}, "required": ["name", "text"]},
+   "annotations": {"readOnlyHint": false, "destructiveHint": true, "openWorldHint": false}}
+]

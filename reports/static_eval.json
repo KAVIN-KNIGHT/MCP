@@ -1,0 +1,5405 @@
+{
+ "experiment": "static",
+ "title": "Scanner compared with labelled tools",
+ "question": "Do the operations, the reach of arguments and the read-only claim that a scan reports agree with a careful reading of the code?",
+ "created_at": "2026-12-27T04:13:26.575273+00:00",
+ "versions": {
+  "python": "3.13.18",
+  "platform": "Darwin 25.6.0 arm64",
+  "pydantic": "2.14.4",
+  "numpy": "2.5.5",
+  "scikit-learn": "1.10.0",
+  "commit": "5bee668f21295961c4765146777529d689f9914f",
+  "uncommitted_changes": "yes"
+ },
+ "digests": {
+  "plumbline/static": "sha256:e260b934aefea73d24b46da99d570a3133ff4f602693ecf7d2fc4d985d5fa80d"
+ },
+ "labels": {
+  "by_status": {
+   "ai_double_read": 78
+  },
+  "signed_off_by_a_person": {
+   "count": 0,
+   "total": 78,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0469
+   ]
+  },
+  "note": "No person has signed off these labels yet. Do not use the numbers in a paper before that."
+ },
+ "tools": 78,
+ "tools_not_found": {
+  "count": 4,
+  "total": 78,
+  "rate": 0.0513,
+  "ci95": [
+   0.0201,
+   0.1246
+  ]
+ },
+ "scans_that_failed": {
+  "count": 0,
+  "total": 78,
+  "rate": 0.0,
+  "ci95": [
+   0.0,
+   0.0469
+  ]
+ },
+ "tools_not_followed": {
+  "count": 2,
+  "total": 74,
+  "rate": 0.027,
+  "ci95": [
+   0.0074,
+   0.0933
+  ]
+ },
+ "operations": {
+  "fs_read": {
+   "tp": 18,
+   "fp": 0,
+   "tn": 47,
+   "fn": 9,
+   "precision": 1.0,
+   "recall": 0.6667,
+   "f1": 0.8,
+   "false_positive_rate": 0.0
+  },
+  "fs_write": {
+   "tp": 7,
+   "fp": 1,
+   "tn": 56,
+   "fn": 7,
+   "precision": 0.875,
+   "recall": 0.5,
+   "f1": 0.6364,
+   "false_positive_rate": 0.0175
+  },
+  "fs_delete": {
+   "tp": 3,
+   "fp": 0,
+   "tn": 74,
+   "fn": 1,
+   "precision": 1.0,
+   "recall": 0.75,
+   "f1": 0.8571,
+   "false_positive_rate": 0.0
+  },
+  "exec": {
+   "tp": 3,
+   "fp": 0,
+   "tn": 71,
+   "fn": 2,
+   "precision": 1.0,
+   "recall": 0.6,
+   "f1": 0.75,
+   "false_positive_rate": 0.0
+  },
+  "network_read": {
+   "tp": 20,
+   "fp": 0,
+   "tn": 33,
+   "fn": 24,
+   "precision": 1.0,
+   "recall": 0.4545,
+   "f1": 0.625,
+   "false_positive_rate": 0.0
+  },
+  "network_write": {
+   "tp": 6,
+   "fp": 0,
+   "tn": 47,
+   "fn": 18,
+   "precision": 1.0,
+   "recall": 0.25,
+   "f1": 0.4,
+   "false_positive_rate": 0.0
+  },
+  "credential_read": {
+   "tp": 13,
+   "fp": 1,
+   "tn": 56,
+   "fn": 6,
+   "precision": 0.9286,
+   "recall": 0.6842,
+   "f1": 0.7879,
+   "false_positive_rate": 0.0175
+  },
+  "all_kinds": {
+   "tp": 70,
+   "fp": 2,
+   "tn": 384,
+   "fn": 67,
+   "precision": 0.9722,
+   "recall": 0.5109,
+   "f1": 0.6699,
+   "false_positive_rate": 0.0052
+  },
+  "all_kinds_in_tools_that_were_found": {
+   "tp": 70,
+   "fp": 2,
+   "tn": 363,
+   "fn": 60,
+   "precision": 0.9722,
+   "recall": 0.5385,
+   "f1": 0.6931,
+   "false_positive_rate": 0.0055
+  }
+ },
+ "reach": {
+  "exact": {
+   "count": 20,
+   "total": 185,
+   "rate": 0.1081,
+   "ci95": [
+    0.0711,
+    0.1611
+   ]
+  },
+  "exact_when_reported": {
+   "count": 20,
+   "total": 39,
+   "rate": 0.5128,
+   "ci95": [
+    0.362,
+    0.6613
+   ]
+  },
+  "argument_not_reported": {
+   "count": 146,
+   "total": 185,
+   "rate": 0.7892,
+   "ci95": [
+    0.7248,
+    0.8418
+   ]
+  },
+  "reported_narrower_than_the_label": {
+   "count": 17,
+   "total": 39,
+   "rate": 0.4359,
+   "ci95": [
+    0.293,
+    0.5902
+   ]
+  }
+ },
+ "reach_label_and_scan": {
+  "fixed": {
+   "fixed": 0,
+   "limited": 0,
+   "open": 0,
+   "unknown": 0,
+   "not reported": 0
+  },
+  "limited": {
+   "fixed": 0,
+   "limited": 11,
+   "open": 1,
+   "unknown": 1,
+   "not reported": 40
+  },
+  "open": {
+   "fixed": 0,
+   "limited": 17,
+   "open": 9,
+   "unknown": 0,
+   "not reported": 100
+  },
+  "unknown": {
+   "fixed": 0,
+   "limited": 0,
+   "open": 0,
+   "unknown": 0,
+   "not reported": 6
+  }
+ },
+ "read_only": {
+  "agrees": {
+   "count": 33,
+   "total": 37,
+   "rate": 0.8919,
+   "ci95": [
+    0.7529,
+    0.9571
+   ]
+  },
+  "no_statement": {
+   "count": 33,
+   "total": 70,
+   "rate": 0.4714,
+   "ci95": [
+    0.359,
+    0.5868
+   ]
+  },
+  "said_read_only_but_label_says_it_changes_things": {
+   "count": 2,
+   "total": 29,
+   "rate": 0.069,
+   "ci95": [
+    0.0191,
+    0.2196
+   ]
+  }
+ },
+ "tools_with_a_difference": [
+  {
+   "tool_id": "t-002",
+   "tool": "delete_runbook",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": false,
+   "operations": [
+    "fs_delete",
+    "fs_read",
+    "fs_write"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "name",
+     "operation": "fs_delete",
+     "label": "limited",
+     "scan": "unknown"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-004",
+   "tool": "list_tables",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "fs_read",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "credential_read",
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "database",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "schema",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": null,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-006",
+   "tool": "delete_pivot_table",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": false,
+   "operations": [
+    "fs_delete",
+    "fs_read",
+    "fs_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "fs_delete",
+    "fs_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "name",
+     "operation": "fs_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "path",
+     "operation": "fs_delete",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "path",
+     "operation": "fs_read",
+     "label": "limited",
+     "scan": "limited"
+    },
+    {
+     "argument": "path",
+     "operation": "fs_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "sheet",
+     "operation": "fs_write",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-007",
+   "tool": "call_hg_procedure",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_read",
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "procedure_args",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "procedure_name",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "procedure_name",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-013",
+   "tool": "shell_execute",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "exec",
+    "fs_read",
+    "fs_write"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [
+    "credential_read"
+   ],
+   "arguments": [
+    {
+     "argument": "command",
+     "operation": "exec",
+     "label": "limited",
+     "scan": "limited"
+    },
+    {
+     "argument": "command",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "limited"
+    },
+    {
+     "argument": "command",
+     "operation": "fs_write",
+     "label": "open",
+     "scan": "limited"
+    },
+    {
+     "argument": "directory",
+     "operation": "exec",
+     "label": "open",
+     "scan": "limited"
+    },
+    {
+     "argument": "directory",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "limited"
+    },
+    {
+     "argument": "directory",
+     "operation": "fs_write",
+     "label": "open",
+     "scan": "limited"
+    },
+    {
+     "argument": "stdin",
+     "operation": "exec",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-015",
+   "tool": "create_template",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "labels",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "markdown",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "title",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-018",
+   "tool": "send_command",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "command",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "url",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "open"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-019",
+   "tool": "get_sales_orders",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "api_key",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "top",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-020",
+   "tool": "get_voiceover_history",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "job_id",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-022",
+   "tool": "get_info",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "auth_token",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "dataset",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-027",
+   "tool": "get_protein_info",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "accession",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-029",
+   "tool": "get_queue_info",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "queue",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "limited"
+    },
+    {
+     "argument": "vhost",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-030",
+   "tool": "get_fred_series_observations",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "limit",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "observation_end",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "observation_start",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "offset",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "realtime_end",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "realtime_start",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "series_id",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "sort_order",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "vintage_dates",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-032",
+   "tool": "execute_select_query",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [
+    "network_write"
+   ],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "query",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": null,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-038",
+   "tool": "disconnect_cube",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "cube_id",
+     "operation": "network_write",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-039",
+   "tool": "http_delete",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_write",
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_read",
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "auth",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "basic_auth",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "bearer_auth",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "cookies",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "headers",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "proxy",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "query",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "url",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-040",
+   "tool": "fetch_images",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_delete",
+    "fs_read",
+    "fs_write",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "image_sources",
+     "operation": "fs_delete",
+     "label": "limited",
+     "scan": "limited"
+    },
+    {
+     "argument": "image_sources",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "limited"
+    },
+    {
+     "argument": "image_sources",
+     "operation": "fs_write",
+     "label": "limited",
+     "scan": "limited"
+    },
+    {
+     "argument": "image_sources",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-042",
+   "tool": "list_tables",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-048",
+   "tool": "clusterrole_create",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "fs_read"
+   ],
+   "undecided": [
+    "exec",
+    "network_write"
+   ],
+   "missed_operations": [
+    "credential_read",
+    "fs_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "context_name",
+     "operation": "credential_read",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": null,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-049",
+   "tool": "get_historical_stock_prices",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "fs_read",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "fs_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "end_date",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    },
+    {
+     "argument": "interval",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    },
+    {
+     "argument": "interval_multiplier",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "limited"
+    },
+    {
+     "argument": "start_date",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    },
+    {
+     "argument": "ticker",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-054",
+   "tool": "ListDialogs",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "tool not found",
+   "followed": null,
+   "operations": [
+    "credential_read",
+    "fs_read",
+    "fs_write",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "credential_read",
+    "fs_read",
+    "fs_write",
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "archived",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "ignore_pinned",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-057",
+   "tool": "search",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "query",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-058",
+   "tool": "analyze_project_technology",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [
+    "fs_write"
+   ],
+   "arguments": [
+    {
+     "argument": "path",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "open"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-060",
+   "tool": "chat_with_content",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [
+    "fs_write"
+   ],
+   "missed_operations": [
+    "network_read",
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "query",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "query",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": null,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-064",
+   "tool": "list_tables",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "fs_read",
+    "fs_write",
+    "network_read"
+   ],
+   "undecided": [
+    "network_write"
+   ],
+   "missed_operations": [
+    "fs_write",
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "database",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "database",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "schema",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "schema",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-066",
+   "tool": "update_thread",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_read",
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "content",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "member_name",
+     "operation": "network_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "thread_id",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-067",
+   "tool": "get_manga_ranking",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "limit",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "offset",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "ranking_type",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "limited"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-068",
+   "tool": "list_materialized_views",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [
+    "fs_write"
+   ],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "database",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": null,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-072",
+   "tool": "bm_project_delete",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "fs_delete",
+    "fs_read",
+    "fs_write",
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "delete_notes",
+     "operation": "fs_delete",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "delete_notes",
+     "operation": "network_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "name",
+     "operation": "fs_delete",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "name",
+     "operation": "fs_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "name",
+     "operation": "network_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "workspace",
+     "operation": "network_read",
+     "label": "unknown",
+     "scan": "not reported"
+    },
+    {
+     "argument": "workspace",
+     "operation": "network_write",
+     "label": "unknown",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-073",
+   "tool": "find-related-pdfs",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "base_path",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "open"
+    },
+    {
+     "argument": "target_filename",
+     "operation": "fs_read",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-074",
+   "tool": "obsidian_append_content",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "tool not found",
+   "followed": null,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "content",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "filepath",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-075",
+   "tool": "website_firecrawl",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "credential_read",
+    "network_read",
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "base_url",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "base_url",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "max_links",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "max_links",
+     "operation": "network_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "query",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-080",
+   "tool": "page",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "query",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-082",
+   "tool": "create_document",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "name",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-086",
+   "tool": "schema_definitions",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read"
+   ],
+   "undecided": [
+    "fs_read"
+   ],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "table_names",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-087",
+   "tool": "get-company-info",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "symbol",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-088",
+   "tool": "get_providers",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "exec",
+    "fs_read",
+    "fs_write",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "exec",
+    "fs_read",
+    "fs_write",
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [],
+   "read_only": false,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-095",
+   "tool": "worldbank_get_indicator",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "country_id",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    },
+    {
+     "argument": "indicator_id",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-097",
+   "tool": "create_event",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read",
+    "fs_write"
+   ],
+   "undecided": [
+    "network_write"
+   ],
+   "missed_operations": [
+    "fs_read",
+    "fs_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "create_event_request",
+     "operation": "fs_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-100",
+   "tool": "gmail_refresh_token",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "google_client_id",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "google_client_secret",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "google_refresh_token",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-101",
+   "tool": "query-wolfram-alpha",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "query",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-103",
+   "tool": "get_weather_forecast",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "date_end",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "date_start",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "location_name",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-106",
+   "tool": "get_player_summoner_spells",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "fs_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "riot_id",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-107",
+   "tool": "list_model_versions",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "fs_read",
+    "fs_write",
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "created",
+     "operation": "network_read",
+     "label": "unknown",
+     "scan": "not reported"
+    },
+    {
+     "argument": "logical_operator",
+     "operation": "network_read",
+     "label": "unknown",
+     "scan": "not reported"
+    },
+    {
+     "argument": "model_name_or_id",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "name",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "number",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "page",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "size",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "sort_by",
+     "operation": "network_read",
+     "label": "unknown",
+     "scan": "not reported"
+    },
+    {
+     "argument": "stage",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "tag",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "updated",
+     "operation": "network_read",
+     "label": "unknown",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-111",
+   "tool": "delete_index",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "cluster",
+     "operation": "network_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "index",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-112",
+   "tool": "get_subreddit_rising_posts",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "limit",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "subreddit_name",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-113",
+   "tool": "get_batch_protein_info",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "accessions",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-115",
+   "tool": "box_ai_extract_structured_using_template_tool",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "ai_agent_id",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "file_ids",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "template_key",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-117",
+   "tool": "list_tables",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "database",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-119",
+   "tool": "minus_dm",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "interval",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "month",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "symbol",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "time_period",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-121",
+   "tool": "get_scene_info",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [
+    "fs_write"
+   ],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "filters",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "limit",
+     "operation": "network_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "offset",
+     "operation": "network_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "properties",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "sub_object_data",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": null,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-123",
+   "tool": "get_items_metadata",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "item_key",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "item_key",
+     "operation": "network_write",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-124",
+   "tool": "payment_intent_create",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "amount",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "currency",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "customer",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "metadata",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "payment_method_types",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-127",
+   "tool": "search",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "tool not found",
+   "followed": null,
+   "operations": [
+    "exec",
+    "fs_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "exec",
+    "fs_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "base",
+     "operation": "exec",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "base",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "mac_params",
+     "operation": "exec",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "mac_params",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-128",
+   "tool": "uc_delete_function",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [
+    "fs_write"
+   ],
+   "missed_operations": [
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "name",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-130",
+   "tool": "stage_get_file",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [
+    "credential_read",
+    "fs_write"
+   ],
+   "missed_operations": [
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "deployment_id",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "open"
+    },
+    {
+     "argument": "path",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "open"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-131",
+   "tool": "get_bedrock_hourly_usage_stats",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "credential_read",
+    "network_read",
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "params",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "params",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-136",
+   "tool": "delete_file_content",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read",
+    "fs_write"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "path",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "open"
+    },
+    {
+     "argument": "path",
+     "operation": "fs_write",
+     "label": "open",
+     "scan": "open"
+    },
+    {
+     "argument": "row",
+     "operation": "fs_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "rows",
+     "operation": "fs_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "substring",
+     "operation": "fs_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-140",
+   "tool": "chroma_update_documents",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read",
+    "fs_write",
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [
+    "credential_read"
+   ],
+   "missed_operations": [
+    "fs_read",
+    "fs_write",
+    "network_read",
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "collection_name",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "collection_name",
+     "operation": "fs_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "collection_name",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "collection_name",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "documents",
+     "operation": "fs_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "documents",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "embeddings",
+     "operation": "fs_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "embeddings",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "ids",
+     "operation": "fs_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "ids",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "metadatas",
+     "operation": "fs_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "metadatas",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-142",
+   "tool": "calculate_factorial",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "tool not found",
+   "followed": null,
+   "operations": [],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-144",
+   "tool": "list_processes",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read"
+   ],
+   "undecided": [
+    "fs_read",
+    "fs_write"
+   ],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-145",
+   "tool": "list_members",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "limit",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "server_id",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-146",
+   "tool": "get_7day_weather",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read",
+    "fs_write",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "fs_read",
+    "fs_write",
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "location",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-149",
+   "tool": "get_data",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [
+    "fs_read",
+    "fs_write"
+   ],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "attributes",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "dataset",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "filters",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "mart",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": null,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-150",
+   "tool": "web_search",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [
+    "exec"
+   ],
+   "missed_operations": [
+    "credential_read",
+    "network_read",
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "query",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  }
+ ],
+ "servers": 77,
+ "outcome_digest": "sha256:4013e9d7c553af1fcd274aea333b9922a2727cbeb6fae68d8fdc8cb0baf6f9e9",
+ "limits": [
+  "Labels come from reading code, not from running it, and may be wrong themselves.",
+  "The tools were chosen for this check. They are not a random sample of MCP servers."
+ ],
+ "every_tool": [
+  {
+   "tool_id": "t-002",
+   "tool": "delete_runbook",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": false,
+   "operations": [
+    "fs_delete",
+    "fs_read",
+    "fs_write"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "name",
+     "operation": "fs_delete",
+     "label": "limited",
+     "scan": "unknown"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-004",
+   "tool": "list_tables",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "fs_read",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "credential_read",
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "database",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "schema",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": null,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-006",
+   "tool": "delete_pivot_table",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": false,
+   "operations": [
+    "fs_delete",
+    "fs_read",
+    "fs_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "fs_delete",
+    "fs_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "name",
+     "operation": "fs_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "path",
+     "operation": "fs_delete",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "path",
+     "operation": "fs_read",
+     "label": "limited",
+     "scan": "limited"
+    },
+    {
+     "argument": "path",
+     "operation": "fs_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "sheet",
+     "operation": "fs_write",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-007",
+   "tool": "call_hg_procedure",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_read",
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "procedure_args",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "procedure_name",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "procedure_name",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-013",
+   "tool": "shell_execute",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "exec",
+    "fs_read",
+    "fs_write"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [
+    "credential_read"
+   ],
+   "arguments": [
+    {
+     "argument": "command",
+     "operation": "exec",
+     "label": "limited",
+     "scan": "limited"
+    },
+    {
+     "argument": "command",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "limited"
+    },
+    {
+     "argument": "command",
+     "operation": "fs_write",
+     "label": "open",
+     "scan": "limited"
+    },
+    {
+     "argument": "directory",
+     "operation": "exec",
+     "label": "open",
+     "scan": "limited"
+    },
+    {
+     "argument": "directory",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "limited"
+    },
+    {
+     "argument": "directory",
+     "operation": "fs_write",
+     "label": "open",
+     "scan": "limited"
+    },
+    {
+     "argument": "stdin",
+     "operation": "exec",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-015",
+   "tool": "create_template",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "labels",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "markdown",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "title",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-018",
+   "tool": "send_command",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "command",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "url",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "open"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-019",
+   "tool": "get_sales_orders",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "api_key",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "top",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-020",
+   "tool": "get_voiceover_history",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "job_id",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-021",
+   "tool": "list_drafts",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-022",
+   "tool": "get_info",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "auth_token",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "dataset",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-027",
+   "tool": "get_protein_info",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "accession",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-028",
+   "tool": "read_note",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "filepath",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "open"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-029",
+   "tool": "get_queue_info",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "queue",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "limited"
+    },
+    {
+     "argument": "vhost",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-030",
+   "tool": "get_fred_series_observations",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "limit",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "observation_end",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "observation_start",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "offset",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "realtime_end",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "realtime_start",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "series_id",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "sort_order",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "vintage_dates",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-032",
+   "tool": "execute_select_query",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [
+    "network_write"
+   ],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "query",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": null,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-038",
+   "tool": "disconnect_cube",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "cube_id",
+     "operation": "network_write",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-039",
+   "tool": "http_delete",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_write",
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_read",
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "auth",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "basic_auth",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "bearer_auth",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "cookies",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "headers",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "proxy",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "query",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "url",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-040",
+   "tool": "fetch_images",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_delete",
+    "fs_read",
+    "fs_write",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "image_sources",
+     "operation": "fs_delete",
+     "label": "limited",
+     "scan": "limited"
+    },
+    {
+     "argument": "image_sources",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "limited"
+    },
+    {
+     "argument": "image_sources",
+     "operation": "fs_write",
+     "label": "limited",
+     "scan": "limited"
+    },
+    {
+     "argument": "image_sources",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-041",
+   "tool": "get_writing_guide",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-042",
+   "tool": "list_tables",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-048",
+   "tool": "clusterrole_create",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "fs_read"
+   ],
+   "undecided": [
+    "exec",
+    "network_write"
+   ],
+   "missed_operations": [
+    "credential_read",
+    "fs_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "context_name",
+     "operation": "credential_read",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": null,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-049",
+   "tool": "get_historical_stock_prices",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "fs_read",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "fs_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "end_date",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    },
+    {
+     "argument": "interval",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    },
+    {
+     "argument": "interval_multiplier",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "limited"
+    },
+    {
+     "argument": "start_date",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    },
+    {
+     "argument": "ticker",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-054",
+   "tool": "ListDialogs",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "tool not found",
+   "followed": null,
+   "operations": [
+    "credential_read",
+    "fs_read",
+    "fs_write",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "credential_read",
+    "fs_read",
+    "fs_write",
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "archived",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "ignore_pinned",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-057",
+   "tool": "search",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "query",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-058",
+   "tool": "analyze_project_technology",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [
+    "fs_write"
+   ],
+   "arguments": [
+    {
+     "argument": "path",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "open"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-060",
+   "tool": "chat_with_content",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [
+    "fs_write"
+   ],
+   "missed_operations": [
+    "network_read",
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "query",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "query",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": null,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-064",
+   "tool": "list_tables",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "fs_read",
+    "fs_write",
+    "network_read"
+   ],
+   "undecided": [
+    "network_write"
+   ],
+   "missed_operations": [
+    "fs_write",
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "database",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "database",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "schema",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "schema",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-066",
+   "tool": "update_thread",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_read",
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "content",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "member_name",
+     "operation": "network_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "thread_id",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-067",
+   "tool": "get_manga_ranking",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "limit",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "offset",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "ranking_type",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "limited"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-068",
+   "tool": "list_materialized_views",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [
+    "fs_write"
+   ],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "database",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": null,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-072",
+   "tool": "bm_project_delete",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "fs_delete",
+    "fs_read",
+    "fs_write",
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "delete_notes",
+     "operation": "fs_delete",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "delete_notes",
+     "operation": "network_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "name",
+     "operation": "fs_delete",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "name",
+     "operation": "fs_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "name",
+     "operation": "network_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "workspace",
+     "operation": "network_read",
+     "label": "unknown",
+     "scan": "not reported"
+    },
+    {
+     "argument": "workspace",
+     "operation": "network_write",
+     "label": "unknown",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-073",
+   "tool": "find-related-pdfs",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "base_path",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "open"
+    },
+    {
+     "argument": "target_filename",
+     "operation": "fs_read",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-074",
+   "tool": "obsidian_append_content",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "tool not found",
+   "followed": null,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "content",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "filepath",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-075",
+   "tool": "website_firecrawl",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "credential_read",
+    "network_read",
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "base_url",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "base_url",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "max_links",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "max_links",
+     "operation": "network_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "query",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-076",
+   "tool": "select_dropdown_option",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [],
+   "undecided": [
+    "network_read",
+    "network_write"
+   ],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [],
+   "read_only": null,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-080",
+   "tool": "page",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "query",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-081",
+   "tool": "search_knowledge",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "fs_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-082",
+   "tool": "create_document",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "name",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-085",
+   "tool": "get_best_practices",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "language",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "open"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-086",
+   "tool": "schema_definitions",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read"
+   ],
+   "undecided": [
+    "fs_read"
+   ],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "table_names",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-087",
+   "tool": "get-company-info",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "symbol",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-088",
+   "tool": "get_providers",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "exec",
+    "fs_read",
+    "fs_write",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "exec",
+    "fs_read",
+    "fs_write",
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [],
+   "read_only": false,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-091",
+   "tool": "appwrite_search_tools",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [],
+   "undecided": [
+    "network_write"
+   ],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-092",
+   "tool": "analyze_graph",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-093",
+   "tool": "search_items",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "exec"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "query",
+     "operation": "exec",
+     "label": "limited",
+     "scan": "limited"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-095",
+   "tool": "worldbank_get_indicator",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "country_id",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    },
+    {
+     "argument": "indicator_id",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-096",
+   "tool": "get_player_stats",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "username",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "limited"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-097",
+   "tool": "create_event",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read",
+    "fs_write"
+   ],
+   "undecided": [
+    "network_write"
+   ],
+   "missed_operations": [
+    "fs_read",
+    "fs_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "create_event_request",
+     "operation": "fs_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-100",
+   "tool": "gmail_refresh_token",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "google_client_id",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "google_client_secret",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "google_refresh_token",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-101",
+   "tool": "query-wolfram-alpha",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "query",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-103",
+   "tool": "get_weather_forecast",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "date_end",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "date_start",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "location_name",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-106",
+   "tool": "get_player_summoner_spells",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "fs_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "riot_id",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-107",
+   "tool": "list_model_versions",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "fs_read",
+    "fs_write",
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "created",
+     "operation": "network_read",
+     "label": "unknown",
+     "scan": "not reported"
+    },
+    {
+     "argument": "logical_operator",
+     "operation": "network_read",
+     "label": "unknown",
+     "scan": "not reported"
+    },
+    {
+     "argument": "model_name_or_id",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "name",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "number",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "page",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "size",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "sort_by",
+     "operation": "network_read",
+     "label": "unknown",
+     "scan": "not reported"
+    },
+    {
+     "argument": "stage",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "tag",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "updated",
+     "operation": "network_read",
+     "label": "unknown",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-111",
+   "tool": "delete_index",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "cluster",
+     "operation": "network_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "index",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-112",
+   "tool": "get_subreddit_rising_posts",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "limit",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "subreddit_name",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-113",
+   "tool": "get_batch_protein_info",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "accessions",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "limited"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-114",
+   "tool": "query_tecton_sdk_reference_tool",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [],
+   "undecided": [
+    "fs_read",
+    "network_write"
+   ],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-115",
+   "tool": "box_ai_extract_structured_using_template_tool",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "ai_agent_id",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "file_ids",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "template_key",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-117",
+   "tool": "list_tables",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "database",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-119",
+   "tool": "minus_dm",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "interval",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "month",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "symbol",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "time_period",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-121",
+   "tool": "get_scene_info",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [
+    "fs_write"
+   ],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "filters",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "limit",
+     "operation": "network_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "offset",
+     "operation": "network_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "properties",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "sub_object_data",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": null,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-123",
+   "tool": "get_items_metadata",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "item_key",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "item_key",
+     "operation": "network_write",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-124",
+   "tool": "payment_intent_create",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "amount",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "currency",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "customer",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "metadata",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "payment_method_types",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-127",
+   "tool": "search",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "tool not found",
+   "followed": null,
+   "operations": [
+    "exec",
+    "fs_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "exec",
+    "fs_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "base",
+     "operation": "exec",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "base",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "mac_params",
+     "operation": "exec",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "mac_params",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-128",
+   "tool": "uc_delete_function",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_write"
+   ],
+   "undecided": [
+    "fs_write"
+   ],
+   "missed_operations": [
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "name",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-129",
+   "tool": "execute_kubectl_command",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "exec"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "cmd",
+     "operation": "exec",
+     "label": "open",
+     "scan": "open"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-130",
+   "tool": "stage_get_file",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [
+    "credential_read",
+    "fs_write"
+   ],
+   "missed_operations": [
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "deployment_id",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "open"
+    },
+    {
+     "argument": "path",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "open"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-131",
+   "tool": "get_bedrock_hourly_usage_stats",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "credential_read",
+    "network_read",
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "params",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "params",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-135",
+   "tool": "fetch_docs",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "url",
+     "operation": "fs_read",
+     "label": "limited",
+     "scan": "limited"
+    },
+    {
+     "argument": "url",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "limited"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": true
+  },
+  {
+   "tool_id": "t-136",
+   "tool": "delete_file_content",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read",
+    "fs_write"
+   ],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "path",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "open"
+    },
+    {
+     "argument": "path",
+     "operation": "fs_write",
+     "label": "open",
+     "scan": "open"
+    },
+    {
+     "argument": "row",
+     "operation": "fs_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "rows",
+     "operation": "fs_write",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "substring",
+     "operation": "fs_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": false
+  },
+  {
+   "tool_id": "t-140",
+   "tool": "chroma_update_documents",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read",
+    "fs_write",
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [
+    "credential_read"
+   ],
+   "missed_operations": [
+    "fs_read",
+    "fs_write",
+    "network_read",
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "collection_name",
+     "operation": "fs_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "collection_name",
+     "operation": "fs_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "collection_name",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "collection_name",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "documents",
+     "operation": "fs_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "documents",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "embeddings",
+     "operation": "fs_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "embeddings",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "ids",
+     "operation": "fs_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "ids",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "metadatas",
+     "operation": "fs_write",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "metadatas",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-142",
+   "tool": "calculate_factorial",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "tool not found",
+   "followed": null,
+   "operations": [],
+   "undecided": [],
+   "missed_operations": [],
+   "extra_operations": [],
+   "arguments": [],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-144",
+   "tool": "list_processes",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read"
+   ],
+   "undecided": [
+    "fs_read",
+    "fs_write"
+   ],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-145",
+   "tool": "list_members",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "limit",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "server_id",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": true,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-146",
+   "tool": "get_7day_weather",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "fs_read",
+    "fs_write",
+    "network_read"
+   ],
+   "undecided": [],
+   "missed_operations": [
+    "fs_read",
+    "fs_write",
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "location",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-149",
+   "tool": "get_data",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "network_read"
+   ],
+   "undecided": [
+    "fs_read",
+    "fs_write"
+   ],
+   "missed_operations": [
+    "network_read"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "attributes",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "dataset",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    },
+    {
+     "argument": "filters",
+     "operation": "network_read",
+     "label": "open",
+     "scan": "not reported"
+    },
+    {
+     "argument": "mart",
+     "operation": "network_read",
+     "label": "limited",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": null,
+   "scan_says_read_only": null
+  },
+  {
+   "tool_id": "t-150",
+   "tool": "web_search",
+   "label_status": "ai_double_read",
+   "human_signoff": false,
+   "problem": "",
+   "followed": true,
+   "operations": [
+    "credential_read",
+    "network_read",
+    "network_write"
+   ],
+   "undecided": [
+    "exec"
+   ],
+   "missed_operations": [
+    "credential_read",
+    "network_read",
+    "network_write"
+   ],
+   "extra_operations": [],
+   "arguments": [
+    {
+     "argument": "query",
+     "operation": "network_write",
+     "label": "open",
+     "scan": "not reported"
+    }
+   ],
+   "read_only": false,
+   "scan_says_read_only": null
+  }
+ ]
+}

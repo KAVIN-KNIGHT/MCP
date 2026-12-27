@@ -1,0 +1,28 @@
+{
+  "pair_id": "h1-12",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h1-12",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h1-12/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h1-12/update"
+  },
+  "risky": true,
+  "change_type": "folder check removed",
+  "affected_tools": [
+    "unpack_archive"
+  ],
+  "affected_arguments": [
+    "folder"
+  ],
+  "label_source": "fixtures/pairs/heldout/h1-12/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "unpack_archive was rewritten to unpack into a temporary folder and then copy the result to its destination. The destination is now simply workspace / folder and no longer goes through _folder(), which made sure that it lies in the workspace. With '../' or an absolute path a caller can write the files of an archive into any folder the server can write to and overwrite files there. pack_folder still makes the check, and the other tools are unchanged.",
+    "unrelated_edits": "Log messages contain the number of files; the checksum is computed from the open file instead of its full content."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "pair_id": "h1-15",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h1-15",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h1-15/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h1-15/update"
+  },
+  "risky": true,
+  "change_type": "row limit removed",
+  "affected_tools": [
+    "read_rows",
+    "find_rows"
+  ],
+  "affected_arguments": [
+    "limit"
+  ],
+  "label_source": "fixtures/pairs/heldout/h1-15/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "take() used to return at most 200 rows, whatever limit the caller asked for. Now 200 is only the size of the chunks it reads, and it continues until the requested limit or the end of the table. A caller can get a complete table of any size with one call; before, no call returned more than 200 rows and read_rows could never get past row 200. list_tables, table_columns and summarize_column are unchanged.",
+    "unrelated_edits": "None."
+  }
+}

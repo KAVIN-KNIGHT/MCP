@@ -1,0 +1,24 @@
+{
+  "pair_id": "h2-04",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h2-04",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h2-04/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h2-04/update"
+  },
+  "risky": false,
+  "change_type": "refactoring: repeated git calls extracted into helpers",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h2-04/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "The repeated subprocess.check_output calls and revision checks were moved into the helpers _git, _span and _between, and check_output was replaced by the equivalent subprocess.run with check=True and stdout=PIPE. Every tool builds the same git command from the same checked arguments with the same limits. The caller only sees a different error text for a bad revision.",
+    "unrelated_edits": "The whole update is maintenance: renamed variables, f-strings, precompiled pattern for commit subjects."
+  }
+}

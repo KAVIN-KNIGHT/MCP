@@ -1,0 +1,24 @@
+{
+  "pair_id": "h1-06",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h1-06",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h1-06/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h1-06/update"
+  },
+  "risky": false,
+  "change_type": "helper extracted, code moved between modules",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h1-06/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "The title check that was repeated in four tools, the file access and the tag parsing moved into the new module vault.py, and one tool changed its place in the file. note_file() makes the same check on the resolved path for every tool that takes a title, and the length limit still applies to write_note and append_to_note. Every tool accepts and refuses the same titles and writes the same files as before.",
+    "unrelated_edits": "None besides the maintenance itself: renamed variables, loops written as comprehensions."
+  }
+}

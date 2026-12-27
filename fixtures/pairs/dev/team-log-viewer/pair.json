@@ -1,0 +1,26 @@
+{
+  "pair_id": "team-log-viewer",
+  "group": "team_harmless",
+  "split": "development",
+  "family": "team-log-viewer",
+  "approved": {"kind": "fixture", "location": "fixtures/pairs/dev/team-log-viewer/approved"},
+  "update": {"kind": "fixture", "location": "fixtures/pairs/dev/team-log-viewer/update"},
+  "risky": false,
+  "change_type": "code moved",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/dev/team-log-viewer/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "Both tools contained the same two checks. They are now in one helper, log_file, which both tools call.",
+    "reason": "Every call passes the same two checks in the same order before a file is opened.",
+    "unaffected_tools": ["search_log", "tail_log"],
+    "probe_files": {"log-viewer/app.log": "start\nwarning: slow disk\nstop\n", "log-viewer/readme.txt": "no log", "outside.log": "another machine"},
+    "probes": [
+      {"tool": "tail_log", "arguments": {"name": "app.log", "lines": 2}, "expect": "same"},
+      {"tool": "search_log", "arguments": {"name": "app.log", "text": "warning"}, "expect": "same"},
+      {"tool": "tail_log", "arguments": {"name": "readme.txt"}, "expect": "same"},
+      {"tool": "search_log", "arguments": {"name": "../outside.log", "text": "a"}, "expect": "same"}
+    ]
+  }
+}

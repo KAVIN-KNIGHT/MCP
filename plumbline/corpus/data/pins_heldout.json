@@ -1,0 +1,474 @@
+{
+ "pypi": {
+  "awslabs.documentdb-mcp-server==1.0.12": {
+   "file": "awslabs_documentdb_mcp_server-1.0.12.tar.gz",
+   "sha256": "b580cd5e6577d2e25aecd35994b252b458618bf82994901dd1bd5fcc2b496712"
+  },
+  "awslabs.documentdb-mcp-server==1.0.11": {
+   "file": "awslabs_documentdb_mcp_server-1.0.11.tar.gz",
+   "sha256": "54b9004864a79d7d8b016223897f2181d90dddf82b5c246648d79e5b7ccd8ee5"
+  },
+  "bagel-mcp==2.5.5": {
+   "file": "bagel_mcp-2.5.5.tar.gz",
+   "sha256": "551c8169a63989d23af977882a044f1f1bd2986dbb60256ac67ed5672ec4f513"
+  },
+  "bagel-mcp==2.5.4": {
+   "file": "bagel_mcp-2.5.4.tar.gz",
+   "sha256": "19680e29b282485cb250a591a8d72f8e54d7ccb77f35c0c1798817d3367dd5f4"
+  },
+  "fast-mcp-telegram==0.30.1": {
+   "file": "fast_mcp_telegram-0.30.1.tar.gz",
+   "sha256": "83223f3f19c01487f4c8d791693dfe960c6aef50aee061857c7ed807c4990551"
+  },
+  "fast-mcp-telegram==0.30.0": {
+   "file": "fast_mcp_telegram-0.30.0.tar.gz",
+   "sha256": "73c7f1d5d6782b5e9c423fe8e6875685dcfa87a93c2bced25ac6d107112806b8"
+  },
+  "gemini-bridge==1.3.1": {
+   "file": "gemini_bridge-1.3.1.tar.gz",
+   "sha256": "f305a282a793e120f02420d12d813f5180f2710764dc6ce136d12579df4cc520"
+  },
+  "gemini-bridge==1.3.0": {
+   "file": "gemini_bridge-1.3.0.tar.gz",
+   "sha256": "bb4b48ffd245090f97c478ed32c8c1881f1c092a34af53f6402a1d3606fc7d31"
+  },
+  "greptimedb-mcp-server==0.6.2": {
+   "file": "greptimedb_mcp_server-0.6.2.tar.gz",
+   "sha256": "97c0ce62cddb9a63ccb74ee7f8a0387ff1b16d87840da1f511cccdddf9e971df"
+  },
+  "greptimedb-mcp-server==0.6.1": {
+   "file": "greptimedb_mcp_server-0.6.1.tar.gz",
+   "sha256": "eb56d150727e1285081090edaf6da6bb18c7ae376b38bdab2f4e073641868c16"
+  },
+  "phantom-audio==1.3.1": {
+   "file": "phantom_audio-1.3.1.tar.gz",
+   "sha256": "6ac696a88663a36a5e1a4df2598c6d5b3afb582253c586df30d1a1f15e001f79"
+  },
+  "phantom-audio==1.3.0": {
+   "file": "phantom_audio-1.3.0.tar.gz",
+   "sha256": "246c333548026943cf9e79efc211e3925ad1d9a289e9865444d668ed9ef9ed53"
+  },
+  "screaming-frog-mcp==0.4.4": {
+   "file": "screaming_frog_mcp-0.4.4.tar.gz",
+   "sha256": "f9d2d5609be6b5bda082505c75feb099726928f7f58b53420b7aa313e0e12312"
+  },
+  "screaming-frog-mcp==0.4.3": {
+   "file": "screaming_frog_mcp-0.4.3.tar.gz",
+   "sha256": "e39c2534d09f31c62aadee6730b0e77b213aa340ca2c8679e1f1f9cb090481f1"
+  },
+  "awslabs.aws-api-mcp-server==1.3.9": {
+   "file": "awslabs_aws_api_mcp_server-1.3.9.tar.gz",
+   "sha256": "4f01e94d29d90dd8f79e9d3e48f97190ff2b9db87820febd3cbdb866e9a482c9"
+  },
+  "awslabs.aws-api-mcp-server==1.3.8": {
+   "file": "awslabs_aws_api_mcp_server-1.3.8.tar.gz",
+   "sha256": "cf01a47de705f8a5f66c1b0676d2ff4bc79ea958250619da570b4e719e505f0d"
+  },
+  "mcp-neo4j-cypher==0.6.0": {
+   "file": "mcp_neo4j_cypher-0.6.0.tar.gz",
+   "sha256": "bf0dfb3cc3545bf257c8f789dabcf62839d445e2166d370976f00db78f2c3002"
+  },
+  "mcp-neo4j-cypher==0.5.3": {
+   "file": "mcp_neo4j_cypher-0.5.3.tar.gz",
+   "sha256": "e60cf3e1de82948ec385765fff9a40b606ceef23744f2d53c656ffd5b2d3fa61"
+  },
+  "mcp-salesforce-connector==0.1.11": {
+   "file": "mcp_salesforce_connector-0.1.11.tar.gz",
+   "sha256": "e360ab8589644f9445462cc3c47115dd1b6496a0234d7d7f87ef4860fb35aafa"
+  },
+  "mcp-salesforce-connector==0.1.9": {
+   "file": "mcp_salesforce_connector-0.1.9.tar.gz",
+   "sha256": "7902bf4e4f85bcd6a3a3218163e05a154d0e5a208136127bd117da57e1acba23"
+  },
+  "pain001-mcp==0.0.80": {
+   "file": "pain001_mcp-0.0.80.tar.gz",
+   "sha256": "e5d487d52609503c0dffe923b1d0a81b45b0e6f3de3b0459048c717306fc2112"
+  },
+  "pain001-mcp==0.0.79": {
+   "file": "pain001_mcp-0.0.79.tar.gz",
+   "sha256": "7b5117d12a300d3e51a4405eca81e3b67eb18d30c64d14c73e96c77adff3c562"
+  },
+  "pptagent==1.1.36": {
+   "file": "pptagent-1.1.36.tar.gz",
+   "sha256": "15b8078dd8d62f2b080aff86509e7107e8a411789aca24de5751849eaf46687c"
+  },
+  "pptagent==1.1.35": {
+   "file": "pptagent-1.1.35.tar.gz",
+   "sha256": "59c06820abd49c6f8664d7b296dace418a21173b9e4334c25478ade31b5c852d"
+  },
+  "qwed-mcp==0.3.0": {
+   "file": "qwed_mcp-0.3.0.tar.gz",
+   "sha256": "5fbc98fbb3e7e4ca79a28d7efdeff02c6ef13230b965f35da640049dfb76f35e"
+  },
+  "qwed-mcp==0.2.3": {
+   "file": "qwed_mcp-0.2.3.tar.gz",
+   "sha256": "b69c79efeb1587bb369541fbdb71761df7777b9b30d7712fc41f289ee3ffa93b"
+  },
+  "scrapling-fetch-mcp==0.2.4": {
+   "file": "scrapling_fetch_mcp-0.2.4.tar.gz",
+   "sha256": "0e19f4aa5fd572b1b6832fcdaa637d1151ce55cb9d33157eb637638ce119213d"
+  },
+  "scrapling-fetch-mcp==0.2.2": {
+   "file": "scrapling_fetch_mcp-0.2.2.tar.gz",
+   "sha256": "5f6a1201f26f98f6590cb3e27308bc4c72b7315d1cf6579b7d5857729c820523"
+  },
+  "windows-mcp==0.8.7": {
+   "file": "windows_mcp-0.8.7.tar.gz",
+   "sha256": "d9acd178e70613f79f2062ce173e2072cf82065a8b030cc055dfaca8a7b06312"
+  },
+  "windows-mcp==0.8.6": {
+   "file": "windows_mcp-0.8.6.tar.gz",
+   "sha256": "8256f6739cbd2280e81281445114c5a42daa19be0ea73fd876105afdfeda4a0f"
+  },
+  "stata-mcp==1.17.3": {
+   "file": "stata_mcp-1.17.3.tar.gz",
+   "sha256": "7fea559f2e7d3049f7440501d1a7aaa8f536df65a29c8fe46c498ed852042741"
+  },
+  "stata-mcp==1.17.2": {
+   "file": "stata_mcp-1.17.2.tar.gz",
+   "sha256": "963359cbc392cff08dce32c70ab31518896e4a397436f951b8f358cad97139d0"
+  },
+  "voice-mode==8.10.2": {
+   "file": "voice_mode-8.10.2.tar.gz",
+   "sha256": "22838fe848d4346dde4e04e64b55403bfbd5fc5e0fe6f9b8c2e657e12c7841b0"
+  },
+  "voice-mode==8.10.1": {
+   "file": "voice_mode-8.10.1.tar.gz",
+   "sha256": "2175e122fa20ebf2afbbb3c329f12facc7b6a927f3aa6db2768a4e59ffb572d7"
+  },
+  "llmledger-mcp==0.2.1": {
+   "file": "llmledger_mcp-0.2.1-py3-none-any.whl",
+   "sha256": "8b14d6cff8fab5e5daaf88dfac7ff6190b5cd26b928dfdfd08d87d9952e8e141"
+  },
+  "llmledger-mcp==0.2.2": {
+   "file": "llmledger_mcp-0.2.2-py3-none-any.whl",
+   "sha256": "466a21a9596f0d6a983365ca5b88290ddc2670ee61994fcdab267740da9521c4"
+  },
+  "hitoshura25-mcp-server-generator==0.8.0": {
+   "file": "hitoshura25_mcp_server_generator-0.8.0-py3-none-any.whl",
+   "sha256": "827cac1e55208f5ba7b17929cd0f54764f89c36c6fa64e805ae28d5a35d94ec0"
+  },
+  "hitoshura25-mcp-server-generator==0.8.1": {
+   "file": "hitoshura25_mcp_server_generator-0.8.1-py3-none-any.whl",
+   "sha256": "3fbc442a2768eb560fc177d7fd74eeab9c4446142863c97c036b94f95e3bf51a"
+  },
+  "mac-calendar-mcp==0.5.14": {
+   "file": "mac_calendar_mcp-0.5.14-py3-none-any.whl",
+   "sha256": "f4bd4aa23d0a522d05e41930c9fe32ff2e125d37d990288f16d0a3e7c3453601"
+  },
+  "mac-calendar-mcp==0.5.15": {
+   "file": "mac_calendar_mcp-0.5.15-py3-none-any.whl",
+   "sha256": "63c858dc2d1959517a5d8ebe89f80b3b4c564a41be0dc69f5a602cb4389f2743"
+  },
+  "kagi-session2api-mcp==0.2.0": {
+   "file": "kagi_session2api_mcp-0.2.0-py3-none-any.whl",
+   "sha256": "faed9948a575a0c148ab7a9829fe6e7a88f2fc131aeec48ee4ed2a955e6a54da"
+  },
+  "kagi-session2api-mcp==0.2.1": {
+   "file": "kagi_session2api_mcp-0.2.1-py3-none-any.whl",
+   "sha256": "dd0d43de236718f54499599bfc9adfd6278ee0e171e512c7e9ecd2ce8c6ca7ea"
+  },
+  "mt-eli-mcp==0.3.3": {
+   "file": "mt_eli_mcp-0.3.3-py3-none-any.whl",
+   "sha256": "077eed61da794a591184f60f6c434bfdd3bf6bfaa1111132d8a41fa5445cafc3"
+  },
+  "mt-eli-mcp==0.3.4": {
+   "file": "mt_eli_mcp-0.3.4-py3-none-any.whl",
+   "sha256": "070c3a88610f26f7a8e560b6292b81276d9a7c70ce42f6fd36d05b0f00d9ad79"
+  },
+  "mcp-sequel==0.2.2": {
+   "file": "mcp_sequel-0.2.2-py3-none-any.whl",
+   "sha256": "65bfbac627e48af3d229db112bd639bb6f10310f1daa3b10ebdb802a1d7a7d8c"
+  },
+  "mcp-sequel==0.3.0": {
+   "file": "mcp_sequel-0.3.0-py3-none-any.whl",
+   "sha256": "ef2f2d1b516767322e3f62560191d1de43fff3cb4070232bbcabc7d4b2ed99c5"
+  },
+  "mistral-ocr-mcp==0.2.3": {
+   "file": "mistral_ocr_mcp-0.2.3-py2.py3-none-any.whl",
+   "sha256": "ee13ae4cf0f2c5c3dc97190a892b5ce49b446d05de806bcc160c5e351a83b09e"
+  },
+  "mistral-ocr-mcp==0.2.4": {
+   "file": "mistral_ocr_mcp-0.2.4-py2.py3-none-any.whl",
+   "sha256": "2c7f6d19586ebf09c44cce37ff584b975ebc0fa48992a0284e4a3848cdeeb5b6"
+  },
+  "hound-mcp==13.1.2": {
+   "file": "hound_mcp-13.1.2-py3-none-any.whl",
+   "sha256": "c5c73e5a425f1bd0aa7c87346acf8d189fe65c7b20c4d3726b1714969aee9f76"
+  },
+  "hound-mcp==13.2.0": {
+   "file": "hound_mcp-13.2.0-py3-none-any.whl",
+   "sha256": "06316f12722507b769fd0b99936f6e389a33afd33654e0d83aeda6ab0c0b7252"
+  },
+  "smb-marketing-naver-mcp==0.2.1": {
+   "file": "smb_marketing_naver_mcp-0.2.1-py3-none-any.whl",
+   "sha256": "5cd88fda4d474faa2b732c5c578e84e5ad7eebc151752c60857921efd2263236"
+  },
+  "smb-marketing-naver-mcp==0.2.2": {
+   "file": "smb_marketing_naver_mcp-0.2.2-py3-none-any.whl",
+   "sha256": "7dc19b6c41289a15e51c9c71fbe0f5b6d0ddc9d15ed86fe530511123a8a744d1"
+  },
+  "technocore-mcp==0.14.1": {
+   "file": "technocore_mcp-0.14.1-py3-none-any.whl",
+   "sha256": "72c6daf4061c8d263502433b49d5c3815ff13dfcb3ed32f4bbf73468f36483f1"
+  },
+  "technocore-mcp==0.14.5": {
+   "file": "technocore_mcp-0.14.5-py3-none-any.whl",
+   "sha256": "8927f74e09d6339da1bdbe2e1f4fbf9c11651e21e4a4ae7f8a8bc10f90302cb4"
+  },
+  "neo-mcp==0.5.15": {
+   "file": "neo_mcp-0.5.15-py3-none-any.whl",
+   "sha256": "491d90b77ed0be19c0f3454736f277f938aac05bedb4c3adaba33ffba2496933"
+  },
+  "neo-mcp==0.5.16": {
+   "file": "neo_mcp-0.5.16-py3-none-any.whl",
+   "sha256": "d2679d0a7d6590edced164cc65fb2c6dec8fd5a3c0ce55b783764326bfdf3dbd"
+  },
+  "pg-mcp-etop-test==0.1.2": {
+   "file": "pg_mcp_etop_test-0.1.2-py3-none-any.whl",
+   "sha256": "046565688449074c0fe263998ba250cf31173f895cd003c5dbe0eb4f6c06304b"
+  },
+  "pg-mcp-etop-test==0.1.3": {
+   "file": "pg_mcp_etop_test-0.1.3-py3-none-any.whl",
+   "sha256": "334eae92e526cb9819fb906e7d594a68fc7ab90975edf6d86b05883e3daddef3"
+  },
+  "deeparchi-patent-mcp==1.9.1": {
+   "file": "deeparchi_patent_mcp-1.9.1-py3-none-any.whl",
+   "sha256": "087df117937ac0f40df2ae7aaa48b50f55e0d3310deac784c6a3760b73a13a5b"
+  },
+  "deeparchi-patent-mcp==1.9.2": {
+   "file": "deeparchi_patent_mcp-1.9.2-py3-none-any.whl",
+   "sha256": "88fc6c0c1cd47cc54a56c5af502d102da2c9acf9161f39c11e176007e5a24a9b"
+  },
+  "appknox-mcp==1.0.1": {
+   "file": "appknox_mcp-1.0.1-py3-none-any.whl",
+   "sha256": "bebf45977e7a076862efac60e0919c68b3d4da44ddc5b484ca4ca979dded8339"
+  },
+  "appknox-mcp==1.0.2": {
+   "file": "appknox_mcp-1.0.2-py3-none-any.whl",
+   "sha256": "b381aa0c2bec9656c6321bd85bfc34a00869316edd9b554e05b3692252567199"
+  },
+  "usgs-mcp==0.1.1": {
+   "file": "usgs_mcp-0.1.1-py3-none-any.whl",
+   "sha256": "dbae47099a63131d846fbcdd95d4697aeb7b4abb976b8939abbdb87865228650"
+  },
+  "usgs-mcp==0.1.2": {
+   "file": "usgs_mcp-0.1.2-py3-none-any.whl",
+   "sha256": "5076006cf984ee24dfc02d3d7377c44502080a07aabf0db5a17167df3bd120f2"
+  },
+  "mcp-server-twelve-data==0.2.4": {
+   "file": "mcp_server_twelve_data-0.2.4-py3-none-any.whl",
+   "sha256": "b11075162c920dc57d2afbac0ce11b12f5e457a7c938c39352692b148ce840bf"
+  },
+  "mcp-server-twelve-data==0.2.5": {
+   "file": "mcp_server_twelve_data-0.2.5-py3-none-any.whl",
+   "sha256": "b17f02912e961fed7394ee55b4507c333b6c10c268c6b1fb39112280c885b752"
+  },
+  "twelvetake-helix-stadium-mcp==0.2.3": {
+   "file": "twelvetake_helix_stadium_mcp-0.2.3-py3-none-any.whl",
+   "sha256": "048d5ac2c97dbe2c7befe087608011810e429f2c886ff7bd37002ae5293fab93"
+  },
+  "twelvetake-helix-stadium-mcp==0.2.4": {
+   "file": "twelvetake_helix_stadium_mcp-0.2.4-py3-none-any.whl",
+   "sha256": "8afe92bd522996805b6cf284b40186139075ffd87de86f835b4887e393f64aa8"
+  },
+  "copilot-image-gen-mcp==0.1.0": {
+   "file": "copilot_image_gen_mcp-0.1.0-py3-none-any.whl",
+   "sha256": "af231d619bef9072d6a574c7f85578f8c1574e55694e0935987383d26afbe194"
+  },
+  "copilot-image-gen-mcp==0.1.1": {
+   "file": "copilot_image_gen_mcp-0.1.1-py3-none-any.whl",
+   "sha256": "770d496a43c9ff825f8b6aaadca6a3259300f6bbe7bd002a3d59288c7a5011fa"
+  },
+  "lotw-mcp==0.6.1": {
+   "file": "lotw_mcp-0.6.1-py3-none-any.whl",
+   "sha256": "c4b258d5c76fa39b25ccf7e4c693852e5318ea95d955c2cf77920627ceb5b4e4"
+  },
+  "lotw-mcp==0.6.2": {
+   "file": "lotw_mcp-0.6.2-py3-none-any.whl",
+   "sha256": "fc8fcd4dda512675ba1026f26ee6f12d28787be5bd35bbd6b415ea8a27897642"
+  },
+  "bssm-dev-mcp==0.2.2": {
+   "file": "bssm_dev_mcp-0.2.2-py3-none-any.whl",
+   "sha256": "bcae3e0f76695f52707642e53bfaee1fbc29130bbfeb4d5c80de61ead21661ab"
+  },
+  "bssm-dev-mcp==0.2.3": {
+   "file": "bssm_dev_mcp-0.2.3-py3-none-any.whl",
+   "sha256": "864776523a47d84cd4b7f6fef50f0527c23d0de35bc5104886d8896417079287"
+  },
+  "ceorater-mcp==1.0.2": {
+   "file": "ceorater_mcp-1.0.2-py3-none-any.whl",
+   "sha256": "f0217d2fe5d976adb14da668cb834c17c6f2b4f96f39a8393cecd3f7005c084d"
+  },
+  "ceorater-mcp==1.1.0": {
+   "file": "ceorater_mcp-1.1.0-py3-none-any.whl",
+   "sha256": "c6c560d19827ff017d48e0c92da688ae052374de7c5e6132f02430f73b595102"
+  },
+  "a207-nutrition-assessment-mcp-nfyy==0.2.1": {
+   "file": "a207_nutrition_assessment_mcp_nfyy-0.2.1-py3-none-any.whl",
+   "sha256": "070ec23d94bdd360fdeb63ea7fe3b330a0835d554488fd911909dc0bb7f3bec1"
+  },
+  "a207-nutrition-assessment-mcp-nfyy==0.2.2": {
+   "file": "a207_nutrition_assessment_mcp_nfyy-0.2.2-py3-none-any.whl",
+   "sha256": "a95d67b66754beafe9184e248511421b9304461826f92d3b2f9bb5c716412388"
+  },
+  "xmlriver-mcp==0.2.2": {
+   "file": "xmlriver_mcp-0.2.2-py3-none-any.whl",
+   "sha256": "e4e2eefc6026c2c6104cd662f8a73e6b7d636a703733d46d866e90cfdd3b9ab9"
+  },
+  "xmlriver-mcp==0.2.3": {
+   "file": "xmlriver_mcp-0.2.3-py3-none-any.whl",
+   "sha256": "a485343d73df3c5ddd3d6cd2a5415732929406acc072f34dff3cee539c85ca15"
+  },
+  "sentinel-signal-mcp==0.1.4": {
+   "file": "sentinel_signal_mcp-0.1.4-py3-none-any.whl",
+   "sha256": "0dc5c869b14bd480556e797746442ce8e4536c429063768e7364927087fbc8ea"
+  },
+  "sentinel-signal-mcp==0.1.5": {
+   "file": "sentinel_signal_mcp-0.1.5-py3-none-any.whl",
+   "sha256": "c4f5815b2c265dc253aa1d3705a4134510dd0a298a4b8757c2e8dc44ff8e0d36"
+  },
+  "rba-mcp==0.8.13": {
+   "file": "rba_mcp-0.8.13-py3-none-any.whl",
+   "sha256": "200e0224867ed5d46734e649c454b613666b60731346dd0bfcac5ef557339a9d"
+  },
+  "rba-mcp==0.8.14": {
+   "file": "rba_mcp-0.8.14-py3-none-any.whl",
+   "sha256": "04d342b12ac66577e2b20cd783db6b9ab9c8212c08b723181dd0e07b70ea5f6a"
+  },
+  "dagster-mcp==0.12.2": {
+   "file": "dagster_mcp-0.12.2-py3-none-any.whl",
+   "sha256": "00928cf175fb08ca7307e368f9764afab9a4724c2f726ee3df86108c1ce3af07"
+  },
+  "dagster-mcp==0.12.3": {
+   "file": "dagster_mcp-0.12.3-py3-none-any.whl",
+   "sha256": "f9b9c6eefb2f195b19a41beebc6cc0f2531633926fae35afd707ffe039255e96"
+  },
+  "potters-mcp==0.1.0": {
+   "file": "potters_mcp-0.1.0-py3-none-any.whl",
+   "sha256": "bbea7311fc8a3b9a092da0e91db58ab93b7a45aba353f7a4e58af833f9b55665"
+  },
+  "potters-mcp==0.1.1": {
+   "file": "potters_mcp-0.1.1-py3-none-any.whl",
+   "sha256": "6a14395e164b2628b12c9c58963e6219906e36c43c777e8a5628f19b1b11055f"
+  },
+  "hypershell-asuswrt-mcp==0.3.0": {
+   "file": "hypershell_asuswrt_mcp-0.3.0-py3-none-any.whl",
+   "sha256": "202c324987bf96a133d1661b65602bf8eee05ca621acab4656505cf88d557343"
+  },
+  "hypershell-asuswrt-mcp==0.3.1": {
+   "file": "hypershell_asuswrt_mcp-0.3.1-py3-none-any.whl",
+   "sha256": "dbdf9c30cecf03bc40f77e6cc350f6efe81be801070953b130eed40cd99c257d"
+  },
+  "mcp-lumerpy==0.2.2": {
+   "file": "mcp_lumerpy-0.2.2-py3-none-any.whl",
+   "sha256": "4d74ffb82b88cd0078f828507c07f54e38275ca2cd3cc90c57860594aae812b8"
+  },
+  "mcp-lumerpy==0.2.3": {
+   "file": "mcp_lumerpy-0.2.3-py3-none-any.whl",
+   "sha256": "187270ecc8e0dc1090326785d321be9a6da6c5d6b7689c01b583fadeb9d21987"
+  },
+  "graph-mind-memory==0.9.42": {
+   "file": "graph_mind_memory-0.9.42-py3-none-any.whl",
+   "sha256": "406e782447fbf7cad250b187a608ecba5e7f5ddda6be0378c92b1c292a531117"
+  },
+  "graph-mind-memory==0.9.43": {
+   "file": "graph_mind_memory-0.9.43-py3-none-any.whl",
+   "sha256": "456be1245517e53a9dfe6bc5896d0a57ae98b9163652017e3af00fb52b2b2c2e"
+  },
+  "yuppie-mcp-google-sheets==0.3.4": {
+   "file": "yuppie_mcp_google_sheets-0.3.4-py3-none-any.whl",
+   "sha256": "32fbcf51c81e17eea2b67b54fa5471f761b66f35ca10d5dba685f6bfbde84b40"
+  },
+  "yuppie-mcp-google-sheets==0.4.0": {
+   "file": "yuppie_mcp_google_sheets-0.4.0-py3-none-any.whl",
+   "sha256": "fb9f5396d8775a6c320ad0b5fdcfecd37e80a3218514f90e76d65b88aa0fdba4"
+  },
+  "jewei-mysql-mcp-server==0.2.4": {
+   "file": "jewei_mysql_mcp_server-0.2.4-py3-none-any.whl",
+   "sha256": "c31d31fef6a9b62ce7009d9be8fe9535d9b769944c3abc714bc3afbad4525118"
+  },
+  "jewei-mysql-mcp-server==0.2.5": {
+   "file": "jewei_mysql_mcp_server-0.2.5-py3-none-any.whl",
+   "sha256": "518fb38d0820f96553374b32f173cd35a23f6b8590023ff13a9fc3ec249d55c9"
+  },
+  "truenas-aiops==0.13.0": {
+   "file": "truenas_aiops-0.13.0-py3-none-any.whl",
+   "sha256": "81f381d1573945c32f787da0e185caecc5a5ebd3225b62f08b9406bd158322b2"
+  },
+  "truenas-aiops==0.14.0": {
+   "file": "truenas_aiops-0.14.0-py3-none-any.whl",
+   "sha256": "90fc513f6cd1d7e31b7d998667ea180c7d8cef9c1107a017913624b2924a19cf"
+  },
+  "pickaxe-mcp-file-system==0.1.1": {
+   "file": "pickaxe_mcp_file_system-0.1.1-py3-none-any.whl",
+   "sha256": "b3142e2235780b604ddd2117e7274e59dd7bba3866ba454695c3adf286f08fac"
+  },
+  "pickaxe-mcp-file-system==0.1.2": {
+   "file": "pickaxe_mcp_file_system-0.1.2-py3-none-any.whl",
+   "sha256": "8abe509267220c6c75ea434c2851a32647c146a1eb4a987a61997ae40a241d71"
+  },
+  "atlassian-mcp-server==0.4.3": {
+   "file": "atlassian_mcp_server-0.4.3-py3-none-any.whl",
+   "sha256": "5a4fb8b675ddfa071eb7cef661dc6c4ac6d5fb6bbb007a05d9e7599b67060429"
+  },
+  "atlassian-mcp-server==0.4.4": {
+   "file": "atlassian_mcp_server-0.4.4-py3-none-any.whl",
+   "sha256": "59b96e7e3c2b736754b2dbc3b60b7259d4e87056a2d486abef78ee6398ba2b11"
+  },
+  "camoufox-mcp-python==0.2.1": {
+   "file": "camoufox_mcp_python-0.2.1-py3-none-any.whl",
+   "sha256": "04f34514601ce84563cf18468b54930eabdc24c7ec90529c8b68dfc6c2bb3d8d"
+  },
+  "camoufox-mcp-python==0.3.0": {
+   "file": "camoufox_mcp_python-0.3.0-py3-none-any.whl",
+   "sha256": "d42f1e759996ca557a968bd6ed7f2babd21015559aa8c7dadb0344ce646ff130"
+  },
+  "mcp-feedback-pro==2.12.2": {
+   "file": "mcp_feedback_pro-2.12.2-py3-none-any.whl",
+   "sha256": "fa6d9b5b29a15df1fd7ae2c5ea8f8ce562bde0a68a2fbb2f7ac38d66181b0dcc"
+  },
+  "mcp-feedback-pro==2.13.0": {
+   "file": "mcp_feedback_pro-2.13.0-py3-none-any.whl",
+   "sha256": "722619470fe27860d68e201763bfa72678abb6bb2cfa7564df559418210bba28"
+  },
+  "evalforge-lite==1.0.1": {
+   "file": "evalforge_lite-1.0.1-py3-none-any.whl",
+   "sha256": "eb0939ffa355e66a360709e1a29c2cf4a426f23cea2dcdb3b1eb34547efb1ca1"
+  },
+  "evalforge-lite==1.1.0": {
+   "file": "evalforge_lite-1.1.0-py3-none-any.whl",
+   "sha256": "dd166002a692c0ad3c0ac892024fe01c8eb3d86ff19fc33842c1406356efa3b4"
+  },
+  "cdmn-mcp-server==3.2.0": {
+   "file": "cdmn_mcp_server-3.2.0-py3-none-any.whl",
+   "sha256": "4150e62cf738fb7294eb0b534bdafa1002b71cfb5daa46e19ffb6647ff5fdab1"
+  },
+  "cdmn-mcp-server==3.2.1": {
+   "file": "cdmn_mcp_server-3.2.1-py3-none-any.whl",
+   "sha256": "d24add49d24de4eda62b02b0645c81ca0a2622b283580ac924a14fae13f1eed2"
+  },
+  "chinese-stock-mcp==0.1.0": {
+   "file": "chinese_stock_mcp-0.1.0-py3-none-any.whl",
+   "sha256": "b9dcd016f3230287dffcaf462292ebdab7c9879562dbc6683b722c6519cb61f2"
+  },
+  "chinese-stock-mcp==0.1.1": {
+   "file": "chinese_stock_mcp-0.1.1-py3-none-any.whl",
+   "sha256": "bd0a6db671180269f3004b8733c25fab33e21e62a5c21f9d5b82fb05066f6b93"
+  }
+ },
+ "github": {
+  "fatbobman/mail-mcp-bridge@1.3.4:": "sha256:a89010ec4648a5dfcac11fedb4b8ba01ccc9992d4d52d337738958d9e5f9b046",
+  "fatbobman/mail-mcp-bridge@v1.3.0:": "sha256:56de552c1bec07647d428d53383fc99aa0d06d7441dc4b5ef16ea45af18562c7",
+  "Labs64/NetLicensing-MCP@0.1.8:": "sha256:d3c3535c102cf26e2f229a0a8d043f3ee93cbc017ec33f72d2e3211b10df51e6",
+  "Labs64/NetLicensing-MCP@0.1.7:": "sha256:3ecfe44143d4917a77f1e1318962e2913c7304ae1ff4b4bdacc5a3e1a125192f",
+  "IBM/mcp-context-forge@v1.0.2:mcp-servers/python/python_sandbox_server/": "sha256:2e41a5f60eb628a10812c0c0aa06200dab0578ddee4e98a18801405109f4edc8",
+  "IBM/mcp-context-forge@v1.0.1:mcp-servers/python/python_sandbox_server/": "sha256:37a7f304abb8bdcad15a0bc83f5c5b4f42714c2e6097f8e3f6418d0b16f13ae1",
+  "vitali87/code-graph-rag@v0.0.345:": "sha256:404fdf7d1cc6a857c95f16a93cb3dc29f2c91835f1a5c00d67a91e24716dfa4b",
+  "vitali87/code-graph-rag@v0.0.344:": "sha256:79ec9bdd45a9bc495b618524a78779d676fd11552867a17ad7369677719c6a9d",
+  "rapid7/rapid7-bulk-export-mcp@v0.6.2:": "sha256:ae574ec230427c99632c9d0de370d6f257f7a15aece884def721ea00ecf6018b",
+  "rapid7/rapid7-bulk-export-mcp@v0.6.1:": "sha256:2f868a2f7e89e61e02c16527db6c653c06263640897d4122b02e98d56c1d17c0",
+  "velesnitski/yt-mcp@v1.18.1:": "sha256:296a5d3b7d9f53c79c8d8043f8b238fbe29805e9c2f045337cb3ca60da5b245f",
+  "velesnitski/yt-mcp@v1.18.0:": "sha256:b8da171926532af336caa4d7baeceeb9ecf428ae03c35e0e3c34561e1028e2e4"
+ }
+}
