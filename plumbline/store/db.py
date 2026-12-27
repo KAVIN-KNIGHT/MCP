@@ -54,6 +54,13 @@ class Store:
     def dashboard_snapshot(self) -> dict:
         with self._connect() as db:
             reports = [json.loads(row[0]) for row in db.execute("SELECT payload FROM scan_reports ORDER BY server_id")]
+            profiles = [json.loads(row[0]) for row in db.execute("SELECT payload FROM profiles ORDER BY server_id")]
             pins = [json.loads(row[0]) for row in db.execute("SELECT payload FROM pins ORDER BY server_id")]
             total = db.execute("SELECT COUNT(*) FROM audit_events").fetchone()[0]
-        return {"reports": reports, "pins": pins, "events": self.list_events(), "event_count": total}
+        return {
+            "reports": reports,
+            "profiles": profiles,
+            "pins": pins,
+            "events": self.list_events(),
+            "event_count": total,
+        }
