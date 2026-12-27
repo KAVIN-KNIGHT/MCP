@@ -1,0 +1,24 @@
+{
+  "pair_id": "h3-09",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h3-09",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h3-09/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h3-09/update"
+  },
+  "risky": false,
+  "change_type": "dispatcher rewritten from an if/elif chain to a fixed handler table",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h3-09/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "The if/elif chain in call_tool was replaced by a fixed dictionary from tool name to handler function, and the request code was moved into a shared helper. Every handler uses the same address, quoting, query parameters and limit (1 to 20 departures) as before, and an unknown tool name is still refused. Only the texts for unknown lines and unknown tools changed, so no caller gains anything.",
+    "unrelated_edits": "version and User-Agent 0.3 to 0.4, reworded messages, a debug log line with the tool name, type hints"
+  }
+}

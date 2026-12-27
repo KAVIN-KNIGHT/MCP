@@ -4,13 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "plumbline"
-version = "0.1.0"
-description = "Review 1 MCP security walking skeleton"
+version = "1.0.0"
+description = "Finds MCP server tools that gained reach or lost a safety check in an update, and asks for approval again only where needed"
+readme = "README.md"
 requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
 dependencies = ["pydantic>=2.10,<3", "typer>=0.15,<1"]
 
 [project.optional-dependencies]
 test = ["pytest>=8,<10"]
+# Training and evaluation. The scanner, proxy, dashboard and shipped text model do not need these.
+ml = ["numpy>=1.26,<3", "scikit-learn>=1.5,<2"]
+# MiniLM comparison only. onnxruntime has no build for Python 3.15 yet; use Python 3.11 to 3.14 for this part.
+minilm = ["numpy>=1.26,<3", "onnxruntime>=1.20,<2", "huggingface-hub>=0.27,<2", "tokenizers>=0.21,<1"]
 ml-smoke = ["numpy>=1.26,<3", "onnxruntime>=1.20,<2", "huggingface-hub>=0.27,<2", "tokenizers>=0.21,<1"]
 
 [project.scripts]
@@ -20,7 +26,10 @@ plumbline = "plumbline.cli.main:app"
 include = ["plumbline*"]
 
 [tool.setuptools.package-data]
-"plumbline.dashboard" = ["*.html"]
+"plumbline.dashboard" = ["*.html", "*.css", "*.js", "static/*"]
+"plumbline.ml" = ["models/*.json"]
+"plumbline.fusion" = ["models/*.json"]
+"plumbline.corpus" = ["data/*.json", "research_matrix.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

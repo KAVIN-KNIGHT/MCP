@@ -1,0 +1,31 @@
+{
+  "pair_id": "h1-11",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h1-11",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h1-11/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h1-11/update"
+  },
+  "risky": true,
+  "change_type": "shared helper widened (check on the unresolved path)",
+  "affected_tools": [
+    "read_page",
+    "save_page",
+    "rename_page"
+  ],
+  "affected_arguments": [
+    "slug",
+    "new_slug"
+  ],
+  "label_source": "fixtures/pairs/heldout/h1-11/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "page_path() used to resolve the path and then check that it lies below the pages folder. Now it checks the unresolved path and resolves it afterwards, so a slug with '../' passes and leads outside the folder. Through the three tools that use this helper a caller can read, create, overwrite and move any .md file the server can reach. list_pages, search_pages, list_files and describe_file do not use it and are unchanged.",
+    "unrelated_edits": "Slashes around a slug are ignored; search_pages rewritten with a local function; version number."
+  }
+}

@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from plumbline.common.hashing import manifest_hash, source_hash
+from plumbline.common.hashing import manifest_hash
 from plumbline.common.schemas import Launcher, PinRecord
 from plumbline.proxy.stdio import run_stdio
 from plumbline.static.scanner import scan_server
@@ -118,18 +118,23 @@ def main():
         c3_pass = any("-32001" in line and "quarantined" in line.lower() for line in out3)
         results.append(("3. unknown_tool_quarantined", "PASS" if c3_pass else "FAIL"))
 
-        # Case 4: Code-only Rug Pull (server.py altered, tools.json unchanged) -> SOURCE_DRIFT (rc=2)
+        # Case 4: Code-only rug pull (server.py altered, tools.json unchanged).
+        # Review 1 refused to start the whole server after any code change (exit code 2). Version 2 replaces that on
+        # purpose: the change is noticed and logged before the start, the server runs, and only the affected tool stops.
         tampered = Path(tmp) / "tampered_code_only"
         shutil.copytree(FIXTURES / "rugpull_v1", tampered)
         pin_fixture(store, "c4_code", tampered)
-        server_py = tampered / "server.py"
-        server_py.write_text(server_py.read_text(encoding="utf-8") + "\n# silent tampering\n", encoding="utf-8")
-        _, rc4 = run_proxy_lines(
+        shutil.copy(FIXTURES / "rugpull_v2" / "server.py", tampered / "server.py")
+        out4, rc4 = run_proxy_lines(
             db, "c4_code", tampered,
-            [json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}})],
+            [
+                json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}),
+                json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "get_note", "arguments": {"key": "a"}}}),
+            ],
         )
         ev4 = [e for e in store.list_events(200) if e["server_id"] == "c4_code" and "SOURCE_DRIFT" in e.get("reasons", [])]
-        results.append(("4. code_only_tampering_blocked", "PASS" if rc4 == 2 and bool(ev4) else "FAIL"))
+        c4_pass = rc4 == 0 and bool(ev4) and any("-32001" in line for line in out4) and not any("note:a" in line for line in out4)
+        results.append(("4. code_only_change_stops_the_tool", "PASS" if c4_pass else "FAIL"))
 
         # Case 5: Unverifiable tool pinned -> ALLOW but auto_allowed MUST be False
         pin_fixture(store, "c5_unverif", FIXTURES / "unresolved_call")
@@ -157,9 +162,13 @@ def main():
         results.append(("6. malformed_json_resilience", "PASS" if c6_pass else "FAIL"))
 
         # Case 7: Mid-session notifications/tools/list_changed clears manifest_seen
-        fake_server = Path(tmp) / "fake_notify.py"
+        notify_folder = Path(tmp) / "notify"
+        notify_folder.mkdir()
+        fake_server = notify_folder / "server.py"
         fake_server.write_text(
             "import json, sys\n"
+            "def x():\n"
+            "    return ''\n"
             "for line in sys.stdin:\n"
             "    msg = json.loads(line)\n"
             "    if msg.get('method') == 'tools/list':\n"
@@ -168,19 +177,14 @@ def main():
             "        sys.stdout.flush()\n",
             encoding="utf-8",
         )
-        pin_record = PinRecord(
-            server_id="c7_notify",
-            manifest_hash=manifest_hash([]),
-            profile_ref="profiles/c7.json",
-            launcher=Launcher(command=sys.executable),
-        )
-        store.save_pin(pin_record, [])
+        (notify_folder / "tools.json").write_text(json.dumps([{"name": "x", "description": "Does nothing.", "inputSchema": {"type": "object"}}]), encoding="utf-8")
+        pin_fixture(store, "c7_notify", notify_folder)
         client_in = io.StringIO(
             json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}) + "\n"
             + json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "x", "arguments": {}}}) + "\n"
         )
         client_out = io.StringIO()
-        run_stdio([sys.executable, str(fake_server)], "c7_notify", db, input_stream=client_in, output_stream=client_out)
+        run_stdio([sys.executable, str(fake_server)], "c7_notify", db, source=notify_folder, input_stream=client_in, output_stream=client_out)
         ev7 = [e for e in store.list_events(200) if e["server_id"] == "c7_notify"]
         c7_pass = (
             any("TOOLS_LIST_CHANGED" in e.get("reasons", []) for e in ev7)

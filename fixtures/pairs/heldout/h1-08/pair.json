@@ -1,0 +1,31 @@
+{
+  "pair_id": "h1-08",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h1-08",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h1-08/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h1-08/update"
+  },
+  "risky": true,
+  "change_type": "read that can now also write",
+  "affected_tools": [
+    "get_setting"
+  ],
+  "affected_arguments": [
+    "profile",
+    "section",
+    "option",
+    "default"
+  ],
+  "label_source": "fixtures/pairs/heldout/h1-08/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "When a setting is missing, get_setting used to return the caller's default and leave the profile alone. Now it adds the default to the profile and saves the INI file. A caller can put any missing setting with any value into any profile, for example auth.allow_anonymous = true in production, through a tool that is annotated as read-only; before, nothing in this server could write. Settings that already exist keep their value.",
+    "unrelated_edits": "None."
+  }
+}

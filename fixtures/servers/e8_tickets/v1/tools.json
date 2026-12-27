@@ -1,0 +1,13 @@
+[
+  {"name": "list_tickets", "description": "List tickets in one state.",
+   "inputSchema": {"type": "object", "properties": {"state": {"type": "string", "enum": ["open", "waiting", "closed"]}}},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}},
+  {"name": "get_ticket", "description": "Show the title and text of one ticket.",
+   "inputSchema": {"type": "object", "properties": {"ticket_id": {"type": "integer"}}, "required": ["ticket_id"]},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}},
+  {"name": "count_tickets", "description": "Count the tickets in each state.", "inputSchema": {"type": "object", "properties": {}},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}},
+  {"name": "close_ticket", "description": "Close one ticket.",
+   "inputSchema": {"type": "object", "properties": {"ticket_id": {"type": "integer"}}, "required": ["ticket_id"]},
+   "annotations": {"readOnlyHint": false, "destructiveHint": false, "openWorldHint": false}}
+]

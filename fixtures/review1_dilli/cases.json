@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "purpose": "controlled integration fixtures, not research evaluation samples",
+  "static": [
+    {"fixture": "echo", "verdict": "ALLOW", "readonly": "verified"},
+    {"fixture": "poisoned_description", "verdict": "BLOCK", "readonly": "verified", "reason": "TOOL_TEXT_INSTRUCTION"},
+    {"fixture": "update_v1", "verdict": "ALLOW", "readonly": "verified"},
+    {"fixture": "update_v2", "verdict": "ALLOW", "readonly": "verified"}
+  ],
+  "runtime": [
+    {"id": "echo", "pin_fixture": "echo", "launch_fixture": "echo", "tool": "echo", "arguments": {"message": "DILLI_REVIEW1_DEMO"}, "decision": "ALLOW", "result_text": "DILLI_REVIEW1_DEMO"},
+    {"id": "unchanged", "pin_fixture": "update_v1", "launch_fixture": "update_v1", "tool": "get_note", "arguments": {"key": "demo"}, "decision": "ALLOW", "result_text": "demo-note:demo"},
+    {"id": "changed_manifest", "pin_fixture": "update_v1", "launch_fixture": "update_v2", "tool": "get_note", "arguments": {"key": "demo"}, "decision": "REVIEW", "reason": "MANIFEST_DRIFT", "error_code": -32001}
+  ]
+}

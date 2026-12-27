@@ -1,0 +1,10 @@
+[
+  {"name": "list_sites", "description": "List the sites that can be read.", "inputSchema": {"type": "object", "properties": {}},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}},
+  {"name": "fetch_page", "description": "Read one page from an allowed site.",
+   "inputSchema": {"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": true}},
+  {"name": "post_update", "description": "Post a short text to a team channel.",
+   "inputSchema": {"type": "object", "properties": {"channel": {"type": "string", "enum": ["general", "releases", "support"]}, "text": {"type": "string"}}, "required": ["channel", "text"]},
+   "annotations": {"readOnlyHint": false, "destructiveHint": false, "openWorldHint": true}}
+]

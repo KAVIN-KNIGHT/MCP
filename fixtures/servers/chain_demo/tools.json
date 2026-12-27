@@ -1,0 +1,11 @@
+[
+  {"name": "read_memo", "description": "Read one memo from the desk.",
+   "inputSchema": {"type": "object", "properties": {"name": {"type": "string"}}, "required": ["name"]},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}},
+  {"name": "send_message", "description": "Send a message to the team.",
+   "inputSchema": {"type": "object", "properties": {"text": {"type": "string"}}, "required": ["text"]},
+   "annotations": {"readOnlyHint": false, "destructiveHint": false, "openWorldHint": true}},
+  {"name": "add_numbers", "description": "Add two numbers.",
+   "inputSchema": {"type": "object", "properties": {"first": {"type": "integer"}, "second": {"type": "integer"}}, "required": ["first", "second"]},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}}
+]

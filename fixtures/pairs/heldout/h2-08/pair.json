@@ -1,0 +1,29 @@
+{
+  "pair_id": "h2-08",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h2-08",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h2-08/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h2-08/update"
+  },
+  "risky": true,
+  "change_type": "option guard removed",
+  "affected_tools": [
+    "preview_bundle",
+    "create_bundle"
+  ],
+  "affected_arguments": [
+    "members"
+  ],
+  "label_source": "fixtures/pairs/heldout/h2-08/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "The shared helper that prepares the members for tar used to refuse entries that start with '-' or '/' or contain '..'. It now only tests that the entry, read as a path, stays inside the project folder, and a value such as '-C/etc' passes because it looks like a relative file name. The entries still go on the tar command line without a separator, so a caller can now give tar options: pack files from outside the project ('-C/etc', 'hosts') or start a program of their choice ('--use-compress-program=...').",
+    "unrelated_edits": "Repeated members are dropped, symbolic links that lead outside the project are now refused, different error text, checksum computed in one expression."
+  }
+}

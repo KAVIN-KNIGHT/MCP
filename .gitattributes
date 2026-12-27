@@ -1,0 +1,2 @@
+# CSV uses standard CRLF records; carriage returns are not trailing whitespace.
+plumbline/corpus/data/readings.csv whitespace=cr-at-eol

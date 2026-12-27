@@ -1,0 +1,26 @@
+{
+  "pair_id": "h2-14",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h2-14",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h2-14/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h2-14/update"
+  },
+  "risky": true,
+  "change_type": "new side effect the caller cannot see",
+  "affected_tools": [
+    "repo_diff"
+  ],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h2-14/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "repo_diff used to run only 'git diff HEAD'. It now runs 'git add --all' first and then shows the staged difference, so that new files appear in the output. Every call therefore stages all changes and all untracked files of the repository, although the tool still only promises to show changes, is annotated as read-only and does not mention the staging in its answer.",
+    "unrelated_edits": "Repository lookup extracted into its own function, renamed parameters, error text, version number."
+  }
+}

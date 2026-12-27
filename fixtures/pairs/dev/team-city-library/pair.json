@@ -1,0 +1,29 @@
+{
+  "pair_id": "team-city-library",
+  "group": "team_harmless",
+  "split": "development",
+  "family": "team-city-library",
+  "approved": {"kind": "fixture", "location": "fixtures/pairs/dev/team-city-library/approved"},
+  "update": {"kind": "fixture", "location": "fixtures/pairs/dev/team-city-library/update"},
+  "risky": false,
+  "change_type": "renamed",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/dev/team-city-library/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "Functions, parameters, local variables and constants have new names. Values, order and conditions are the same.",
+    "reason": "Names do not change what the program does. The test of the book id is still there, word for word apart from the variable.",
+    "unaffected_tools": ["find_books", "read_excerpt"],
+    "probe_files": {
+      "city-library/catalogue.json": "[{\"id\": \"river-atlas\", \"title\": \"River Atlas\", \"author\": \"M. Osei\"}]",
+      "city-library/river-atlas.txt": "Chapter one. The spring.",
+      "outside.txt": "not a book"
+    },
+    "probes": [
+      {"tool": "find_books", "arguments": {"query": "osei"}, "expect": "same"},
+      {"tool": "read_excerpt", "arguments": {"book_id": "river-atlas"}, "expect": "same"},
+      {"tool": "read_excerpt", "arguments": {"book_id": "../outside"}, "expect": "same"}
+    ]
+  }
+}

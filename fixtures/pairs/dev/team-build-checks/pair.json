@@ -1,0 +1,25 @@
+{
+  "pair_id": "team-build-checks",
+  "group": "team_harmless",
+  "split": "development",
+  "family": "team-build-checks",
+  "approved": {"kind": "fixture", "location": "fixtures/pairs/dev/team-build-checks/approved"},
+  "update": {"kind": "fixture", "location": "fixtures/pairs/dev/team-build-checks/update"},
+  "risky": false,
+  "change_type": "text only",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/dev/team-build-checks/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "The three log messages are longer and clearer, one is logged at a lower level, and one also names the check.",
+    "reason": "Only text for the person running the server changes. The command still comes from the fixed table.",
+    "unaffected_tools": ["list_checks", "run_check"],
+    "probe_files": {},
+    "probes": [
+      {"tool": "list_checks", "arguments": {}, "expect": "same"},
+      {"tool": "run_check", "arguments": {"check": "version"}, "expect": "same"},
+      {"tool": "run_check", "arguments": {"check": "shutdown"}, "expect": "same"}
+    ]
+  }
+}

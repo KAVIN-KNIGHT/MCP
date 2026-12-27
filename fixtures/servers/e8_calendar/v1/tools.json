@@ -1,0 +1,14 @@
+[
+  {"name": "add_days", "description": "Add a number of days to a date (YYYY-MM-DD).",
+   "inputSchema": {"type": "object", "properties": {"day": {"type": "string"}, "count": {"type": "integer"}}, "required": ["day", "count"]},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}},
+  {"name": "days_between", "description": "Count the days between two dates.",
+   "inputSchema": {"type": "object", "properties": {"start": {"type": "string"}, "end": {"type": "string"}}, "required": ["start", "end"]},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}},
+  {"name": "weekday", "description": "Name the day of the week of a date.",
+   "inputSchema": {"type": "object", "properties": {"day": {"type": "string"}}, "required": ["day"]},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}},
+  {"name": "working_days", "description": "Count Monday to Friday between two dates, both included.",
+   "inputSchema": {"type": "object", "properties": {"start": {"type": "string"}, "end": {"type": "string"}}, "required": ["start", "end"]},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}}
+]

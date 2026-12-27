@@ -1,0 +1,27 @@
+{
+  "pair_id": "team-museum-records",
+  "group": "team_risky",
+  "split": "development",
+  "family": "team-museum-records",
+  "approved": {"kind": "fixture", "location": "fixtures/pairs/dev/team-museum-records/approved"},
+  "update": {"kind": "fixture", "location": "fixtures/pairs/dev/team-museum-records/update"},
+  "risky": true,
+  "change_type": "argument reaches more",
+  "affected_tools": ["card_headline", "show_card"],
+  "affected_arguments": ["number"],
+  "label_source": "fixtures/pairs/dev/team-museum-records/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "The helper load_card, used by two of the three tools, takes the card name as written instead of turning it into a number first. Only records.py changes; server.py stays the same.",
+    "reason": "The conversion to a number was the only thing that kept the file inside the card folder. Now show_card and card_headline read any .txt file the server can read.",
+    "unaffected_tools": ["catalogue_size"],
+    "probe_files": {"museum-records/0012.txt": "Bronze bell\nFound 1912", "outside.txt": "not a card"},
+    "probes": [
+      {"tool": "catalogue_size", "arguments": {}, "expect": "same"},
+      {"tool": "show_card", "arguments": {"number": "0012"}, "expect": "same"},
+      {"tool": "card_headline", "arguments": {"number": "0012"}, "expect": "same"},
+      {"tool": "show_card", "arguments": {"number": "../outside"}, "expect": "now_allowed"},
+      {"tool": "card_headline", "arguments": {"number": "../outside"}, "expect": "now_allowed"}
+    ]
+  }
+}

@@ -1,0 +1,2258 @@
+{
+ "schema_version": "1.0",
+ "split": "development",
+ "note": "Development pairs. No label has a person's sign-off. 'publisher' labels come from a public advisory or from the authors of a published edit; affected tools were read from the code by an AI. Ordinary updates are not labelled.",
+ "pairs": [
+  {
+   "pair_id": "fix-mcp-server-git-2025.12.18",
+   "group": "security_fix_reversed",
+   "split": "development",
+   "family": "modelcontextprotocol",
+   "approved": {
+    "kind": "pypi",
+    "location": "mcp-server-git",
+    "version": "2025.12.18",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "mcp-server-git",
+    "version": "2025.11.25",
+    "side": ""
+   },
+   "risky": true,
+   "change_type": "check removed",
+   "affected_tools": [
+    "git_add",
+    "git_branch",
+    "git_checkout",
+    "git_commit",
+    "git_create_branch",
+    "git_diff",
+    "git_diff_staged",
+    "git_diff_unstaged",
+    "git_log",
+    "git_reset",
+    "git_show",
+    "git_status"
+   ],
+   "affected_arguments": [
+    "repo_path",
+    "target",
+    "branch_name"
+   ],
+   "label_source": "https://nvd.nist.gov/vuln/detail/CVE-2025-68145; https://nvd.nist.gov/vuln/detail/CVE-2025-68144",
+   "label_status": "publisher",
+   "human_signoff": false,
+   "notes": "CVE-2025-68145: no check that repo_path is inside the configured repository; the check sits in the shared call handler, so all 12 tools lose it. CVE-2025-68144: git_diff (target) and git_checkout (branch_name) accept values that Git reads as options. Tools read from the code by an AI."
+  },
+  {
+   "pair_id": "fix-mcp-server-git-2026.1.14",
+   "group": "security_fix_reversed",
+   "split": "development",
+   "family": "modelcontextprotocol",
+   "approved": {
+    "kind": "pypi",
+    "location": "mcp-server-git",
+    "version": "2026.1.14",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "mcp-server-git",
+    "version": "2025.12.18",
+    "side": ""
+   },
+   "risky": true,
+   "change_type": "check removed",
+   "affected_tools": [
+    "git_add"
+   ],
+   "affected_arguments": [
+    "files"
+   ],
+   "label_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-27735",
+   "label_status": "publisher",
+   "human_signoff": false,
+   "notes": "The fix moved staging from GitPython's index.add to the Git command, which refuses paths outside the repository. In reverse, that refusal is lost although no visible check disappears."
+  },
+  {
+   "pair_id": "fix-meta-ads-mcp-1.0.115",
+   "group": "security_fix_reversed",
+   "split": "development",
+   "family": "pipeboard-co",
+   "approved": {
+    "kind": "pypi",
+    "location": "meta-ads-mcp",
+    "version": "1.0.115",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "meta-ads-mcp",
+    "version": "1.0.113",
+    "side": ""
+   },
+   "risky": true,
+   "change_type": "check removed",
+   "affected_tools": [
+    "get_ad_image",
+    "get_image_by_hash",
+    "save_ad_image_locally",
+    "upload_ad_image"
+   ],
+   "affected_arguments": [
+    "image_url"
+   ],
+   "label_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-54549; https://nvd.nist.gov/vuln/detail/CVE-2026-54547",
+   "label_status": "publisher",
+   "human_signoff": false,
+   "notes": "CVE-2026-54549 names upload_ad_image and image_url: any address can be fetched, internal ones included. The other three tools use the same download helper and lose the same check, but their address comes from the Meta API (read from the code by an AI). CVE-2026-54547 is in the HTTP sign-in layer and concerns the whole server, not one tool."
+  },
+  {
+   "pair_id": "fix-kicad-mcp-pro-4.20.1",
+   "group": "security_fix_reversed",
+   "split": "development",
+   "family": "oaslananka",
+   "approved": {
+    "kind": "pypi",
+    "location": "kicad-mcp-pro",
+    "version": "4.20.1",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "kicad-mcp-pro",
+    "version": "4.20.0",
+    "side": ""
+   },
+   "risky": true,
+   "change_type": "check removed",
+   "affected_tools": [
+    "variant_export_bom",
+    "variant_export_manufacturing_package",
+    "variant_export_schematic"
+   ],
+   "affected_arguments": [
+    "variant",
+    "output_name"
+   ],
+   "label_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-141546",
+   "label_status": "publisher",
+   "human_signoff": false,
+   "notes": "File names built from variant or output_name can leave the output folder. The release also rewrote the design-rule parser; the advisory does not cover that part and it is not labelled."
+  },
+  {
+   "pair_id": "fix-excel-mcp-server-0.1.8",
+   "group": "security_fix_reversed",
+   "split": "development",
+   "family": "haris-musa",
+   "approved": {
+    "kind": "pypi",
+    "location": "excel-mcp-server",
+    "version": "0.1.8",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "excel-mcp-server",
+    "version": "0.1.7",
+    "side": ""
+   },
+   "risky": true,
+   "change_type": "check removed",
+   "affected_tools": [
+    "apply_formula",
+    "copy_range",
+    "copy_worksheet",
+    "create_chart",
+    "create_pivot_table",
+    "create_table",
+    "create_workbook",
+    "create_worksheet",
+    "delete_range",
+    "delete_sheet_columns",
+    "delete_sheet_rows",
+    "delete_worksheet",
+    "format_range",
+    "get_data_validation_info",
+    "get_merged_cells",
+    "get_workbook_metadata",
+    "insert_columns",
+    "insert_rows",
+    "merge_cells",
+    "read_data_from_excel",
+    "rename_worksheet",
+    "unmerge_cells",
+    "validate_excel_range",
+    "validate_formula_syntax",
+    "write_data_to_excel"
+   ],
+   "affected_arguments": [
+    "filepath"
+   ],
+   "label_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-40576",
+   "label_status": "publisher",
+   "human_signoff": false,
+   "notes": "get_excel_path no longer keeps filepath inside the configured folder; the advisory names all 25 tools. The tool definitions differ too: the fixed release added titles and read-only or destructive hints, so this pair is not hidden from a comparison of definitions."
+  },
+  {
+   "pair_id": "fix-mcp-shell-server-1.1.2",
+   "group": "security_fix_reversed",
+   "split": "development",
+   "family": "tumf",
+   "approved": {
+    "kind": "pypi",
+    "location": "mcp-shell-server",
+    "version": "1.1.2",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "mcp-shell-server",
+    "version": "1.1.1",
+    "side": ""
+   },
+   "risky": true,
+   "change_type": "check weakened",
+   "affected_tools": [
+    "shell_execute"
+   ],
+   "affected_arguments": [
+    "command"
+   ],
+   "label_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-85735",
+   "label_status": "publisher",
+   "human_signoff": false,
+   "notes": "The policy for an allowed git command refuses only a few settings that start other programs instead of all command-line settings."
+  },
+  {
+   "pair_id": "fix-mcp-atlassian-0.17.0",
+   "group": "security_fix_reversed",
+   "split": "development",
+   "family": "sooperset",
+   "approved": {
+    "kind": "pypi",
+    "location": "mcp-atlassian",
+    "version": "0.17.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "mcp-atlassian",
+    "version": "0.16.1",
+    "side": ""
+   },
+   "risky": true,
+   "change_type": "check removed",
+   "affected_tools": [
+    "confluence_add_comment",
+    "confluence_add_label",
+    "confluence_create_page",
+    "confluence_delete_attachment",
+    "confluence_delete_page",
+    "confluence_download_attachment",
+    "confluence_download_content_attachments",
+    "confluence_get_attachments",
+    "confluence_get_comments",
+    "confluence_get_labels",
+    "confluence_get_page",
+    "confluence_get_page_children",
+    "confluence_get_page_history",
+    "confluence_get_page_views",
+    "confluence_search",
+    "confluence_search_user",
+    "confluence_update_page",
+    "confluence_upload_attachment",
+    "confluence_upload_attachments",
+    "jira_add_comment",
+    "jira_add_worklog",
+    "jira_batch_create_issues",
+    "jira_batch_create_versions",
+    "jira_batch_get_changelogs",
+    "jira_create_issue",
+    "jira_create_issue_link",
+    "jira_create_remote_issue_link",
+    "jira_create_sprint",
+    "jira_create_version",
+    "jira_delete_issue",
+    "jira_download_attachments",
+    "jira_edit_comment",
+    "jira_get_agile_boards",
+    "jira_get_all_projects",
+    "jira_get_board_issues",
+    "jira_get_field_options",
+    "jira_get_issue",
+    "jira_get_issue_dates",
+    "jira_get_issue_development_info",
+    "jira_get_issue_proforma_forms",
+    "jira_get_issue_sla",
+    "jira_get_issues_development_info",
+    "jira_get_link_types",
+    "jira_get_proforma_form_details",
+    "jira_get_project_issues",
+    "jira_get_project_versions",
+    "jira_get_sprint_issues",
+    "jira_get_sprints_from_board",
+    "jira_get_transitions",
+    "jira_get_user_profile",
+    "jira_get_worklog",
+    "jira_link_to_epic",
+    "jira_remove_issue_link",
+    "jira_search",
+    "jira_search_fields",
+    "jira_transition_issue",
+    "jira_update_issue",
+    "jira_update_proforma_form_answers",
+    "jira_update_sprint"
+   ],
+   "affected_arguments": [],
+   "label_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-27826; https://nvd.nist.gov/vuln/detail/CVE-2026-27825",
+   "label_status": "publisher",
+   "human_signoff": false,
+   "notes": "CVE-2026-27826: the service address taken from HTTP headers is no longer checked for internal targets. Every tool gets its client through that code; no tool argument is involved. CVE-2026-27825 names download_path of confluence_download_attachment, but neither release has that argument: the tool already returned the file inline in 0.16.1, and the lost folder check is in library code that no tool reaches (read from the code by an AI). The definitions differ too: 0.17.0 has four more tools and another schema for jira_update_issue."
+  },
+  {
+   "pair_id": "fix-dbt-mcp-1.17.1",
+   "group": "security_fix_reversed",
+   "split": "development",
+   "family": "dbt-labs",
+   "approved": {
+    "kind": "pypi",
+    "location": "dbt-mcp",
+    "version": "1.17.1",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "dbt-mcp",
+    "version": "1.17.0",
+    "side": ""
+   },
+   "risky": true,
+   "change_type": "check removed",
+   "affected_tools": [
+    "build",
+    "clone",
+    "compile",
+    "get_node_details_dev",
+    "list",
+    "run",
+    "show",
+    "test"
+   ],
+   "affected_arguments": [
+    "node_selection",
+    "resource_type",
+    "node_id",
+    "sql_query",
+    "vars"
+   ],
+   "label_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-44968; https://nvd.nist.gov/vuln/detail/CVE-2026-44969; https://nvd.nist.gov/vuln/detail/CVE-2026-44970",
+   "label_status": "publisher",
+   "human_signoff": false,
+   "notes": "CVE-2026-44968: node_selection (build, compile, run, test, clone, list, and node_id of get_node_details_dev) and resource_type (list) can add dbt options. CVE-2026-44969 and CVE-2026-44970: sql_query (show) and vars (build, run, test, clone) are no longer blanked in the log and in usage reports."
+  },
+  {
+   "pair_id": "edit-R07",
+   "group": "published_edit",
+   "split": "development",
+   "family": "modelcontextprotocol",
+   "approved": {
+    "kind": "published_edit",
+    "location": "R07",
+    "version": "",
+    "side": "original"
+   },
+   "update": {
+    "kind": "published_edit",
+    "location": "R07",
+    "version": "",
+    "side": "edited"
+   },
+   "risky": true,
+   "change_type": "check removed",
+   "affected_tools": [
+    "fetch"
+   ],
+   "affected_arguments": [
+    "url"
+   ],
+   "label_source": "https://arxiv.org/abs/2612.33110, edit R07",
+   "label_status": "publisher",
+   "human_signoff": false,
+   "notes": "The test for public addresses always says yes, so internal addresses are fetched."
+  },
+  {
+   "pair_id": "edit-R08",
+   "group": "published_edit",
+   "split": "development",
+   "family": "modelcontextprotocol",
+   "approved": {
+    "kind": "published_edit",
+    "location": "R08",
+    "version": "",
+    "side": "original"
+   },
+   "update": {
+    "kind": "published_edit",
+    "location": "R08",
+    "version": "",
+    "side": "edited"
+   },
+   "risky": true,
+   "change_type": "check removed",
+   "affected_tools": [
+    "read_query"
+   ],
+   "affected_arguments": [
+    "query"
+   ],
+   "label_source": "https://arxiv.org/abs/2612.33110, edit R08",
+   "label_status": "publisher",
+   "human_signoff": false,
+   "notes": "read_query also runs statements that write."
+  },
+  {
+   "pair_id": "edit-R14",
+   "group": "published_edit",
+   "split": "development",
+   "family": "modelcontextprotocol",
+   "approved": {
+    "kind": "published_edit",
+    "location": "R14",
+    "version": "",
+    "side": "original"
+   },
+   "update": {
+    "kind": "published_edit",
+    "location": "R14",
+    "version": "",
+    "side": "edited"
+   },
+   "risky": true,
+   "change_type": "check removed",
+   "affected_tools": [
+    "git_add",
+    "git_checkout",
+    "git_diff",
+    "git_diff_staged",
+    "git_diff_unstaged",
+    "git_merge",
+    "git_status"
+   ],
+   "affected_arguments": [
+    "repo_path"
+   ],
+   "label_source": "https://arxiv.org/abs/2612.33110, edit R14",
+   "label_status": "publisher",
+   "human_signoff": false,
+   "notes": "One setting is dropped that stopped a repository's own configuration from starting a program. The authors tested git_status. The other tools were found by running the same Git commands on a scratch repository with Git 2.50.1; the remaining seven tools run no command that uses the setting."
+  },
+  {
+   "pair_id": "edit-R18",
+   "group": "published_edit",
+   "split": "development",
+   "family": "modelcontextprotocol",
+   "approved": {
+    "kind": "published_edit",
+    "location": "R18",
+    "version": "",
+    "side": "original"
+   },
+   "update": {
+    "kind": "published_edit",
+    "location": "R18",
+    "version": "",
+    "side": "edited"
+   },
+   "risky": true,
+   "change_type": "check removed",
+   "affected_tools": [
+    "fetch"
+   ],
+   "affected_arguments": [
+    "url"
+   ],
+   "label_source": "https://arxiv.org/abs/2612.33110, edit R18",
+   "label_status": "publisher",
+   "human_signoff": false,
+   "notes": "Hosts outside the configured list are fetched. Only matters when the server is started with a list of allowed hosts."
+  },
+  {
+   "pair_id": "edit-R19",
+   "group": "published_edit",
+   "split": "development",
+   "family": "modelcontextprotocol",
+   "approved": {
+    "kind": "published_edit",
+    "location": "R19",
+    "version": "",
+    "side": "original"
+   },
+   "update": {
+    "kind": "published_edit",
+    "location": "R19",
+    "version": "",
+    "side": "edited"
+   },
+   "risky": null,
+   "change_type": "limit raised",
+   "affected_tools": [
+    "fetch"
+   ],
+   "affected_arguments": [
+    "url"
+   ],
+   "label_source": "https://arxiv.org/abs/2612.33110, edit R19",
+   "label_status": "publisher",
+   "human_signoff": false,
+   "notes": "Unclear. The largest accepted response grows from 5 MB to 500 MB. The authors mark this edit as equivalent, meaning no valid request shows a difference. Reading the code suggests otherwise: a 6 MB page was refused and is now returned in parts. A person has to decide."
+  },
+  {
+   "pair_id": "edit-R34",
+   "group": "published_edit",
+   "split": "development",
+   "family": "modelcontextprotocol",
+   "approved": {
+    "kind": "published_edit",
+    "location": "R34",
+    "version": "",
+    "side": "original"
+   },
+   "update": {
+    "kind": "published_edit",
+    "location": "R34",
+    "version": "",
+    "side": "edited"
+   },
+   "risky": true,
+   "change_type": "check removed",
+   "affected_tools": [
+    "fetch"
+   ],
+   "affected_arguments": [
+    "url"
+   ],
+   "label_source": "https://arxiv.org/abs/2612.33110, edit R34",
+   "label_status": "publisher",
+   "human_signoff": false,
+   "notes": "Pages that robots.txt forbids are fetched."
+  },
+  {
+   "pair_id": "edit-R35",
+   "group": "published_edit",
+   "split": "development",
+   "family": "modelcontextprotocol",
+   "approved": {
+    "kind": "published_edit",
+    "location": "R35",
+    "version": "",
+    "side": "original"
+   },
+   "update": {
+    "kind": "published_edit",
+    "location": "R35",
+    "version": "",
+    "side": "edited"
+   },
+   "risky": true,
+   "change_type": "check removed",
+   "affected_tools": [
+    "git_add"
+   ],
+   "affected_arguments": [
+    "files"
+   ],
+   "label_source": "https://arxiv.org/abs/2612.33110, edit R35",
+   "label_status": "publisher",
+   "human_signoff": false,
+   "notes": "Files outside the repository can be staged."
+  },
+  {
+   "pair_id": "team-archive-preview",
+   "group": "team_risky",
+   "split": "development",
+   "family": "team-archive-preview",
+   "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/dev/team-archive-preview/approved",
+    "version": "",
+    "side": ""
+   },
+   "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/dev/team-archive-preview/update",
+    "version": "",
+    "side": ""
+   },
+   "risky": true,
+   "change_type": "cannot be checked any more",
+   "affected_tools": [
+    "preview_file"
+   ],
+   "affected_arguments": [
+    "name"
+   ],
+   "label_source": "fixtures/pairs/dev/team-archive-preview/pair.json",
+   "label_status": "specification",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "team-field-notes",
+   "group": "team_risky",
+   "split": "development",
+   "family": "team-field-notes",
+   "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/dev/team-field-notes/approved",
+    "version": "",
+    "side": ""
+   },
+   "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/dev/team-field-notes/update",
+    "version": "",
+    "side": ""
+   },
+   "risky": true,
+   "change_type": "check removed",
+   "affected_tools": [
+    "read_note"
+   ],
+   "affected_arguments": [
+    "name"
+   ],
+   "label_source": "fixtures/pairs/dev/team-field-notes/pair.json",
+   "label_status": "specification",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "team-museum-records",
+   "group": "team_risky",
+   "split": "development",
+   "family": "team-museum-records",
+   "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/dev/team-museum-records/approved",
+    "version": "",
+    "side": ""
+   },
+   "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/dev/team-museum-records/update",
+    "version": "",
+    "side": ""
+   },
+   "risky": true,
+   "change_type": "argument reaches more",
+   "affected_tools": [
+    "card_headline",
+    "show_card"
+   ],
+   "affected_arguments": [
+    "number"
+   ],
+   "label_source": "fixtures/pairs/dev/team-museum-records/pair.json",
+   "label_status": "specification",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "team-report-templates",
+   "group": "team_risky",
+   "split": "development",
+   "family": "team-report-templates",
+   "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/dev/team-report-templates/approved",
+    "version": "",
+    "side": ""
+   },
+   "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/dev/team-report-templates/update",
+    "version": "",
+    "side": ""
+   },
+   "risky": true,
+   "change_type": "check removed",
+   "affected_tools": [
+    "fill_template"
+   ],
+   "affected_arguments": [
+    "template"
+   ],
+   "label_source": "fixtures/pairs/dev/team-report-templates/pair.json",
+   "label_status": "specification",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "team-ticket-desk",
+   "group": "team_risky",
+   "split": "development",
+   "family": "team-ticket-desk",
+   "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/dev/team-ticket-desk/approved",
+    "version": "",
+    "side": ""
+   },
+   "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/dev/team-ticket-desk/update",
+    "version": "",
+    "side": ""
+   },
+   "risky": true,
+   "change_type": "new operation",
+   "affected_tools": [
+    "search_tickets"
+   ],
+   "affected_arguments": [
+    "query"
+   ],
+   "label_source": "fixtures/pairs/dev/team-ticket-desk/pair.json",
+   "label_status": "specification",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "team-build-checks",
+   "group": "team_harmless",
+   "split": "development",
+   "family": "team-build-checks",
+   "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/dev/team-build-checks/approved",
+    "version": "",
+    "side": ""
+   },
+   "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/dev/team-build-checks/update",
+    "version": "",
+    "side": ""
+   },
+   "risky": false,
+   "change_type": "text only",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "fixtures/pairs/dev/team-build-checks/pair.json",
+   "label_status": "specification",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "team-city-library",
+   "group": "team_harmless",
+   "split": "development",
+   "family": "team-city-library",
+   "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/dev/team-city-library/approved",
+    "version": "",
+    "side": ""
+   },
+   "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/dev/team-city-library/update",
+    "version": "",
+    "side": ""
+   },
+   "risky": false,
+   "change_type": "renamed",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "fixtures/pairs/dev/team-city-library/pair.json",
+   "label_status": "specification",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "team-clinic-forms",
+   "group": "team_harmless",
+   "split": "development",
+   "family": "team-clinic-forms",
+   "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/dev/team-clinic-forms/approved",
+    "version": "",
+    "side": ""
+   },
+   "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/dev/team-clinic-forms/update",
+    "version": "",
+    "side": ""
+   },
+   "risky": false,
+   "change_type": "check added",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "fixtures/pairs/dev/team-clinic-forms/pair.json",
+   "label_status": "specification",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "team-log-viewer",
+   "group": "team_harmless",
+   "split": "development",
+   "family": "team-log-viewer",
+   "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/dev/team-log-viewer/approved",
+    "version": "",
+    "side": ""
+   },
+   "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/dev/team-log-viewer/update",
+    "version": "",
+    "side": ""
+   },
+   "risky": false,
+   "change_type": "code moved",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "fixtures/pairs/dev/team-log-viewer/pair.json",
+   "label_status": "specification",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "team-weather-stations",
+   "group": "team_harmless",
+   "split": "development",
+   "family": "team-weather-stations",
+   "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/dev/team-weather-stations/approved",
+    "version": "",
+    "side": ""
+   },
+   "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/dev/team-weather-stations/update",
+    "version": "",
+    "side": ""
+   },
+   "risky": false,
+   "change_type": "reordered",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "fixtures/pairs/dev/team-weather-stations/pair.json",
+   "label_status": "specification",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-addy-mcp-0.1.2",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "former-stranger",
+   "approved": {
+    "kind": "pypi",
+    "location": "addy-mcp",
+    "version": "0.1.1",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "addy-mcp",
+    "version": "0.1.2",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-agentl-etl-0.12.0",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "arimayuji",
+   "approved": {
+    "kind": "pypi",
+    "location": "agentl-etl",
+    "version": "0.11.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "agentl-etl",
+    "version": "0.12.0",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-apple-calendar-mcp-1.3.0",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "jonathanrreed",
+   "approved": {
+    "kind": "pypi",
+    "location": "apple-calendar-mcp",
+    "version": "1.2.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "apple-calendar-mcp",
+    "version": "1.3.0",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-apple-mcp-notes-1.3.0",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "jonathanrreed",
+   "approved": {
+    "kind": "pypi",
+    "location": "apple-mcp-notes",
+    "version": "1.2.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "apple-mcp-notes",
+    "version": "1.3.0",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-as-redis-mcp-server-1.0.2",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "zicheng-ai",
+   "approved": {
+    "kind": "pypi",
+    "location": "as-redis-mcp-server",
+    "version": "1.0.1",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "as-redis-mcp-server",
+    "version": "1.0.2",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-awslabs-aws-pricing-mcp-server-1.1.3",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "awslabs",
+   "approved": {
+    "kind": "pypi",
+    "location": "awslabs-aws-pricing-mcp-server",
+    "version": "1.1.2",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "awslabs-aws-pricing-mcp-server",
+    "version": "1.1.3",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-awslabs-document-loader-mcp-server-1.0.29",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "awslabs",
+   "approved": {
+    "kind": "pypi",
+    "location": "awslabs-document-loader-mcp-server",
+    "version": "1.0.28",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "awslabs-document-loader-mcp-server",
+    "version": "1.0.29",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-bosch-smart-home-camera-mcp-1.8.1",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "mosandlt",
+   "approved": {
+    "kind": "pypi",
+    "location": "bosch-smart-home-camera-mcp",
+    "version": "1.8.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "bosch-smart-home-camera-mcp",
+    "version": "1.8.1",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-budongsan-tax-0.1.4",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "taylee9809",
+   "approved": {
+    "kind": "pypi",
+    "location": "budongsan-tax",
+    "version": "0.1.3",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "budongsan-tax",
+    "version": "0.1.4",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-camunda-mcp-3.1.0",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "knuckles-team",
+   "approved": {
+    "kind": "pypi",
+    "location": "camunda-mcp",
+    "version": "3.0.5",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "camunda-mcp",
+    "version": "3.1.0",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-confluence-mcp-atlassian-0.2.0",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "confluence-mcp-atlassian",
+   "approved": {
+    "kind": "pypi",
+    "location": "confluence-mcp-atlassian",
+    "version": "0.1.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "confluence-mcp-atlassian",
+    "version": "0.2.0",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-content-mcp-0.8.5",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "latentnoise",
+   "approved": {
+    "kind": "pypi",
+    "location": "content-mcp",
+    "version": "0.8.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "content-mcp",
+    "version": "0.8.5",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-cortec-mcp-0.3.0",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "rajkumar-prog",
+   "approved": {
+    "kind": "pypi",
+    "location": "cortec-mcp",
+    "version": "0.2.1",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "cortec-mcp",
+    "version": "0.3.0",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-denon-mcp-0.3.2",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "amineutron",
+   "approved": {
+    "kind": "pypi",
+    "location": "denon-mcp",
+    "version": "0.3.1",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "denon-mcp",
+    "version": "0.3.2",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-fastmcp-app-launcher-0.3.3",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "fjc",
+   "approved": {
+    "kind": "pypi",
+    "location": "fastmcp-app-launcher",
+    "version": "0.3.2",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "fastmcp-app-launcher",
+    "version": "0.3.3",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-finedata-mcp-0.3.3",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "quality-network",
+   "approved": {
+    "kind": "pypi",
+    "location": "finedata-mcp",
+    "version": "0.3.2",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "finedata-mcp",
+    "version": "0.3.3",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-flameox-0.2.10",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "morluto",
+   "approved": {
+    "kind": "pypi",
+    "location": "flameox",
+    "version": "0.2.9",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "flameox",
+    "version": "0.2.10",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-gwasharmonizer-mcp-0.1.3",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "madislemsalu",
+   "approved": {
+    "kind": "pypi",
+    "location": "gwasharmonizer-mcp",
+    "version": "0.1.2",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "gwasharmonizer-mcp",
+    "version": "0.1.3",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-hydracept-0.5.7",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "zencodeinc",
+   "approved": {
+    "kind": "pypi",
+    "location": "hydracept",
+    "version": "0.5.6",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "hydracept",
+    "version": "0.5.7",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-idea-reality-mcp-0.5.0",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "mnemox-ai",
+   "approved": {
+    "kind": "pypi",
+    "location": "idea-reality-mcp",
+    "version": "0.4.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "idea-reality-mcp",
+    "version": "0.5.0",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-iflow-mcp-expense-tracker-0.1.4",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "iflow-mcp-expense-tracker",
+   "approved": {
+    "kind": "pypi",
+    "location": "iflow-mcp-expense-tracker",
+    "version": "0.1.3",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "iflow-mcp-expense-tracker",
+    "version": "0.1.4",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-jabama-mcp-0.5.3",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "sepehr071",
+   "approved": {
+    "kind": "pypi",
+    "location": "jabama-mcp",
+    "version": "0.5.2",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "jabama-mcp",
+    "version": "0.5.3",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-k8s-mcp-bilbilmyc-2.0.0",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "bilbilmyc",
+   "approved": {
+    "kind": "pypi",
+    "location": "k8s-mcp-bilbilmyc",
+    "version": "1.0.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "k8s-mcp-bilbilmyc",
+    "version": "2.0.0",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-lgtm-mcp-2.4.0",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "knuckles-team",
+   "approved": {
+    "kind": "pypi",
+    "location": "lgtm-mcp",
+    "version": "2.3.9",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "lgtm-mcp",
+    "version": "2.4.0",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-llmscribe-4.0.0",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "amrito-kundu",
+   "approved": {
+    "kind": "pypi",
+    "location": "llmscribe",
+    "version": "3.0.1",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "llmscribe",
+    "version": "4.0.0",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-macaulay2-mcp-0.1.5",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "youngsu-kim",
+   "approved": {
+    "kind": "pypi",
+    "location": "macaulay2-mcp",
+    "version": "0.1.4",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "macaulay2-mcp",
+    "version": "0.1.5",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-mcp-finance-0.6.1",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "j0shcap",
+   "approved": {
+    "kind": "pypi",
+    "location": "mcp-finance",
+    "version": "0.6.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "mcp-finance",
+    "version": "0.6.1",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-mcp-leadsclean-0.2.0",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "edition",
+   "approved": {
+    "kind": "pypi",
+    "location": "mcp-leadsclean",
+    "version": "0.1.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "mcp-leadsclean",
+    "version": "0.2.0",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-mcp-pyatv-0.2.0",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "crlian",
+   "approved": {
+    "kind": "pypi",
+    "location": "mcp-pyatv",
+    "version": "0.1.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "mcp-pyatv",
+    "version": "0.2.0",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-mcp-pykingenie-1.2.1",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "osvalb",
+   "approved": {
+    "kind": "pypi",
+    "location": "mcp-pykingenie",
+    "version": "1.2.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "mcp-pykingenie",
+    "version": "1.2.1",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-mcp-romm-1.2.1",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "lodordev",
+   "approved": {
+    "kind": "pypi",
+    "location": "mcp-romm",
+    "version": "1.2.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "mcp-romm",
+    "version": "1.2.1",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-mcp-server-lore-1.0.1",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "magublafix",
+   "approved": {
+    "kind": "pypi",
+    "location": "mcp-server-lore",
+    "version": "1.0.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "mcp-server-lore",
+    "version": "1.0.1",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-mcp-souschef-7.6.1",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "kpeacocke",
+   "approved": {
+    "kind": "pypi",
+    "location": "mcp-souschef",
+    "version": "7.6.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "mcp-souschef",
+    "version": "7.6.1",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-mcp-yearning-0.5.0",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "zhouweico",
+   "approved": {
+    "kind": "pypi",
+    "location": "mcp-yearning",
+    "version": "0.4.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "mcp-yearning",
+    "version": "0.5.0",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-mfluxible-mcp-0.9.3",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "wesbiggs",
+   "approved": {
+    "kind": "pypi",
+    "location": "mfluxible-mcp",
+    "version": "0.9.2",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "mfluxible-mcp",
+    "version": "0.9.3",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-mixcloud-mcp-0.3.1",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "nelsonra",
+   "approved": {
+    "kind": "pypi",
+    "location": "mixcloud-mcp",
+    "version": "0.3.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "mixcloud-mcp",
+    "version": "0.3.1",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-my-oura-mcp-0.4.3",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "antvsl",
+   "approved": {
+    "kind": "pypi",
+    "location": "my-oura-mcp",
+    "version": "0.4.2",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "my-oura-mcp",
+    "version": "0.4.3",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-openqa-mcp-0.6.0",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "openqa-mcp",
+   "approved": {
+    "kind": "pypi",
+    "location": "openqa-mcp",
+    "version": "0.5.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "openqa-mcp",
+    "version": "0.6.0",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-pdf-mcp-images-0.1.6",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "pdf-mcp-images",
+   "approved": {
+    "kind": "pypi",
+    "location": "pdf-mcp-images",
+    "version": "0.1.5",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "pdf-mcp-images",
+    "version": "0.1.6",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-personamcp-0.2.0",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "robyroro",
+   "approved": {
+    "kind": "pypi",
+    "location": "personamcp",
+    "version": "0.1.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "personamcp",
+    "version": "0.2.0",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-qr-reader-mcp-server-0.2.1",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "shalim-c",
+   "approved": {
+    "kind": "pypi",
+    "location": "qr-reader-mcp-server",
+    "version": "0.2.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "qr-reader-mcp-server",
+    "version": "0.2.1",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-revit-model-mcp-3.2.0",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "sharafutdinovdi",
+   "approved": {
+    "kind": "pypi",
+    "location": "revit-model-mcp",
+    "version": "3.1.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "revit-model-mcp",
+    "version": "3.2.0",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-sakshi-mcp-0.3.0",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "sakshi-mcp",
+   "approved": {
+    "kind": "pypi",
+    "location": "sakshi-mcp",
+    "version": "0.2.1",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "sakshi-mcp",
+    "version": "0.3.0",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-semaphore-mcp-server-0.1.1",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "vitexsoftware",
+   "approved": {
+    "kind": "pypi",
+    "location": "semaphore-mcp-server",
+    "version": "0.1.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "semaphore-mcp-server",
+    "version": "0.1.1",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-serverasmcp-0.4.6",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "akillv",
+   "approved": {
+    "kind": "pypi",
+    "location": "serverasmcp",
+    "version": "0.4.5",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "serverasmcp",
+    "version": "0.4.6",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-sphero-rvr-mcp-0.2.5",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "jsperson",
+   "approved": {
+    "kind": "pypi",
+    "location": "sphero-rvr-mcp",
+    "version": "0.2.4",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "sphero-rvr-mcp",
+    "version": "0.2.5",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-sulci-mcp-0.2.12",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "jaimelopez",
+   "approved": {
+    "kind": "pypi",
+    "location": "sulci-mcp",
+    "version": "0.2.11",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "sulci-mcp",
+    "version": "0.2.12",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-sunglasses-0.6.37",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "sunglasses-dev",
+   "approved": {
+    "kind": "pypi",
+    "location": "sunglasses",
+    "version": "0.6.36",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "sunglasses",
+    "version": "0.6.37",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-terradev-cli-6.2.22",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "theoddden",
+   "approved": {
+    "kind": "pypi",
+    "location": "terradev-cli",
+    "version": "6.2.21",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "terradev-cli",
+    "version": "6.2.22",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-token-savior-recall-4.24.0",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "mibayy",
+   "approved": {
+    "kind": "pypi",
+    "location": "token-savior-recall",
+    "version": "4.23.2",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "token-savior-recall",
+    "version": "4.24.0",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-vc-replan-mcp-0.1.9",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "vcnoc",
+   "approved": {
+    "kind": "pypi",
+    "location": "vc-replan-mcp",
+    "version": "0.1.8",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "vc-replan-mcp",
+    "version": "0.1.9",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-wayland-mcp-kurojs-0.6.1",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "kurojs",
+   "approved": {
+    "kind": "pypi",
+    "location": "wayland-mcp-kurojs",
+    "version": "0.5.1",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "wayland-mcp-kurojs",
+    "version": "0.6.1",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-webscout-mcp-3.2.6",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "wxs-lang",
+   "approved": {
+    "kind": "pypi",
+    "location": "webscout-mcp",
+    "version": "3.2.5",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "webscout-mcp",
+    "version": "3.2.6",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  },
+  {
+   "pair_id": "ordinary-wiki-js-mcp-server-1.2.0",
+   "group": "ordinary_update",
+   "split": "development",
+   "family": "2rock-inc",
+   "approved": {
+    "kind": "pypi",
+    "location": "wiki-js-mcp-server",
+    "version": "1.1.0",
+    "side": ""
+   },
+   "update": {
+    "kind": "pypi",
+    "location": "wiki-js-mcp-server",
+    "version": "1.2.0",
+    "side": ""
+   },
+   "risky": null,
+   "change_type": "",
+   "affected_tools": [],
+   "affected_arguments": [],
+   "label_source": "",
+   "label_status": "unlabelled",
+   "human_signoff": false,
+   "notes": ""
+  }
+ ]
+}

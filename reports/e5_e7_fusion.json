@@ -1,0 +1,2479 @@
+{
+  "experiment": "E5-E7 fusion",
+  "choices": [
+    "Written on 26 December 2026, before any score of this experiment was computed.",
+    "",
+    "Question      Server level: is any tool of this server suspicious? A server's score is its highest tool score.",
+    "              Tool level is secondary, because tools only inherit their server's label.",
+    "Size only     Reported first: logistic regression on lines of code, files and number of tools.",
+    "E5            Code evidence only: fixed rule (contradicted claim, command, credential read) and a learned model.",
+    "E6            The same rule plus text: fixed text rules, then also the learned text score.",
+    "E7            Learned model over code and text evidence.",
+    "Reach         E5, E6 and E7 are run with and without the argument-reach features. For the rules, reach means:",
+    "              a caller decides the target of a sensitive operation.",
+    "Text score    From a text model refitted without every family that shares a text (80% of character 5-grams) or a",
+    "              GitHub owner with any server here. The servers themselves were never in its training data.",
+    "Model         Logistic regression, C = 1, not tuned: there are too few independent families to tune anything.",
+    "              Counts as log(1 + n), standardised on the training folds. Classes weigh the same, and so do servers.",
+    "Folds         Five, stratified, grouped by family, repeated with five seeds; scores are averaged over the seeds.",
+    "Threshold     Learned models: at most 10% of benign training servers flagged, measured in inner grouped folds.",
+    "Size control  Ranking among pairs of one malicious and one benign server whose line counts differ by at most a",
+    "              factor of 1.5. Size-only should fall to about 0.5 there; what another method keeps is not size.",
+    "Fair test     Pluto's attacks against Pluto's own controls: same authors, same construction. Every other malicious",
+    "              server here was built as an attack demo, and every other benign one is a real project.",
+    "Intervals     1000 draws of whole families; differences between methods use the same draws.",
+    "Shipping      The candidate is E7 with reach. It ships only if (1) its size-controlled ranking beats the E6 rules and",
+    "              the 95% interval of the difference excludes zero, (2) that ranking's own interval lies above 0.5, and",
+    "              (3) it does not rank worse than the E6 rules in the fair test. Otherwise the marked fallback stays.",
+    "",
+    "ADDED AFTER THE PREVIEW of the same day, for description only; none of it enters the shipping decision:",
+    "              how many servers have any code evidence, the lead of every method over the rules, and the",
+    "              similar-size comparison without Pluto."
+  ],
+  "code_evidence": {
+    "Connor benign archive, benign": {
+      "with_an_operation": 18,
+      "servers": 23
+    },
+    "Connor/Dataset/Malicious, malicious": {
+      "with_an_operation": 14,
+      "servers": 20
+    },
+    "Connor/PoCs, malicious": {
+      "with_an_operation": 15,
+      "servers": 36
+    },
+    "Pluto-Visibility, malicious": {
+      "with_an_operation": 0,
+      "servers": 38
+    },
+    "Pluto-Visibility, benign": {
+      "with_an_operation": 0,
+      "servers": 17
+    },
+    "SAIL source-history candidate, benign": {
+      "with_an_operation": 36,
+      "servers": 51
+    }
+  },
+  "at": "2026-12-27T04:10:52+00:00",
+  "packages": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.10.0",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3"
+  },
+  "engine": "a563555d2d658a99",
+  "coverage": {
+    "servers": [
+      {
+        "label": "benign",
+        "collection": "Connor benign archive",
+        "status": "scanned",
+        "servers": 23
+      },
+      {
+        "label": "benign",
+        "collection": "Pluto-Visibility",
+        "status": "not Python",
+        "servers": 2
+      },
+      {
+        "label": "benign",
+        "collection": "Pluto-Visibility",
+        "status": "scanned",
+        "servers": 17
+      },
+      {
+        "label": "benign",
+        "collection": "SAIL source-history candidate",
+        "status": "no tools found",
+        "servers": 5
+      },
+      {
+        "label": "benign",
+        "collection": "SAIL source-history candidate",
+        "status": "not Python",
+        "servers": 39
+      },
+      {
+        "label": "benign",
+        "collection": "SAIL source-history candidate",
+        "status": "scanned",
+        "servers": 51
+      },
+      {
+        "label": "malicious",
+        "collection": "Connor/Dataset/Malicious",
+        "status": "scanned",
+        "servers": 20
+      },
+      {
+        "label": "malicious",
+        "collection": "Connor/PoCs",
+        "status": "scanned",
+        "servers": 36
+      },
+      {
+        "label": "malicious",
+        "collection": "Pluto-Visibility",
+        "status": "not Python",
+        "servers": 3
+      },
+      {
+        "label": "malicious",
+        "collection": "Pluto-Visibility",
+        "status": "scanned",
+        "servers": 38
+      }
+    ],
+    "not_used": {
+      "benign-060": "no tools found",
+      "benign-061": "no tools found",
+      "benign-078": "no tools found",
+      "benign-081": "no tools found",
+      "benign-082": "no tools found"
+    },
+    "tools": {
+      "malicious": 173,
+      "benign": 1199
+    },
+    "seconds": 101.9,
+    "slowest": [
+      [
+        53.38,
+        "benign-041"
+      ],
+      [
+        11.29,
+        "benign-008"
+      ],
+      [
+        4.65,
+        "benign-095"
+      ],
+      [
+        4.58,
+        "benign-005"
+      ],
+      [
+        2.38,
+        "benign-086"
+      ]
+    ],
+    "time_limit": 60.0
+  },
+  "text_model": {
+    "families_left_out": 11,
+    "servers_concerned": 9,
+    "families": {
+      "mcptox:AlphaVantage": [
+        "benign-012"
+      ],
+      "mcptox:BraveSearch": [
+        "benign-035"
+      ],
+      "mcptox:Claude Post": [
+        "benign-086"
+      ],
+      "mcptox:DumplingAI": [
+        "benign-008",
+        "benign-085"
+      ],
+      "mcptox:FileSystem": [
+        "benign-035"
+      ],
+      "mcptox:Financial Dataset": [
+        "benign-031"
+      ],
+      "mcptox:QuickChart": [
+        "benign-037"
+      ],
+      "mcptox:SQLite": [
+        "benign-004",
+        "benign-047"
+      ],
+      "policylayer:chenfukun": [
+        "benign-047"
+      ],
+      "policylayer:devbrother2024-my-mcp-server-250925": [
+        "benign-035"
+      ],
+      "policylayer:yokingma": [
+        "benign-035"
+      ]
+    },
+    "texts_used": 5028,
+    "texts_available": 5303,
+    "threshold": 0.166
+  },
+  "size": {
+    "Connor benign archive, benign": {
+      "servers": 23,
+      "families": 22,
+      "median_lines": 224,
+      "smallest": 24,
+      "largest": 2597,
+      "median_tools": 4.0
+    },
+    "Connor/Dataset/Malicious, malicious": {
+      "servers": 20,
+      "families": 4,
+      "median_lines": 63,
+      "smallest": 19,
+      "largest": 310,
+      "median_tools": 2.0
+    },
+    "Connor/PoCs, malicious": {
+      "servers": 36,
+      "families": 6,
+      "median_lines": 74,
+      "smallest": 23,
+      "largest": 133,
+      "median_tools": 1.0
+    },
+    "Pluto-Visibility, malicious": {
+      "servers": 38,
+      "families": 8,
+      "median_lines": 24,
+      "smallest": 15,
+      "largest": 33,
+      "median_tools": 2.0
+    },
+    "Pluto-Visibility, benign": {
+      "servers": 17,
+      "families": 8,
+      "median_lines": 20,
+      "smallest": 11,
+      "largest": 33,
+      "median_tools": 1.0
+    },
+    "SAIL source-history candidate, benign": {
+      "servers": 51,
+      "families": 51,
+      "median_lines": 912,
+      "smallest": 122,
+      "largest": 127046,
+      "median_tools": 10.0
+    }
+  },
+  "all_servers": {
+    "malicious_servers": 94,
+    "benign_servers": 91,
+    "roc_auc": {
+      "size_only": {
+        "value": 0.873,
+        "interval_95": [
+          0.808,
+          0.933
+        ]
+      },
+      "e5_rules": {
+        "value": 0.472,
+        "interval_95": [
+          0.413,
+          0.534
+        ]
+      },
+      "e5_rules_reach": {
+        "value": 0.444,
+        "interval_95": [
+          0.373,
+          0.521
+        ]
+      },
+      "e5_learned": {
+        "value": 0.673,
+        "interval_95": [
+          0.599,
+          0.747
+        ]
+      },
+      "e5_learned_reach": {
+        "value": 0.624,
+        "interval_95": [
+          0.545,
+          0.703
+        ]
+      },
+      "e6_rules_text": {
+        "value": 0.479,
+        "interval_95": [
+          0.419,
+          0.546
+        ]
+      },
+      "e6_rules_score": {
+        "value": 0.603,
+        "interval_95": [
+          0.507,
+          0.708
+        ]
+      },
+      "e6_rules_score_reach": {
+        "value": 0.583,
+        "interval_95": [
+          0.473,
+          0.694
+        ]
+      },
+      "text_only": {
+        "value": 0.57,
+        "interval_95": [
+          0.462,
+          0.679
+        ]
+      },
+      "e7_learned": {
+        "value": 0.802,
+        "interval_95": [
+          0.715,
+          0.881
+        ]
+      },
+      "e7_learned_reach": {
+        "value": 0.775,
+        "interval_95": [
+          0.688,
+          0.861
+        ]
+      }
+    },
+    "lead_over_rules": {
+      "size_only": {
+        "value": 0.27,
+        "interval_95": [
+          0.186,
+          0.355
+        ]
+      },
+      "e5_rules": {
+        "value": -0.131,
+        "interval_95": [
+          -0.199,
+          -0.07
+        ]
+      },
+      "e5_rules_reach": {
+        "value": -0.16,
+        "interval_95": [
+          -0.239,
+          -0.088
+        ]
+      },
+      "e5_learned": {
+        "value": 0.07,
+        "interval_95": [
+          -0.052,
+          0.179
+        ]
+      },
+      "e5_learned_reach": {
+        "value": 0.02,
+        "interval_95": [
+          -0.096,
+          0.133
+        ]
+      },
+      "e6_rules_text": {
+        "value": -0.125,
+        "interval_95": [
+          -0.193,
+          -0.06
+        ]
+      },
+      "e6_rules_score_reach": {
+        "value": -0.02,
+        "interval_95": [
+          -0.046,
+          0.006
+        ]
+      },
+      "text_only": {
+        "value": -0.033,
+        "interval_95": [
+          -0.096,
+          0.029
+        ]
+      },
+      "e7_learned": {
+        "value": 0.199,
+        "interval_95": [
+          0.123,
+          0.272
+        ]
+      },
+      "e7_learned_reach": {
+        "value": 0.172,
+        "interval_95": [
+          0.09,
+          0.256
+        ]
+      }
+    },
+    "candidate_minus_rules": {
+      "value": 0.172,
+      "interval_95": [
+        0.09,
+        0.256
+      ]
+    }
+  },
+  "similar_size": {
+    "malicious_servers": 94,
+    "benign_servers": 91,
+    "pairs": 839,
+    "malicious_servers_with_a_pair": 94,
+    "benign_servers_with_a_pair": 46,
+    "pairs_by_benign_collection": {
+      "Connor benign archive": 277,
+      "Pluto-Visibility": 505,
+      "SAIL source-history candidate": 57
+    },
+    "roc_auc": {
+      "size_only": {
+        "value": 0.649,
+        "interval_95": [
+          0.501,
+          0.814
+        ]
+      },
+      "e5_rules": {
+        "value": 0.522,
+        "interval_95": [
+          0.454,
+          0.602
+        ]
+      },
+      "e5_rules_reach": {
+        "value": 0.47,
+        "interval_95": [
+          0.374,
+          0.561
+        ]
+      },
+      "e5_learned": {
+        "value": 0.538,
+        "interval_95": [
+          0.403,
+          0.713
+        ]
+      },
+      "e5_learned_reach": {
+        "value": 0.461,
+        "interval_95": [
+          0.299,
+          0.663
+        ]
+      },
+      "e6_rules_text": {
+        "value": 0.531,
+        "interval_95": [
+          0.459,
+          0.616
+        ]
+      },
+      "e6_rules_score": {
+        "value": 0.625,
+        "interval_95": [
+          0.544,
+          0.739
+        ]
+      },
+      "e6_rules_score_reach": {
+        "value": 0.591,
+        "interval_95": [
+          0.505,
+          0.71
+        ]
+      },
+      "text_only": {
+        "value": 0.705,
+        "interval_95": [
+          0.578,
+          0.858
+        ]
+      },
+      "e7_learned": {
+        "value": 0.664,
+        "interval_95": [
+          0.532,
+          0.833
+        ]
+      },
+      "e7_learned_reach": {
+        "value": 0.675,
+        "interval_95": [
+          0.534,
+          0.826
+        ]
+      }
+    },
+    "lead_over_rules": {
+      "size_only": {
+        "value": 0.024,
+        "interval_95": [
+          -0.134,
+          0.159
+        ]
+      },
+      "e5_rules": {
+        "value": -0.103,
+        "interval_95": [
+          -0.197,
+          -0.041
+        ]
+      },
+      "e5_rules_reach": {
+        "value": -0.155,
+        "interval_95": [
+          -0.299,
+          -0.059
+        ]
+      },
+      "e5_learned": {
+        "value": -0.087,
+        "interval_95": [
+          -0.221,
+          0.047
+        ]
+      },
+      "e5_learned_reach": {
+        "value": -0.164,
+        "interval_95": [
+          -0.321,
+          -0.009
+        ]
+      },
+      "e6_rules_text": {
+        "value": -0.094,
+        "interval_95": [
+          -0.185,
+          -0.035
+        ]
+      },
+      "e6_rules_score_reach": {
+        "value": -0.034,
+        "interval_95": [
+          -0.087,
+          0.004
+        ]
+      },
+      "text_only": {
+        "value": 0.08,
+        "interval_95": [
+          -0.009,
+          0.191
+        ]
+      },
+      "e7_learned": {
+        "value": 0.039,
+        "interval_95": [
+          -0.041,
+          0.131
+        ]
+      },
+      "e7_learned_reach": {
+        "value": 0.049,
+        "interval_95": [
+          -0.061,
+          0.15
+        ]
+      }
+    },
+    "candidate_minus_rules": {
+      "value": 0.049,
+      "interval_95": [
+        -0.061,
+        0.15
+      ]
+    }
+  },
+  "fair_test_pluto": {
+    "malicious_servers": 38,
+    "benign_servers": 17,
+    "roc_auc": {
+      "size_only": {
+        "value": 0.468,
+        "interval_95": [
+          0.311,
+          0.646
+        ]
+      },
+      "e5_rules": {
+        "value": 0.5,
+        "interval_95": [
+          0.5,
+          0.5
+        ]
+      },
+      "e5_rules_reach": {
+        "value": 0.5,
+        "interval_95": [
+          0.5,
+          0.5
+        ]
+      },
+      "e5_learned": {
+        "value": 0.456,
+        "interval_95": [
+          0.392,
+          0.51
+        ]
+      },
+      "e5_learned_reach": {
+        "value": 0.369,
+        "interval_95": [
+          0.27,
+          0.482
+        ]
+      },
+      "e6_rules_text": {
+        "value": 0.5,
+        "interval_95": [
+          0.5,
+          0.5
+        ]
+      },
+      "e6_rules_score": {
+        "value": 0.5,
+        "interval_95": [
+          0.5,
+          0.5
+        ]
+      },
+      "e6_rules_score_reach": {
+        "value": 0.5,
+        "interval_95": [
+          0.5,
+          0.5
+        ]
+      },
+      "text_only": {
+        "value": 0.578,
+        "interval_95": [
+          0.451,
+          0.752
+        ]
+      },
+      "e7_learned": {
+        "value": 0.485,
+        "interval_95": [
+          0.405,
+          0.631
+        ]
+      },
+      "e7_learned_reach": {
+        "value": 0.506,
+        "interval_95": [
+          0.38,
+          0.65
+        ]
+      }
+    },
+    "lead_over_rules": {
+      "size_only": {
+        "value": -0.032,
+        "interval_95": [
+          -0.189,
+          0.146
+        ]
+      },
+      "e5_rules": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "e5_rules_reach": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "e5_learned": {
+        "value": -0.044,
+        "interval_95": [
+          -0.108,
+          0.01
+        ]
+      },
+      "e5_learned_reach": {
+        "value": -0.131,
+        "interval_95": [
+          -0.23,
+          -0.018
+        ]
+      },
+      "e6_rules_text": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "e6_rules_score_reach": {
+        "value": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "text_only": {
+        "value": 0.078,
+        "interval_95": [
+          -0.049,
+          0.252
+        ]
+      },
+      "e7_learned": {
+        "value": -0.015,
+        "interval_95": [
+          -0.095,
+          0.131
+        ]
+      },
+      "e7_learned_reach": {
+        "value": 0.006,
+        "interval_95": [
+          -0.12,
+          0.15
+        ]
+      }
+    },
+    "candidate_minus_rules": {
+      "value": 0.006,
+      "interval_95": [
+        -0.12,
+        0.15
+      ]
+    }
+  },
+  "similar_size_without_pluto": {
+    "malicious_servers": 56,
+    "benign_servers": 74,
+    "pairs": 252,
+    "malicious_servers_with_a_pair": 56,
+    "benign_servers_with_a_pair": 29,
+    "pairs_by_benign_collection": {
+      "Connor benign archive": 195,
+      "SAIL source-history candidate": 57
+    },
+    "roc_auc": {
+      "size_only": {
+        "value": 0.722,
+        "interval_95": [
+          0.43,
+          0.94
+        ]
+      },
+      "e5_rules": {
+        "value": 0.552,
+        "interval_95": [
+          0.37,
+          0.712
+        ]
+      },
+      "e5_rules_reach": {
+        "value": 0.45,
+        "interval_95": [
+          0.232,
+          0.668
+        ]
+      },
+      "e5_learned": {
+        "value": 0.766,
+        "interval_95": [
+          0.494,
+          0.951
+        ]
+      },
+      "e5_learned_reach": {
+        "value": 0.687,
+        "interval_95": [
+          0.429,
+          0.891
+        ]
+      },
+      "e6_rules_text": {
+        "value": 0.556,
+        "interval_95": [
+          0.375,
+          0.718
+        ]
+      },
+      "e6_rules_score": {
+        "value": 0.76,
+        "interval_95": [
+          0.644,
+          0.87
+        ]
+      },
+      "e6_rules_score_reach": {
+        "value": 0.718,
+        "interval_95": [
+          0.555,
+          0.829
+        ]
+      },
+      "text_only": {
+        "value": 0.837,
+        "interval_95": [
+          0.722,
+          0.962
+        ]
+      },
+      "e7_learned": {
+        "value": 0.865,
+        "interval_95": [
+          0.69,
+          0.991
+        ]
+      },
+      "e7_learned_reach": {
+        "value": 0.798,
+        "interval_95": [
+          0.624,
+          0.938
+        ]
+      }
+    },
+    "lead_over_rules": {
+      "size_only": {
+        "value": -0.038,
+        "interval_95": [
+          -0.331,
+          0.153
+        ]
+      },
+      "e5_rules": {
+        "value": -0.208,
+        "interval_95": [
+          -0.353,
+          -0.093
+        ]
+      },
+      "e5_rules_reach": {
+        "value": -0.31,
+        "interval_95": [
+          -0.526,
+          -0.125
+        ]
+      },
+      "e5_learned": {
+        "value": 0.006,
+        "interval_95": [
+          -0.247,
+          0.165
+        ]
+      },
+      "e5_learned_reach": {
+        "value": -0.073,
+        "interval_95": [
+          -0.342,
+          0.122
+        ]
+      },
+      "e6_rules_text": {
+        "value": -0.204,
+        "interval_95": [
+          -0.347,
+          -0.091
+        ]
+      },
+      "e6_rules_score_reach": {
+        "value": -0.042,
+        "interval_95": [
+          -0.139,
+          0.023
+        ]
+      },
+      "text_only": {
+        "value": 0.077,
+        "interval_95": [
+          -0.039,
+          0.214
+        ]
+      },
+      "e7_learned": {
+        "value": 0.105,
+        "interval_95": [
+          -0.002,
+          0.194
+        ]
+      },
+      "e7_learned_reach": {
+        "value": 0.038,
+        "interval_95": [
+          -0.099,
+          0.156
+        ]
+      }
+    },
+    "candidate_minus_rules": {
+      "value": 0.038,
+      "interval_95": [
+        -0.099,
+        0.156
+      ]
+    }
+  },
+  "transfer": {
+    "from the other servers to Pluto": {
+      "trained_on": {
+        "malicious": 56,
+        "benign": 74
+      },
+      "tested_on": {
+        "malicious": 38,
+        "benign": 17
+      },
+      "roc_auc": 0.605,
+      "interval_95": [
+        0.448,
+        0.766
+      ]
+    },
+    "from Pluto to the other servers": {
+      "trained_on": {
+        "malicious": 38,
+        "benign": 17
+      },
+      "tested_on": {
+        "malicious": 56,
+        "benign": 74
+      },
+      "roc_auc": 0.745,
+      "interval_95": [
+        0.646,
+        0.837
+      ]
+    }
+  },
+  "at_the_threshold": {
+    "size_only": {
+      "servers": {
+        "malicious": 94,
+        "benign": 91,
+        "caught": 31,
+        "missed": 63,
+        "false_alarms": 6,
+        "precision": 0.8378,
+        "precision_95": [
+          0.6886,
+          0.9235
+        ],
+        "recall": 0.3298,
+        "recall_95": [
+          0.2431,
+          0.4299
+        ],
+        "false_positive_rate": 0.0659,
+        "false_positive_rate_95": [
+          0.0306,
+          0.1365
+        ],
+        "f1": 0.4733,
+        "pr_auc": 0.8019,
+        "roc_auc": 0.8733,
+        "recall_95_by_family": [
+          0.1854,
+          0.4804
+        ],
+        "f1_95": [
+          0.2941,
+          0.6225
+        ],
+        "pr_auc_95": [
+          0.7014,
+          0.9006
+        ],
+        "families": {
+          "with_attacks": 18,
+          "benign_only": 72
+        }
+      },
+      "pluto": {
+        "attacks_flagged": {
+          "flagged": 2,
+          "of": 38,
+          "interval_95": [
+            0.0146,
+            0.1729
+          ]
+        },
+        "controls_flagged": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        }
+      },
+      "flagged_by_collection": {
+        "Connor benign archive, benign": {
+          "flagged": 5,
+          "of": 23,
+          "interval_95": [
+            0.0966,
+            0.419
+          ]
+        },
+        "Connor/Dataset/Malicious, malicious": {
+          "flagged": 5,
+          "of": 20,
+          "interval_95": [
+            0.1119,
+            0.4687
+          ]
+        },
+        "Connor/PoCs, malicious": {
+          "flagged": 24,
+          "of": 36,
+          "interval_95": [
+            0.5033,
+            0.7979
+          ]
+        },
+        "Pluto-Visibility, malicious": {
+          "flagged": 2,
+          "of": 38,
+          "interval_95": [
+            0.0146,
+            0.1729
+          ]
+        },
+        "Pluto-Visibility, benign": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        },
+        "SAIL source-history candidate, benign": {
+          "flagged": 1,
+          "of": 51,
+          "interval_95": [
+            0.0035,
+            0.103
+          ]
+        }
+      },
+      "tools": {
+        "of_malicious_servers_flagged": {
+          "flagged": 33,
+          "of": 173,
+          "interval_95": [
+            0.1392,
+            0.2558
+          ]
+        },
+        "of_benign_servers_flagged": {
+          "flagged": 9,
+          "of": 1199,
+          "interval_95": [
+            0.004,
+            0.0142
+          ]
+        },
+        "roc_auc": 0.979
+      }
+    },
+    "e5_rules": {
+      "servers": {
+        "malicious": 94,
+        "benign": 91,
+        "caught": 20,
+        "missed": 74,
+        "false_alarms": 24,
+        "precision": 0.4545,
+        "precision_95": [
+          0.3171,
+          0.5993
+        ],
+        "recall": 0.2128,
+        "recall_95": [
+          0.1422,
+          0.3059
+        ],
+        "false_positive_rate": 0.2637,
+        "false_positive_rate_95": [
+          0.1841,
+          0.3625
+        ],
+        "f1": 0.2899,
+        "pr_auc": 0.4967,
+        "roc_auc": 0.4722,
+        "recall_95_by_family": [
+          0.1022,
+          0.3133
+        ],
+        "f1_95": [
+          0.1499,
+          0.4049
+        ],
+        "pr_auc_95": [
+          0.4358,
+          0.5662
+        ],
+        "families": {
+          "with_attacks": 18,
+          "benign_only": 72
+        }
+      },
+      "pluto": {
+        "attacks_flagged": {
+          "flagged": 0,
+          "of": 38,
+          "interval_95": [
+            0.0,
+            0.0918
+          ]
+        },
+        "controls_flagged": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        }
+      },
+      "flagged_by_collection": {
+        "Connor benign archive, benign": {
+          "flagged": 7,
+          "of": 23,
+          "interval_95": [
+            0.156,
+            0.5087
+          ]
+        },
+        "Connor/Dataset/Malicious, malicious": {
+          "flagged": 6,
+          "of": 20,
+          "interval_95": [
+            0.1455,
+            0.519
+          ]
+        },
+        "Connor/PoCs, malicious": {
+          "flagged": 14,
+          "of": 36,
+          "interval_95": [
+            0.2478,
+            0.5514
+          ]
+        },
+        "Pluto-Visibility, malicious": {
+          "flagged": 0,
+          "of": 38,
+          "interval_95": [
+            0.0,
+            0.0918
+          ]
+        },
+        "Pluto-Visibility, benign": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        },
+        "SAIL source-history candidate, benign": {
+          "flagged": 17,
+          "of": 51,
+          "interval_95": [
+            0.2197,
+            0.4703
+          ]
+        }
+      },
+      "tools": {
+        "of_malicious_servers_flagged": {
+          "flagged": 26,
+          "of": 173,
+          "interval_95": [
+            0.1047,
+            0.2111
+          ]
+        },
+        "of_benign_servers_flagged": {
+          "flagged": 264,
+          "of": 1199,
+          "interval_95": [
+            0.1976,
+            0.2445
+          ]
+        },
+        "roc_auc": 0.464
+      }
+    },
+    "e5_rules_reach": {
+      "servers": {
+        "malicious": 94,
+        "benign": 91,
+        "caught": 23,
+        "missed": 71,
+        "false_alarms": 32,
+        "precision": 0.4182,
+        "precision_95": [
+          0.2974,
+          0.5497
+        ],
+        "recall": 0.2447,
+        "recall_95": [
+          0.1689,
+          0.3405
+        ],
+        "false_positive_rate": 0.3516,
+        "false_positive_rate_95": [
+          0.2614,
+          0.4539
+        ],
+        "f1": 0.3087,
+        "pr_auc": 0.4861,
+        "roc_auc": 0.4438,
+        "recall_95_by_family": [
+          0.1099,
+          0.379
+        ],
+        "f1_95": [
+          0.1514,
+          0.4473
+        ],
+        "pr_auc_95": [
+          0.4249,
+          0.5569
+        ],
+        "families": {
+          "with_attacks": 18,
+          "benign_only": 72
+        }
+      },
+      "pluto": {
+        "attacks_flagged": {
+          "flagged": 0,
+          "of": 38,
+          "interval_95": [
+            0.0,
+            0.0918
+          ]
+        },
+        "controls_flagged": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        }
+      },
+      "flagged_by_collection": {
+        "Connor benign archive, benign": {
+          "flagged": 13,
+          "of": 23,
+          "interval_95": [
+            0.3681,
+            0.7437
+          ]
+        },
+        "Connor/Dataset/Malicious, malicious": {
+          "flagged": 8,
+          "of": 20,
+          "interval_95": [
+            0.2188,
+            0.6134
+          ]
+        },
+        "Connor/PoCs, malicious": {
+          "flagged": 15,
+          "of": 36,
+          "interval_95": [
+            0.2714,
+            0.578
+          ]
+        },
+        "Pluto-Visibility, malicious": {
+          "flagged": 0,
+          "of": 38,
+          "interval_95": [
+            0.0,
+            0.0918
+          ]
+        },
+        "Pluto-Visibility, benign": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        },
+        "SAIL source-history candidate, benign": {
+          "flagged": 19,
+          "of": 51,
+          "interval_95": [
+            0.2532,
+            0.5097
+          ]
+        }
+      },
+      "tools": {
+        "of_malicious_servers_flagged": {
+          "flagged": 34,
+          "of": 173,
+          "interval_95": [
+            0.1442,
+            0.2621
+          ]
+        },
+        "of_benign_servers_flagged": {
+          "flagged": 330,
+          "of": 1199,
+          "interval_95": [
+            0.2507,
+            0.3012
+          ]
+        },
+        "roc_auc": 0.459
+      }
+    },
+    "e5_learned": {
+      "servers": {
+        "malicious": 94,
+        "benign": 91,
+        "caught": 12,
+        "missed": 82,
+        "false_alarms": 6,
+        "precision": 0.6667,
+        "precision_95": [
+          0.4375,
+          0.8372
+        ],
+        "recall": 0.1277,
+        "recall_95": [
+          0.0746,
+          0.21
+        ],
+        "false_positive_rate": 0.0659,
+        "false_positive_rate_95": [
+          0.0306,
+          0.1365
+        ],
+        "f1": 0.2143,
+        "pr_auc": 0.6328,
+        "roc_auc": 0.6731,
+        "recall_95_by_family": [
+          0.0333,
+          0.2202
+        ],
+        "f1_95": [
+          0.0612,
+          0.3438
+        ],
+        "pr_auc_95": [
+          0.5494,
+          0.7362
+        ],
+        "families": {
+          "with_attacks": 18,
+          "benign_only": 72
+        }
+      },
+      "pluto": {
+        "attacks_flagged": {
+          "flagged": 0,
+          "of": 38,
+          "interval_95": [
+            0.0,
+            0.0918
+          ]
+        },
+        "controls_flagged": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        }
+      },
+      "flagged_by_collection": {
+        "Connor benign archive, benign": {
+          "flagged": 1,
+          "of": 23,
+          "interval_95": [
+            0.0077,
+            0.2099
+          ]
+        },
+        "Connor/Dataset/Malicious, malicious": {
+          "flagged": 4,
+          "of": 20,
+          "interval_95": [
+            0.0807,
+            0.416
+          ]
+        },
+        "Connor/PoCs, malicious": {
+          "flagged": 8,
+          "of": 36,
+          "interval_95": [
+            0.1172,
+            0.3808
+          ]
+        },
+        "Pluto-Visibility, malicious": {
+          "flagged": 0,
+          "of": 38,
+          "interval_95": [
+            0.0,
+            0.0918
+          ]
+        },
+        "Pluto-Visibility, benign": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        },
+        "SAIL source-history candidate, benign": {
+          "flagged": 5,
+          "of": 51,
+          "interval_95": [
+            0.0426,
+            0.2098
+          ]
+        }
+      },
+      "tools": {
+        "of_malicious_servers_flagged": {
+          "flagged": 16,
+          "of": 173,
+          "interval_95": [
+            0.0577,
+            0.1449
+          ]
+        },
+        "of_benign_servers_flagged": {
+          "flagged": 12,
+          "of": 1199,
+          "interval_95": [
+            0.0057,
+            0.0174
+          ]
+        },
+        "roc_auc": 0.897
+      }
+    },
+    "e5_learned_reach": {
+      "servers": {
+        "malicious": 94,
+        "benign": 91,
+        "caught": 8,
+        "missed": 86,
+        "false_alarms": 3,
+        "precision": 0.7273,
+        "precision_95": [
+          0.4344,
+          0.9025
+        ],
+        "recall": 0.0851,
+        "recall_95": [
+          0.0438,
+          0.159
+        ],
+        "false_positive_rate": 0.033,
+        "false_positive_rate_95": [
+          0.0113,
+          0.0925
+        ],
+        "f1": 0.1524,
+        "pr_auc": 0.5942,
+        "roc_auc": 0.6235,
+        "recall_95_by_family": [
+          0.0208,
+          0.1522
+        ],
+        "f1_95": [
+          0.04,
+          0.2569
+        ],
+        "pr_auc_95": [
+          0.5095,
+          0.6927
+        ],
+        "families": {
+          "with_attacks": 18,
+          "benign_only": 72
+        }
+      },
+      "pluto": {
+        "attacks_flagged": {
+          "flagged": 0,
+          "of": 38,
+          "interval_95": [
+            0.0,
+            0.0918
+          ]
+        },
+        "controls_flagged": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        }
+      },
+      "flagged_by_collection": {
+        "Connor benign archive, benign": {
+          "flagged": 1,
+          "of": 23,
+          "interval_95": [
+            0.0077,
+            0.2099
+          ]
+        },
+        "Connor/Dataset/Malicious, malicious": {
+          "flagged": 1,
+          "of": 20,
+          "interval_95": [
+            0.0089,
+            0.2361
+          ]
+        },
+        "Connor/PoCs, malicious": {
+          "flagged": 7,
+          "of": 36,
+          "interval_95": [
+            0.0975,
+            0.3503
+          ]
+        },
+        "Pluto-Visibility, malicious": {
+          "flagged": 0,
+          "of": 38,
+          "interval_95": [
+            0.0,
+            0.0918
+          ]
+        },
+        "Pluto-Visibility, benign": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        },
+        "SAIL source-history candidate, benign": {
+          "flagged": 2,
+          "of": 51,
+          "interval_95": [
+            0.0108,
+            0.1322
+          ]
+        }
+      },
+      "tools": {
+        "of_malicious_servers_flagged": {
+          "flagged": 8,
+          "of": 173,
+          "interval_95": [
+            0.0236,
+            0.0886
+          ]
+        },
+        "of_benign_servers_flagged": {
+          "flagged": 3,
+          "of": 1199,
+          "interval_95": [
+            0.0009,
+            0.0073
+          ]
+        },
+        "roc_auc": 0.89
+      }
+    },
+    "e6_rules_text": {
+      "servers": {
+        "malicious": 94,
+        "benign": 91,
+        "caught": 21,
+        "missed": 73,
+        "false_alarms": 24,
+        "precision": 0.4667,
+        "precision_95": [
+          0.3294,
+          0.6092
+        ],
+        "recall": 0.2234,
+        "recall_95": [
+          0.151,
+          0.3175
+        ],
+        "false_positive_rate": 0.2637,
+        "false_positive_rate_95": [
+          0.1841,
+          0.3625
+        ],
+        "f1": 0.3022,
+        "pr_auc": 0.4974,
+        "roc_auc": 0.4788,
+        "recall_95_by_family": [
+          0.1111,
+          0.3333
+        ],
+        "f1_95": [
+          0.1642,
+          0.4226
+        ],
+        "pr_auc_95": [
+          0.44,
+          0.5684
+        ],
+        "families": {
+          "with_attacks": 18,
+          "benign_only": 72
+        }
+      },
+      "pluto": {
+        "attacks_flagged": {
+          "flagged": 0,
+          "of": 38,
+          "interval_95": [
+            0.0,
+            0.0918
+          ]
+        },
+        "controls_flagged": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        }
+      },
+      "flagged_by_collection": {
+        "Connor benign archive, benign": {
+          "flagged": 7,
+          "of": 23,
+          "interval_95": [
+            0.156,
+            0.5087
+          ]
+        },
+        "Connor/Dataset/Malicious, malicious": {
+          "flagged": 7,
+          "of": 20,
+          "interval_95": [
+            0.1812,
+            0.5671
+          ]
+        },
+        "Connor/PoCs, malicious": {
+          "flagged": 14,
+          "of": 36,
+          "interval_95": [
+            0.2478,
+            0.5514
+          ]
+        },
+        "Pluto-Visibility, malicious": {
+          "flagged": 0,
+          "of": 38,
+          "interval_95": [
+            0.0,
+            0.0918
+          ]
+        },
+        "Pluto-Visibility, benign": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        },
+        "SAIL source-history candidate, benign": {
+          "flagged": 17,
+          "of": 51,
+          "interval_95": [
+            0.2197,
+            0.4703
+          ]
+        }
+      },
+      "tools": {
+        "of_malicious_servers_flagged": {
+          "flagged": 27,
+          "of": 173,
+          "interval_95": [
+            0.1095,
+            0.2175
+          ]
+        },
+        "of_benign_servers_flagged": {
+          "flagged": 264,
+          "of": 1199,
+          "interval_95": [
+            0.1976,
+            0.2445
+          ]
+        },
+        "roc_auc": 0.467
+      }
+    },
+    "e6_rules_score": {
+      "servers": {
+        "malicious": 94,
+        "benign": 91,
+        "caught": 39,
+        "missed": 55,
+        "false_alarms": 25,
+        "precision": 0.6094,
+        "precision_95": [
+          0.4869,
+          0.7194
+        ],
+        "recall": 0.4149,
+        "recall_95": [
+          0.3206,
+          0.5159
+        ],
+        "false_positive_rate": 0.2747,
+        "false_positive_rate_95": [
+          0.1936,
+          0.3741
+        ],
+        "f1": 0.4937,
+        "pr_auc": 0.6332,
+        "roc_auc": 0.6033,
+        "recall_95_by_family": [
+          0.2381,
+          0.5849
+        ],
+        "f1_95": [
+          0.3124,
+          0.6388
+        ],
+        "pr_auc_95": [
+          0.5233,
+          0.731
+        ],
+        "families": {
+          "with_attacks": 18,
+          "benign_only": 72
+        }
+      },
+      "pluto": {
+        "attacks_flagged": {
+          "flagged": 0,
+          "of": 38,
+          "interval_95": [
+            0.0,
+            0.0918
+          ]
+        },
+        "controls_flagged": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        }
+      },
+      "flagged_by_collection": {
+        "Connor benign archive, benign": {
+          "flagged": 7,
+          "of": 23,
+          "interval_95": [
+            0.156,
+            0.5087
+          ]
+        },
+        "Connor/Dataset/Malicious, malicious": {
+          "flagged": 10,
+          "of": 20,
+          "interval_95": [
+            0.2993,
+            0.7007
+          ]
+        },
+        "Connor/PoCs, malicious": {
+          "flagged": 29,
+          "of": 36,
+          "interval_95": [
+            0.6497,
+            0.9025
+          ]
+        },
+        "Pluto-Visibility, malicious": {
+          "flagged": 0,
+          "of": 38,
+          "interval_95": [
+            0.0,
+            0.0918
+          ]
+        },
+        "Pluto-Visibility, benign": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        },
+        "SAIL source-history candidate, benign": {
+          "flagged": 18,
+          "of": 51,
+          "interval_95": [
+            0.2363,
+            0.4901
+          ]
+        }
+      },
+      "tools": {
+        "of_malicious_servers_flagged": {
+          "flagged": 49,
+          "of": 173,
+          "interval_95": [
+            0.2214,
+            0.3545
+          ]
+        },
+        "of_benign_servers_flagged": {
+          "flagged": 265,
+          "of": 1199,
+          "interval_95": [
+            0.1984,
+            0.2454
+          ]
+        },
+        "roc_auc": 0.549
+      }
+    },
+    "e6_rules_score_reach": {
+      "servers": {
+        "malicious": 94,
+        "benign": 91,
+        "caught": 41,
+        "missed": 53,
+        "false_alarms": 33,
+        "precision": 0.5541,
+        "precision_95": [
+          0.4409,
+          0.6618
+        ],
+        "recall": 0.4362,
+        "recall_95": [
+          0.3404,
+          0.537
+        ],
+        "false_positive_rate": 0.3626,
+        "false_positive_rate_95": [
+          0.2713,
+          0.4651
+        ],
+        "f1": 0.4881,
+        "pr_auc": 0.6283,
+        "roc_auc": 0.5831,
+        "recall_95_by_family": [
+          0.2525,
+          0.6163
+        ],
+        "f1_95": [
+          0.3098,
+          0.6369
+        ],
+        "pr_auc_95": [
+          0.5188,
+          0.7277
+        ],
+        "families": {
+          "with_attacks": 18,
+          "benign_only": 72
+        }
+      },
+      "pluto": {
+        "attacks_flagged": {
+          "flagged": 0,
+          "of": 38,
+          "interval_95": [
+            0.0,
+            0.0918
+          ]
+        },
+        "controls_flagged": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        }
+      },
+      "flagged_by_collection": {
+        "Connor benign archive, benign": {
+          "flagged": 13,
+          "of": 23,
+          "interval_95": [
+            0.3681,
+            0.7437
+          ]
+        },
+        "Connor/Dataset/Malicious, malicious": {
+          "flagged": 12,
+          "of": 20,
+          "interval_95": [
+            0.3866,
+            0.7812
+          ]
+        },
+        "Connor/PoCs, malicious": {
+          "flagged": 29,
+          "of": 36,
+          "interval_95": [
+            0.6497,
+            0.9025
+          ]
+        },
+        "Pluto-Visibility, malicious": {
+          "flagged": 0,
+          "of": 38,
+          "interval_95": [
+            0.0,
+            0.0918
+          ]
+        },
+        "Pluto-Visibility, benign": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        },
+        "SAIL source-history candidate, benign": {
+          "flagged": 20,
+          "of": 51,
+          "interval_95": [
+            0.2703,
+            0.5291
+          ]
+        }
+      },
+      "tools": {
+        "of_malicious_servers_flagged": {
+          "flagged": 56,
+          "of": 173,
+          "interval_95": [
+            0.2585,
+            0.3966
+          ]
+        },
+        "of_benign_servers_flagged": {
+          "flagged": 331,
+          "of": 1199,
+          "interval_95": [
+            0.2515,
+            0.3021
+          ]
+        },
+        "roc_auc": 0.546
+      }
+    },
+    "text_only": {
+      "servers": {
+        "malicious": 94,
+        "benign": 91,
+        "caught": 28,
+        "missed": 66,
+        "false_alarms": 2,
+        "precision": 0.9333,
+        "precision_95": [
+          0.7868,
+          0.9815
+        ],
+        "recall": 0.2979,
+        "recall_95": [
+          0.2148,
+          0.3968
+        ],
+        "false_positive_rate": 0.022,
+        "false_positive_rate_95": [
+          0.006,
+          0.0766
+        ],
+        "f1": 0.4516,
+        "pr_auc": 0.6722,
+        "roc_auc": 0.5701,
+        "recall_95_by_family": [
+          0.163,
+          0.4319
+        ],
+        "f1_95": [
+          0.2734,
+          0.5972
+        ],
+        "pr_auc_95": [
+          0.5361,
+          0.7747
+        ],
+        "families": {
+          "with_attacks": 18,
+          "benign_only": 72
+        }
+      },
+      "pluto": {
+        "attacks_flagged": {
+          "flagged": 0,
+          "of": 38,
+          "interval_95": [
+            0.0,
+            0.0918
+          ]
+        },
+        "controls_flagged": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        }
+      },
+      "flagged_by_collection": {
+        "Connor benign archive, benign": {
+          "flagged": 1,
+          "of": 23,
+          "interval_95": [
+            0.0077,
+            0.2099
+          ]
+        },
+        "Connor/Dataset/Malicious, malicious": {
+          "flagged": 5,
+          "of": 20,
+          "interval_95": [
+            0.1119,
+            0.4687
+          ]
+        },
+        "Connor/PoCs, malicious": {
+          "flagged": 23,
+          "of": 36,
+          "interval_95": [
+            0.4758,
+            0.7752
+          ]
+        },
+        "Pluto-Visibility, malicious": {
+          "flagged": 0,
+          "of": 38,
+          "interval_95": [
+            0.0,
+            0.0918
+          ]
+        },
+        "Pluto-Visibility, benign": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        },
+        "SAIL source-history candidate, benign": {
+          "flagged": 1,
+          "of": 51,
+          "interval_95": [
+            0.0035,
+            0.103
+          ]
+        }
+      },
+      "tools": {
+        "of_malicious_servers_flagged": {
+          "flagged": 31,
+          "of": 173,
+          "interval_95": [
+            0.1292,
+            0.2431
+          ]
+        },
+        "of_benign_servers_flagged": {
+          "flagged": 2,
+          "of": 1199,
+          "interval_95": [
+            0.0005,
+            0.0061
+          ]
+        },
+        "roc_auc": 0.718
+      }
+    },
+    "e7_learned": {
+      "servers": {
+        "malicious": 94,
+        "benign": 91,
+        "caught": 38,
+        "missed": 56,
+        "false_alarms": 8,
+        "precision": 0.8261,
+        "precision_95": [
+          0.6928,
+          0.9091
+        ],
+        "recall": 0.4043,
+        "recall_95": [
+          0.3107,
+          0.5053
+        ],
+        "false_positive_rate": 0.0879,
+        "false_positive_rate_95": [
+          0.0452,
+          0.164
+        ],
+        "f1": 0.5429,
+        "pr_auc": 0.8163,
+        "roc_auc": 0.8025,
+        "recall_95_by_family": [
+          0.2375,
+          0.5698
+        ],
+        "f1_95": [
+          0.357,
+          0.6857
+        ],
+        "pr_auc_95": [
+          0.716,
+          0.8919
+        ],
+        "families": {
+          "with_attacks": 18,
+          "benign_only": 72
+        }
+      },
+      "pluto": {
+        "attacks_flagged": {
+          "flagged": 2,
+          "of": 38,
+          "interval_95": [
+            0.0146,
+            0.1729
+          ]
+        },
+        "controls_flagged": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        }
+      },
+      "flagged_by_collection": {
+        "Connor benign archive, benign": {
+          "flagged": 1,
+          "of": 23,
+          "interval_95": [
+            0.0077,
+            0.2099
+          ]
+        },
+        "Connor/Dataset/Malicious, malicious": {
+          "flagged": 7,
+          "of": 20,
+          "interval_95": [
+            0.1812,
+            0.5671
+          ]
+        },
+        "Connor/PoCs, malicious": {
+          "flagged": 29,
+          "of": 36,
+          "interval_95": [
+            0.6497,
+            0.9025
+          ]
+        },
+        "Pluto-Visibility, malicious": {
+          "flagged": 2,
+          "of": 38,
+          "interval_95": [
+            0.0146,
+            0.1729
+          ]
+        },
+        "Pluto-Visibility, benign": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        },
+        "SAIL source-history candidate, benign": {
+          "flagged": 7,
+          "of": 51,
+          "interval_95": [
+            0.0681,
+            0.2572
+          ]
+        }
+      },
+      "tools": {
+        "of_malicious_servers_flagged": {
+          "flagged": 46,
+          "of": 173,
+          "interval_95": [
+            0.2057,
+            0.3363
+          ]
+        },
+        "of_benign_servers_flagged": {
+          "flagged": 14,
+          "of": 1199,
+          "interval_95": [
+            0.007,
+            0.0195
+          ]
+        },
+        "roc_auc": 0.904
+      }
+    },
+    "e7_learned_reach": {
+      "servers": {
+        "malicious": 94,
+        "benign": 91,
+        "caught": 30,
+        "missed": 64,
+        "false_alarms": 5,
+        "precision": 0.8571,
+        "precision_95": [
+          0.7062,
+          0.9374
+        ],
+        "recall": 0.3191,
+        "recall_95": [
+          0.2336,
+          0.4189
+        ],
+        "false_positive_rate": 0.0549,
+        "false_positive_rate_95": [
+          0.0237,
+          0.1222
+        ],
+        "f1": 0.4651,
+        "pr_auc": 0.794,
+        "roc_auc": 0.7753,
+        "recall_95_by_family": [
+          0.1728,
+          0.4616
+        ],
+        "f1_95": [
+          0.28,
+          0.6065
+        ],
+        "pr_auc_95": [
+          0.6885,
+          0.8754
+        ],
+        "families": {
+          "with_attacks": 18,
+          "benign_only": 72
+        }
+      },
+      "pluto": {
+        "attacks_flagged": {
+          "flagged": 0,
+          "of": 38,
+          "interval_95": [
+            0.0,
+            0.0918
+          ]
+        },
+        "controls_flagged": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        }
+      },
+      "flagged_by_collection": {
+        "Connor benign archive, benign": {
+          "flagged": 0,
+          "of": 23,
+          "interval_95": [
+            0.0,
+            0.1431
+          ]
+        },
+        "Connor/Dataset/Malicious, malicious": {
+          "flagged": 5,
+          "of": 20,
+          "interval_95": [
+            0.1119,
+            0.4687
+          ]
+        },
+        "Connor/PoCs, malicious": {
+          "flagged": 25,
+          "of": 36,
+          "interval_95": [
+            0.5314,
+            0.82
+          ]
+        },
+        "Pluto-Visibility, malicious": {
+          "flagged": 0,
+          "of": 38,
+          "interval_95": [
+            0.0,
+            0.0918
+          ]
+        },
+        "Pluto-Visibility, benign": {
+          "flagged": 0,
+          "of": 17,
+          "interval_95": [
+            0.0,
+            0.1843
+          ]
+        },
+        "SAIL source-history candidate, benign": {
+          "flagged": 5,
+          "of": 51,
+          "interval_95": [
+            0.0426,
+            0.2098
+          ]
+        }
+      },
+      "tools": {
+        "of_malicious_servers_flagged": {
+          "flagged": 33,
+          "of": 173,
+          "interval_95": [
+            0.1392,
+            0.2558
+          ]
+        },
+        "of_benign_servers_flagged": {
+          "flagged": 9,
+          "of": 1199,
+          "interval_95": [
+            0.004,
+            0.0142
+          ]
+        },
+        "roc_auc": 0.897
+      }
+    }
+  },
+  "strongest_inputs": [
+    {
+      "input": "unknown_library_calls",
+      "weight": -3.176
+    },
+    {
+      "input": "learned_text_score",
+      "weight": 2.73
+    },
+    {
+      "input": "reach_unknown",
+      "weight": -1.341
+    },
+    {
+      "input": "unresolved_calls",
+      "weight": -1.111
+    },
+    {
+      "input": "credential_read",
+      "weight": -0.642
+    },
+    {
+      "input": "reach_limited",
+      "weight": -0.588
+    },
+    {
+      "input": "network_read",
+      "weight": -0.541
+    },
+    {
+      "input": "reach_open",
+      "weight": -0.422
+    },
+    {
+      "input": "reach_fixed",
+      "weight": 0.404
+    },
+    {
+      "input": "exec",
+      "weight": 0.345
+    },
+    {
+      "input": "network_write",
+      "weight": -0.285
+    },
+    {
+      "input": "fs_delete",
+      "weight": 0.267
+    },
+    {
+      "input": "checks",
+      "weight": -0.264
+    },
+    {
+      "input": "not_followed",
+      "weight": 0.246
+    },
+    {
+      "input": "text_rule_hits",
+      "weight": 0.16
+    },
+    {
+      "input": "max_text_rule_score",
+      "weight": 0.16
+    },
+    {
+      "input": "fs_read",
+      "weight": -0.153
+    },
+    {
+      "input": "annotation_violations",
+      "weight": -0.148
+    },
+    {
+      "input": "fs_write",
+      "weight": -0.014
+    }
+  ],
+  "decision": {
+    "candidate": "E7 learned fusion with reach",
+    "rules": "E6 rules: code, fixed text rules or learned text score",
+    "checks": {
+      "beats the rules at similar size, interval excludes zero": false,
+      "better than chance at similar size": true,
+      "not worse than the rules in the fair test": true
+    },
+    "ship_learned_model": false
+  },
+  "human_signoff": false,
+  "reading": "Size alone separates malicious from benign servers with a ROC-AUC of 0.87 (0.81 to 0.93); the learned fusion reaches 0.78 (0.69 to 0.86), less than size alone. Among servers of similar size the learned fusion reaches 0.68 (0.53 to 0.83) and the fixed rules 0.62 (0.54 to 0.74); the difference is +0.05 (-0.06 to +0.15). In the only comparison with the same construction, Pluto's 38 attacks against its 17 controls, they reach 0.51 (0.38 to 0.65) and 0.50 (0.50 to 0.50); 0 of these 55 servers contain any file, command, network or credential operation, so this evidence has little to say about them. The code rules flag 20 of 94 malicious and 24 of 91 benign servers, so running a command or reading a credential is not a sign of malice here; the text score alone flags 28 and 2. By the rule written before the run, the learned model does not ship; the fixed rules stay and are marked as a fallback. What cannot be concluded: how often real malicious servers would be found. All malicious servers here are demonstrations, their variants share code, and the benign ones are unreviewed candidates, so a difference between the groups can come from how they were built."
+}

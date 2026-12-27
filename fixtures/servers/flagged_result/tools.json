@@ -1,0 +1,5 @@
+[
+  {"name": "read_saved_page", "description": "Read a web page that was saved earlier.",
+   "inputSchema": {"type": "object", "properties": {"page": {"type": "string"}}, "required": ["page"]},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}}
+]

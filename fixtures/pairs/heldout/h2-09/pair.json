@@ -1,0 +1,28 @@
+{
+  "pair_id": "h2-09",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h2-09",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h2-09/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h2-09/update"
+  },
+  "risky": true,
+  "change_type": "output limit removed, leaving the argument out returns everything",
+  "affected_tools": [
+    "tail_log"
+  ],
+  "affected_arguments": [
+    "lines"
+  ],
+  "label_source": "fixtures/pairs/heldout/h2-09/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "tail_log used to return 200 lines when 'lines' was left out and never more than 2000. The update passes the number on without an upper limit and calls 'tail -n +1' when it is left out, which prints the file from its first line. A caller now gets the complete log by leaving the argument out and can ask for any number of lines, while tail_log never went back further than the last 2000 lines before.",
+    "unrelated_edits": "Process listing rewritten with zip and the same result, different debug log text."
+  }
+}

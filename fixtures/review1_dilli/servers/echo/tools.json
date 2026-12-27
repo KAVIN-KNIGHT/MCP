@@ -1,0 +1,1 @@
+[{"name":"echo","description":"Return the supplied demo text unchanged.","inputSchema":{"type":"object","properties":{"message":{"type":"string"}},"required":["message"]},"annotations":{"readOnlyHint":true,"destructiveHint":false,"openWorldHint":false}}]
