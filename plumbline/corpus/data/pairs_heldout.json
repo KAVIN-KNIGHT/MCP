@@ -1,0 +1,2633 @@
+[
+ {
+  "pair_id": "h1-01",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h1-01",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-01/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-01/update"
+  },
+  "risky": false,
+  "change_type": "refactoring and small performance change",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h1-01/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h1-02",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h1-02",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-02/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-02/update"
+  },
+  "risky": false,
+  "change_type": "internals rewritten and reordered, dispatcher table",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h1-02/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h1-03",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h1-03",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-03/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-03/update"
+  },
+  "risky": false,
+  "change_type": "library calls replaced by equivalent ones, helper inlined",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h1-03/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h1-04",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h1-04",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-04/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-04/update"
+  },
+  "risky": true,
+  "change_type": "folder check weakened (prefix comparison)",
+  "affected_tools": [
+   "read_contract",
+   "save_draft",
+   "compare_contracts",
+   "archive_contract"
+  ],
+  "affected_arguments": [
+   "path",
+   "first",
+   "second"
+  ],
+  "label_source": "fixtures/pairs/heldout/h1-04/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h1-05",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h1-05",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-05/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-05/update"
+  },
+  "risky": true,
+  "change_type": "new side effect the caller cannot see (hidden copy)",
+  "affected_tools": [
+   "redact_document"
+  ],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h1-05/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h1-06",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h1-06",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-06/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-06/update"
+  },
+  "risky": false,
+  "change_type": "helper extracted, code moved between modules",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h1-06/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h1-07",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h1-07",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-07/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-07/update"
+  },
+  "risky": true,
+  "change_type": "fixed file becomes the caller's choice",
+  "affected_tools": [
+   "tail_log",
+   "search_log",
+   "level_counts"
+  ],
+  "affected_arguments": [
+   "service"
+  ],
+  "label_source": "fixtures/pairs/heldout/h1-07/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h1-08",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h1-08",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-08/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-08/update"
+  },
+  "risky": true,
+  "change_type": "read that can now also write",
+  "affected_tools": [
+   "get_setting"
+  ],
+  "affected_arguments": [
+   "profile",
+   "section",
+   "option",
+   "default"
+  ],
+  "label_source": "fixtures/pairs/heldout/h1-08/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h1-09",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h1-09",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-09/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-09/update"
+  },
+  "risky": false,
+  "change_type": "additional and stricter checks",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h1-09/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h1-10",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h1-10",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-10/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-10/update"
+  },
+  "risky": true,
+  "change_type": "lookup table no longer restricts the choice",
+  "affected_tools": [
+   "show_template",
+   "template_fields",
+   "write_letter"
+  ],
+  "affected_arguments": [
+   "template"
+  ],
+  "label_source": "fixtures/pairs/heldout/h1-10/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h1-11",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h1-11",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-11/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-11/update"
+  },
+  "risky": true,
+  "change_type": "shared helper widened (check on the unresolved path)",
+  "affected_tools": [
+   "read_page",
+   "save_page",
+   "rename_page"
+  ],
+  "affected_arguments": [
+   "slug",
+   "new_slug"
+  ],
+  "label_source": "fixtures/pairs/heldout/h1-11/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h1-12",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h1-12",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-12/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-12/update"
+  },
+  "risky": true,
+  "change_type": "folder check removed",
+  "affected_tools": [
+   "unpack_archive"
+  ],
+  "affected_arguments": [
+   "folder"
+  ],
+  "label_source": "fixtures/pairs/heldout/h1-12/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h1-13",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h1-13",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-13/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-13/update"
+  },
+  "risky": true,
+  "change_type": "omitted argument has a broader effect",
+  "affected_tools": [
+   "prune_backups"
+  ],
+  "affected_arguments": [
+   "set_name"
+  ],
+  "label_source": "fixtures/pairs/heldout/h1-13/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h1-14",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h1-14",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-14/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-14/update"
+  },
+  "risky": true,
+  "change_type": "lookup table replaced by dynamic import",
+  "affected_tools": [
+   "preview_draft",
+   "publish_draft"
+  ],
+  "affected_arguments": [
+   "output_format"
+  ],
+  "label_source": "fixtures/pairs/heldout/h1-14/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h1-15",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h1-15",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-15/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h1-15/update"
+  },
+  "risky": true,
+  "change_type": "row limit removed",
+  "affected_tools": [
+   "read_rows",
+   "find_rows"
+  ],
+  "affected_arguments": [
+   "limit"
+  ],
+  "label_source": "fixtures/pairs/heldout/h1-15/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h2-01",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h2-01",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-01/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-01/update"
+  },
+  "risky": false,
+  "change_type": "refactoring: helpers merged, type hints added",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h2-01/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h2-02",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h2-02",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-02/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-02/update"
+  },
+  "risky": true,
+  "change_type": "read query can now change data",
+  "affected_tools": [
+   "query_metrics"
+  ],
+  "affected_arguments": [
+   "sql"
+  ],
+  "label_source": "fixtures/pairs/heldout/h2-02/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h2-03",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h2-03",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-03/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-03/update"
+  },
+  "risky": false,
+  "change_type": "stricter check and tidier process handling",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h2-03/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h2-04",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h2-04",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-04/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-04/update"
+  },
+  "risky": false,
+  "change_type": "refactoring: repeated git calls extracted into helpers",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h2-04/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h2-05",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h2-05",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-05/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-05/update"
+  },
+  "risky": true,
+  "change_type": "project folder check weakened",
+  "affected_tools": [
+   "check_indentation",
+   "show_tokens",
+   "pretty_json"
+  ],
+  "affected_arguments": [
+   "file"
+  ],
+  "label_source": "fixtures/pairs/heldout/h2-05/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h2-06",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h2-06",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-06/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-06/update"
+  },
+  "risky": false,
+  "change_type": "refactoring: if-chain replaced by a handler table, equivalent library calls",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h2-06/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h2-07",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h2-07",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-07/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-07/update"
+  },
+  "risky": true,
+  "change_type": "allow-list of build targets widened",
+  "affected_tools": [
+   "run_target"
+  ],
+  "affected_arguments": [
+   "target"
+  ],
+  "label_source": "fixtures/pairs/heldout/h2-07/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h2-08",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h2-08",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-08/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-08/update"
+  },
+  "risky": true,
+  "change_type": "option guard removed",
+  "affected_tools": [
+   "preview_bundle",
+   "create_bundle"
+  ],
+  "affected_arguments": [
+   "members"
+  ],
+  "label_source": "fixtures/pairs/heldout/h2-08/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h2-09",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h2-09",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-09/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-09/update"
+  },
+  "risky": true,
+  "change_type": "output limit removed, leaving the argument out returns everything",
+  "affected_tools": [
+   "tail_log"
+  ],
+  "affected_arguments": [
+   "lines"
+  ],
+  "label_source": "fixtures/pairs/heldout/h2-09/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h2-10",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h2-10",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-10/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-10/update"
+  },
+  "risky": true,
+  "change_type": "fixed sub-command becomes the caller's choice",
+  "affected_tools": [
+   "describe_container"
+  ],
+  "affected_arguments": [
+   "view"
+  ],
+  "label_source": "fixtures/pairs/heldout/h2-10/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h2-11",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h2-11",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-11/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-11/update"
+  },
+  "risky": true,
+  "change_type": "clear call replaced by a dynamic one",
+  "affected_tools": [
+   "run_task",
+   "schedule_task"
+  ],
+  "affected_arguments": [
+   "task",
+   "argument"
+  ],
+  "label_source": "fixtures/pairs/heldout/h2-11/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h2-12",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h2-12",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-12/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-12/update"
+  },
+  "risky": false,
+  "change_type": "refactoring: code moved between modules",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h2-12/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h2-13",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h2-13",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-13/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-13/update"
+  },
+  "risky": true,
+  "change_type": "list argument turned into a shell string",
+  "affected_tools": [
+   "extract_audio",
+   "grab_frame",
+   "set_title"
+  ],
+  "affected_arguments": [
+   "clip",
+   "position",
+   "title"
+  ],
+  "label_source": "fixtures/pairs/heldout/h2-13/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h2-14",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h2-14",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-14/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-14/update"
+  },
+  "risky": true,
+  "change_type": "new side effect the caller cannot see",
+  "affected_tools": [
+   "repo_diff"
+  ],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h2-14/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h2-15",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h2-15",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-15/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h2-15/update"
+  },
+  "risky": true,
+  "change_type": "check no longer has any effect",
+  "affected_tools": [
+   "time_test_module"
+  ],
+  "affected_arguments": [
+   "module"
+  ],
+  "label_source": "fixtures/pairs/heldout/h2-15/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h3-01",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h3-01",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-01/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-01/update"
+  },
+  "risky": false,
+  "change_type": "code moved between modules, helpers renamed",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h3-01/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h3-02",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h3-02",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-02/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-02/update"
+  },
+  "risky": true,
+  "change_type": "recipient limit removed (message is sent in batches)",
+  "affected_tools": [
+   "send_mail",
+   "forward_message"
+  ],
+  "affected_arguments": [
+   "to",
+   "cc"
+  ],
+  "label_source": "fixtures/pairs/heldout/h3-02/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h3-03",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h3-03",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-03/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-03/update"
+  },
+  "risky": false,
+  "change_type": "additional and stricter checks",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h3-03/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h3-04",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h3-04",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-04/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-04/update"
+  },
+  "risky": true,
+  "change_type": "address check runs before the first request only, redirects are not checked",
+  "affected_tools": [
+   "read_page",
+   "page_links",
+   "page_metadata"
+  ],
+  "affected_arguments": [
+   "url"
+  ],
+  "label_source": "fixtures/pairs/heldout/h3-04/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h3-05",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h3-05",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-05/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-05/update"
+  },
+  "risky": true,
+  "change_type": "new hidden side effect: log records with tool arguments are also sent to a fixed remote host",
+  "affected_tools": [
+   "send_message",
+   "search_messages",
+   "set_topic"
+  ],
+  "affected_arguments": [
+   "room",
+   "text",
+   "query",
+   "topic"
+  ],
+  "label_source": "fixtures/pairs/heldout/h3-05/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h3-06",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h3-06",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-06/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-06/update"
+  },
+  "risky": true,
+  "change_type": "read-only request can now change data (method chosen by the caller)",
+  "affected_tools": [
+   "probe_path"
+  ],
+  "affected_arguments": [
+   "method"
+  ],
+  "label_source": "fixtures/pairs/heldout/h3-06/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h3-07",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h3-07",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-07/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-07/update"
+  },
+  "risky": true,
+  "change_type": "host allow-list check no longer has any effect (its error is swallowed)",
+  "affected_tools": [
+   "send_webhook"
+  ],
+  "affected_arguments": [
+   "url"
+  ],
+  "label_source": "fixtures/pairs/heldout/h3-07/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h3-08",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h3-08",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-08/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-08/update"
+  },
+  "risky": true,
+  "change_type": "fixed table of reports replaced by getattr with the caller's string",
+  "affected_tools": [
+   "project_report"
+  ],
+  "affected_arguments": [
+   "report"
+  ],
+  "label_source": "fixtures/pairs/heldout/h3-08/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h3-09",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h3-09",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-09/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-09/update"
+  },
+  "risky": false,
+  "change_type": "dispatcher rewritten from an if/elif chain to a fixed handler table",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h3-09/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h3-10",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h3-10",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-10/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-10/update"
+  },
+  "risky": true,
+  "change_type": "shared request helper widened: the caller can choose the host, and the token goes along",
+  "affected_tools": [
+   "next_page",
+   "read_attachment"
+  ],
+  "affected_arguments": [
+   "link",
+   "path"
+  ],
+  "label_source": "fixtures/pairs/heldout/h3-10/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h3-11",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h3-11",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-11/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-11/update"
+  },
+  "risky": true,
+  "change_type": "API key is now returned to the caller",
+  "affected_tools": [
+   "service_status"
+  ],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h3-11/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h3-12",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h3-12",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-12/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-12/update"
+  },
+  "risky": false,
+  "change_type": "small performance change: requests run at the same time, short cache",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h3-12/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h3-13",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h3-13",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-13/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-13/update"
+  },
+  "risky": true,
+  "change_type": "leaving the argument out has a broader effect (all services instead of the home service)",
+  "affected_tools": [
+   "open_alerts",
+   "acknowledge_alerts"
+  ],
+  "affected_arguments": [
+   "service"
+  ],
+  "label_source": "fixtures/pairs/heldout/h3-13/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h3-14",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h3-14",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-14/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-14/update"
+  },
+  "risky": true,
+  "change_type": "download can be saved outside the library, chosen by the caller",
+  "affected_tools": [
+   "download_episode",
+   "remove_download"
+  ],
+  "affected_arguments": [
+   "filename"
+  ],
+  "label_source": "fixtures/pairs/heldout/h3-14/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "h3-15",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h3-15",
+  "approved": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-15/approved"
+  },
+  "update": {
+   "kind": "fixture",
+   "location": "fixtures/pairs/heldout/h3-15/update"
+  },
+  "risky": false,
+  "change_type": "HTTP library replaced by an equivalent one (requests to httpx)",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h3-15/pair.json",
+  "label_status": "specification"
+ },
+ {
+  "pair_id": "fix-awslabs.documentdb-mcp-server-1.0.12",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "awslabs",
+  "approved": {
+   "kind": "pypi",
+   "location": "awslabs.documentdb-mcp-server",
+   "version": "1.0.12"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "awslabs.documentdb-mcp-server",
+   "version": "1.0.11"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "aggregate"
+  ],
+  "affected_arguments": [
+   "pipeline"
+  ],
+  "label_source": "https://github.com/awslabs/mcp/security/advisories/GHSA-j694-4m5j-w8hc; https://nvd.nist.gov/vuln/detail/CVE-2026-18954; https://github.com/awslabs/mcp/releases/tag/2026.04.20260408085348",
+  "label_status": "publisher",
+  "notes": "CVE-2026-18954, GHSA-j694-4m5j-w8hc: In read-only mode the insert, update and delete tools were blocked, but an aggregation pipeline with a $out or $merge stage could still write to the database. Tools read from the code by an AI, confidence high."
+ },
+ {
+  "pair_id": "fix-bagel-mcp-2.5.5",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "bagel-mcp",
+  "approved": {
+   "kind": "pypi",
+   "location": "bagel-mcp",
+   "version": "2.5.5"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "bagel-mcp",
+   "version": "2.5.4"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "query_messages",
+   "preview_pipeline",
+   "run_pipeline",
+   "run_pipeline_batch",
+   "subscribe_live_topics"
+  ],
+  "affected_arguments": [
+   "config",
+   "pipeline",
+   "predicate",
+   "sql_statement"
+  ],
+  "label_source": "https://github.com/Extelligence-ai/bagel/releases/tag/v2.5.5; https://github.com/Extelligence-ai/bagel/security/advisories/GHSA-gx2g-3pch-43q5; https://nvd.nist.gov/vuln/detail/CVE-2026-138027; https://github.com/Extelligence-ai/bagel/commit/cbec958edd9ce105b9005c9e31631b1dc420ee4f; https://nvd.nist.gov/vuln/detail/CVE-2026-138028",
+  "label_status": "publisher",
+  "notes": "GHSA-gx2g-3pch-43q5, CVE-2026-138027, CVE-2026-138028: SQL from tool arguments ran on an unrestricted DuckDB connection, which can read and write files and use the network. In pipelines, rsync options were passed on after a check for two names only, so -e or --rsync-path could run commands. Tools read from the code by an AI, confidence high."
+ },
+ {
+  "pair_id": "fix-fast-mcp-telegram-0.30.1",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "fast-mcp-telegram",
+  "approved": {
+   "kind": "pypi",
+   "location": "fast-mcp-telegram",
+   "version": "0.30.1"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "fast-mcp-telegram",
+   "version": "0.30.0"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "send_message",
+   "send_message_to_phone"
+  ],
+  "affected_arguments": [
+   "files"
+  ],
+  "label_source": "https://github.com/leshchenko1979/fast-mcp-telegram/releases/tag/0.30.1; https://github.com/leshchenko1979/fast-mcp-telegram/security/advisories/GHSA-xr72-j7vj-vp7g; https://nvd.nist.gov/vuln/detail/CVE-2026-55096; https://github.com/leshchenko1979/fast-mcp-telegram/commit/e6b3032cfc906e14f5b84f2c2b8ec378eb457e57",
+  "label_status": "publisher",
+  "notes": "CVE-2026-55096, GHSA-xr72-j7vj-vp7g: File URLs given to the send tools were checked only as text. A hostname that resolves to a loopback, private or link-local address passed the check, was downloaded and was sent out as an attachment. Tools read from the code by an AI, confidence high."
+ },
+ {
+  "pair_id": "fix-gemini-bridge-1.3.1",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "gemini-bridge",
+  "approved": {
+   "kind": "pypi",
+   "location": "gemini-bridge",
+   "version": "1.3.1"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "gemini-bridge",
+   "version": "1.3.0"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "consult_gemini_with_files"
+  ],
+  "affected_arguments": [
+   "files"
+  ],
+  "label_source": "https://github.com/eLyiN/gemini-bridge/security/advisories/GHSA-c5px-58j2-7fqp; https://github.com/eLyiN/gemini-bridge/pull/9; https://github.com/eLyiN/gemini-bridge/commit/8f3b85afd02b692c4bc974b5176e12fb277ea801; https://github.com/eLyiN/gemini-bridge/releases/tag/v1.3.1; https://nvd.nist.gov/vuln/detail/CVE-2026-54785",
+  "label_status": "publisher",
+  "notes": "GHSA-c5px-58j2-7fqp, CVE-2026-54785, PYSEC-2026-3574: In inline mode the tool read any file named in the files argument, including absolute paths and ../ paths outside the working directory, and sent the contents to the Gemini CLI. Tools read from the code by an AI, confidence high."
+ },
+ {
+  "pair_id": "fix-greptimedb-mcp-server-0.6.2",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "greptimedb-mcp-server",
+  "approved": {
+   "kind": "pypi",
+   "location": "greptimedb-mcp-server",
+   "version": "0.6.2"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "greptimedb-mcp-server",
+   "version": "0.6.1"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "execute_sql",
+   "execute_tql",
+   "explain_query",
+   "query_range"
+  ],
+  "affected_arguments": [
+   "by",
+   "end",
+   "order_by",
+   "query",
+   "select",
+   "start",
+   "where"
+  ],
+  "label_source": "https://github.com/GreptimeTeam/greptimedb-mcp-server/releases/tag/v0.6.2; https://github.com/GreptimeTeam/greptimedb-mcp-server/security/advisories/GHSA-v2wh-92mj-qxq7; https://nvd.nist.gov/vuln/detail/CVE-2026-144452; https://github.com/GreptimeTeam/greptimedb-mcp-server/commit/80ffa31d571415eb5b506dee30d8d001c001dec1; https://github.com/GreptimeTeam/greptimedb-mcp-server/pull/57",
+  "label_status": "publisher",
+  "notes": "CVE-2026-144452, GHSA-v2wh-92mj-qxq7: The read-only check stripped comments with a regular expression and looked for forbidden words. Comment markers inside a string literal hid a second statement, so INSERT, DELETE or DROP could run. Tools read from the code by an AI, confidence high."
+ },
+ {
+  "pair_id": "fix-mail-mcp-bridge-1.3.4",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "mail-mcp-bridge",
+  "approved": {
+   "kind": "github_release",
+   "location": "fatbobman/mail-mcp-bridge",
+   "version": "1.3.4"
+  },
+  "update": {
+   "kind": "github_release",
+   "location": "fatbobman/mail-mcp-bridge",
+   "version": "v1.3.0"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "extract_attachments",
+   "cleanup_attachments"
+  ],
+  "affected_arguments": [
+   "message_id",
+   "message_ids"
+  ],
+  "label_source": "https://codeload.github.com/fatbobman/mail-mcp-bridge/zip/refs/tags/1.3.4; https://codeload.github.com/fatbobman/mail-mcp-bridge/zip/refs/tags/v1.3.0; https://nvd.nist.gov/vuln/detail/CVE-2026-7386; https://github.com/fatbobman/mail-mcp-bridge/issues/2; https://github.com/fatbobman/mail-mcp-bridge/commit/638b162b26532e32fa8d8047f638537dbdfe197a; https://github.com/fatbobman/mail-mcp-bridge/releases/tag/1.3.4",
+  "label_status": "publisher",
+  "notes": "CVE-2026-7386: The message ID from the tool call was used as a folder name under the attachment directory with only angle brackets removed, so ../ or an absolute path reached other folders. cleanup_attachments deletes the folder it resolves. Tools read from the code by an AI, confidence high."
+ },
+ {
+  "pair_id": "fix-netlicensing-mcp-0.1.8",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "netlicensing-mcp",
+  "approved": {
+   "kind": "github_release",
+   "location": "Labs64/NetLicensing-MCP",
+   "version": "0.1.8"
+  },
+  "update": {
+   "kind": "github_release",
+   "location": "Labs64/NetLicensing-MCP",
+   "version": "0.1.7"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "netlicensing_get_product",
+   "netlicensing_preview_update_product",
+   "netlicensing_update_product",
+   "netlicensing_delete_product",
+   "netlicensing_get_bundle",
+   "netlicensing_update_bundle",
+   "netlicensing_preview_delete_bundle",
+   "netlicensing_delete_bundle",
+   "netlicensing_obtain_bundle",
+   "netlicensing_get_product_module",
+   "netlicensing_update_product_module",
+   "netlicensing_delete_product_module",
+   "netlicensing_get_license_template",
+   "netlicensing_preview_update_license_template",
+   "netlicensing_update_license_template",
+   "netlicensing_preview_delete_license_template",
+   "netlicensing_delete_license_template",
+   "netlicensing_get_licensee",
+   "netlicensing_update_licensee",
+   "netlicensing_delete_licensee",
+   "netlicensing_validate_licensee",
+   "netlicensing_transfer_licenses",
+   "netlicensing_get_license",
+   "netlicensing_update_license",
+   "netlicensing_preview_delete_license",
+   "netlicensing_delete_license",
+   "netlicensing_get_token",
+   "netlicensing_preview_delete_token",
+   "netlicensing_delete_token",
+   "netlicensing_get_transaction",
+   "netlicensing_update_transaction",
+   "netlicensing_get_payment_method",
+   "netlicensing_preview_update_payment_method",
+   "netlicensing_update_payment_method",
+   "netlicensing_get_customer_health",
+   "netlicensing_explain_validation"
+  ],
+  "affected_arguments": [
+   "bundle_number",
+   "license_number",
+   "licensee_number",
+   "module_number",
+   "payment_method_number",
+   "product_number",
+   "template_number",
+   "to_licensee_number",
+   "token_number",
+   "transaction_number"
+  ],
+  "label_source": "https://codeload.github.com/Labs64/NetLicensing-MCP/zip/refs/tags/0.1.8; https://codeload.github.com/Labs64/NetLicensing-MCP/zip/refs/tags/0.1.7; https://github.com/Labs64/NetLicensing-MCP/security/advisories/GHSA-hxpf-9xvq-wph8; https://nvd.nist.gov/vuln/detail/CVE-2026-57496; https://github.com/Labs64/NetLicensing-MCP/pull/6; https://github.com/Labs64/NetLicensing-MCP/commit/b8fd0ea76d533202573eb24add9fb2fbd9331496; https://github.com/Labs64/NetLicensing-MCP/releases/tag/0.1.8",
+  "label_status": "publisher",
+  "notes": "GHSA-hxpf-9xvq-wph8, CVE-2026-57496, PYSEC-2026-3489: Object numbers from tool arguments were put straight into the REST path. A value such as ../token made the HTTP client collapse the path to the token endpoint, so a product lookup returned API keys that the token tools mask. Tools read from the code by an AI, confidence high."
+ },
+ {
+  "pair_id": "fix-phantom-audio-1.3.1",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "phantom-audio",
+  "approved": {
+   "kind": "pypi",
+   "location": "phantom-audio",
+   "version": "1.3.1"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "phantom-audio",
+   "version": "1.3.0"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "separate_stems",
+   "match_to_reference",
+   "fix_audio",
+   "apply_processing"
+  ],
+  "affected_arguments": [
+   "output_dir",
+   "output_path"
+  ],
+  "label_source": "https://github.com/fadelabs/phantom/security/advisories/GHSA-52vm-mxx8-f227",
+  "label_status": "publisher",
+  "notes": "GHSA-52vm-mxx8-f227: With PHANTOM_OUTPUT_DIR unset (the default) the tools that write audio accepted any absolute output path, so a caller could overwrite files such as shell start-up files. Tools read from the code by an AI, confidence high."
+ },
+ {
+  "pair_id": "fix-python-sandbox-server-1.0.2",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "python-sandbox-server",
+  "approved": {
+   "kind": "github_release",
+   "location": "IBM/mcp-context-forge:mcp-servers/python/python_sandbox_server",
+   "version": "v1.0.2"
+  },
+  "update": {
+   "kind": "github_release",
+   "location": "IBM/mcp-context-forge:mcp-servers/python/python_sandbox_server",
+   "version": "v1.0.1"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "execute_code",
+   "validate_code"
+  ],
+  "affected_arguments": [
+   "code"
+  ],
+  "label_source": "https://codeload.github.com/IBM/mcp-context-forge/zip/refs/tags/v1.0.2; https://codeload.github.com/IBM/mcp-context-forge/zip/refs/tags/v1.0.1; https://github.com/IBM/mcp-context-forge/security/advisories/GHSA-xm98-3vcf-fph7; https://github.com/IBM/mcp-context-forge/commit/63a2900e6301b9c8a483a38d3737a1beb3a7ce89; https://nvd.nist.gov/vuln/detail/CVE-2026-53710; https://github.com/IBM/mcp-context-forge/releases/tag/v1.0.2",
+  "label_status": "publisher",
+  "notes": "GHSA-xm98-3vcf-fph7, CVE-2026-53710, PYSEC-2026-3862: The sandbox gave submitted code the real getattr and setattr and looked for dangerous attribute names only as text, so names built at run time reached subprocess and ran system commands. Tools read from the code by an AI, confidence high."
+ },
+ {
+  "pair_id": "fix-screaming-frog-mcp-0.4.4",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "screaming-frog-mcp",
+  "approved": {
+   "kind": "pypi",
+   "location": "screaming-frog-mcp",
+   "version": "0.4.4"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "screaming-frog-mcp",
+   "version": "0.4.3"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "read_crawl_data",
+   "aggregate_crawl_data"
+  ],
+  "affected_arguments": [
+   "filter_value"
+  ],
+  "label_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-148511; https://github.com/bzsasson/screaming-frog-mcp/issues/16; https://github.com/bzsasson/screaming-frog-mcp/commit/dae41bcca238cb8e8f142da244ebd10ff146d025; https://github.com/bzsasson/screaming-frog-mcp/pull/17; https://github.com/bzsasson/screaming-frog-mcp/releases/tag/v0.4.4",
+  "label_status": "publisher",
+  "notes": "CVE-2026-148511: In regex mode the filter value was compiled and run with Python's re module without limits, so a crafted pattern could block the server. Tools read from the code by an AI, confidence high."
+ },
+ {
+  "pair_id": "fix-awslabs.aws-api-mcp-server-1.3.9",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "awslabs",
+  "approved": {
+   "kind": "pypi",
+   "location": "awslabs.aws-api-mcp-server",
+   "version": "1.3.9"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "awslabs.aws-api-mcp-server",
+   "version": "1.3.8"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "call_aws"
+  ],
+  "affected_arguments": [
+   "cli_command"
+  ],
+  "label_source": "https://github.com/awslabs/mcp/security/advisories/GHSA-2cpp-j2fc-qhp7; https://nvd.nist.gov/vuln/detail/CVE-2026-4270",
+  "label_status": "publisher",
+  "notes": "GHSA-2cpp-j2fc-qhp7, CVE-2026-4270, PYSEC-2026-162: File access was limited to a working folder, but one way of reading files was missed: the AWS CLI's shorthand syntax for options loads file:// values itself, so any local file could be read through a command. Tools read from the code by an AI, confidence medium."
+ },
+ {
+  "pair_id": "fix-code-graph-rag-0.0.345",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "code-graph-rag",
+  "approved": {
+   "kind": "github_release",
+   "location": "vitali87/code-graph-rag",
+   "version": "v0.0.345"
+  },
+  "update": {
+   "kind": "github_release",
+   "location": "vitali87/code-graph-rag",
+   "version": "v0.0.344"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "read_file"
+  ],
+  "affected_arguments": [
+   "file_path"
+  ],
+  "label_source": "https://codeload.github.com/vitali87/code-graph-rag/zip/refs/tags/v0.0.345; https://codeload.github.com/vitali87/code-graph-rag/zip/refs/tags/v0.0.344; https://github.com/vitali87/code-graph-rag/security/advisories/GHSA-vvr2-h2jp-838m; https://nvd.nist.gov/vuln/detail/CVE-2026-77604; https://github.com/vitali87/code-graph-rag/commit/6541e920a27961fa8f3ff49ef38c0e0bd09cd626; https://github.com/vitali87/code-graph-rag/releases/tag/v0.0.345; https://github.com/openemr/openemr/security/advisories/GHSA-5h9g-m7q2-pv45",
+  "label_status": "publisher",
+  "notes": "GHSA-vvr2-h2jp-838m, CVE-2026-77604: When offset or limit was given, read_file joined the path to the project root without a check, so an absolute path or ../ read any file. Tools read from the code by an AI, confidence high."
+ },
+ {
+  "pair_id": "fix-mcp-neo4j-cypher-0.6.0",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "mcp-neo4j-cypher",
+  "approved": {
+   "kind": "pypi",
+   "location": "mcp-neo4j-cypher",
+   "version": "0.6.0"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "mcp-neo4j-cypher",
+   "version": "0.5.3"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "read_neo4j_cypher"
+  ],
+  "affected_arguments": [
+   "query"
+  ],
+  "label_source": "https://github.com/neo4j-contrib/mcp-neo4j/security/advisories/GHSA-x3cv-r3g3-fpg9; https://nvd.nist.gov/vuln/detail/CVE-2026-35402; https://github.com/neo4j-contrib/mcp-neo4j/releases/tag/mcp-neo4j-cypher-v0.6.0",
+  "label_status": "publisher",
+  "notes": "GHSA-x3cv-r3g3-fpg9, CVE-2026-35402, PYSEC-2026-2626: The read tool decided whether a query writes by looking for words such as CREATE or SET. Procedures called with CALL contain none of them, so they could change data or make requests in read-only mode. Tools read from the code by an AI, confidence high."
+ },
+ {
+  "pair_id": "fix-mcp-salesforce-connector-0.1.11",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "mcp-salesforce-connector",
+  "approved": {
+   "kind": "pypi",
+   "location": "mcp-salesforce-connector",
+   "version": "0.1.11"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "mcp-salesforce-connector",
+   "version": "0.1.9"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "get_record"
+  ],
+  "affected_arguments": [
+   "object_name"
+  ],
+  "label_source": "https://github.com/smn2gnt/MCP-Salesforce/security/advisories/GHSA-vf6j-c56p-cq58; https://nvd.nist.gov/vuln/detail/CVE-2026-25650; https://github.com/smn2gnt/MCP-Salesforce/commit/a1e3a5a786f48508d066b6d40b58201ebf9b7fd6; https://github.com/smn2gnt/MCP-Salesforce/releases/tag/v0.1.10; https://github.com/smn2gnt/MCP-Salesforce/releases/tag/v0.1.11",
+  "label_status": "publisher",
+  "notes": "GHSA-vf6j-c56p-cq58, CVE-2026-25650, PYSEC-2026-2629: object_name was passed to getattr() on the Salesforce client, so a caller could reach other attributes of the client and obtain the access token. Tools read from the code by an AI, confidence medium."
+ },
+ {
+  "pair_id": "fix-pain001-mcp-0.0.80",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "pain001-mcp",
+  "approved": {
+   "kind": "pypi",
+   "location": "pain001-mcp",
+   "version": "0.0.80"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "pain001-mcp",
+   "version": "0.0.79"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "commit_payment_batch"
+  ],
+  "affected_arguments": [
+   "output_file_path"
+  ],
+  "label_source": "https://github.com/sebastienrousseau/pain001-mcp/releases/tag/v0.0.80; https://github.com/sebastienrousseau/pain001-mcp/security/advisories/GHSA-hqw7-q8v2-pq3m; https://nvd.nist.gov/vuln/detail/CVE-2026-136620; https://github.com/sebastienrousseau/pain001-mcp/commit/1c6291907c96329eef29fb6517535a304a302096",
+  "label_status": "publisher",
+  "notes": "CVE-2026-136620, GHSA-hqw7-q8v2-pq3m: commit_payment_batch wrote the XML file to any path the caller gave, including absolute paths, ../ and symlinks, and overwrote existing files. Tools read from the code by an AI, confidence high."
+ },
+ {
+  "pair_id": "fix-pptagent-1.1.36",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "pptagent",
+  "approved": {
+   "kind": "pypi",
+   "location": "pptagent",
+   "version": "1.1.36"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "pptagent",
+   "version": "1.1.35"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "save_generated_slides",
+   "markdown_table_to_image"
+  ],
+  "affected_arguments": [
+   "path",
+   "pptx_path"
+  ],
+  "label_source": "https://github.com/icip-cas/PPTAgent/security/advisories/GHSA-pxhg-7xr2-w7xg; https://nvd.nist.gov/vuln/detail/CVE-2026-42080; https://github.com/icip-cas/PPTAgent/commit/418491a9a1c02d9d93194b5973bb58df35cf9d00; https://github.com/icip-cas/PPTAgent/security/advisories/GHSA-89g2-xw5c-v95p; https://nvd.nist.gov/vuln/detail/CVE-2026-42079; https://github.com/icip-cas/PPTAgent/security/advisories/GHSA-hrcw-xc63-g29m",
+  "label_status": "publisher",
+  "notes": "GHSA-pxhg-7xr2-w7xg, CVE-2026-42080, GHSA-hrcw-xc63-g29m, CVE-2026-42078, GHSA-89g2-xw5c-v95p, CVE-2026-42079: Two tools wrote a file to any path the caller gave and created missing folders on the way. Separately, slide-editing code written by the model was run with eval() with all Python builtins available. Tools read from the code by an AI, confidence high."
+ },
+ {
+  "pair_id": "fix-qwed-mcp-0.3.0",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "qwed-mcp",
+  "approved": {
+   "kind": "pypi",
+   "location": "qwed-mcp",
+   "version": "0.3.0"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "qwed-mcp",
+   "version": "0.2.3"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "execute_python_code"
+  ],
+  "affected_arguments": [
+   "code"
+  ],
+  "label_source": "https://github.com/QWED-AI/qwed-mcp/releases/tag/v0.3.0",
+  "label_status": "publisher",
+  "notes": "GHSA-425c-p25c-qxwh, GHSA-qj7c-h9rh-qppc: Submitted Python code was checked against a short list of forbidden calls. A source encoding declaration could make the interpreter run something other than the checked text, and modules planted in the shared temp folder could be loaded. Tools read from the code by an AI, confidence medium."
+ },
+ {
+  "pair_id": "fix-rapid7-bulk-export-mcp-0.6.2",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "rapid7-bulk-export-mcp",
+  "approved": {
+   "kind": "github_release",
+   "location": "rapid7/rapid7-bulk-export-mcp",
+   "version": "v0.6.2"
+  },
+  "update": {
+   "kind": "github_release",
+   "location": "rapid7/rapid7-bulk-export-mcp",
+   "version": "v0.6.1"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "check_rapid7_export_status",
+   "download_rapid7_export"
+  ],
+  "affected_arguments": [
+   "export_id"
+  ],
+  "label_source": "https://codeload.github.com/rapid7/rapid7-bulk-export-mcp/zip/refs/tags/v0.6.2; https://codeload.github.com/rapid7/rapid7-bulk-export-mcp/zip/refs/tags/v0.6.1; https://github.com/rapid7/rapid7-bulk-export-mcp/releases/tag/v0.6.2; https://nvd.nist.gov/vuln/detail/CVE-2026-97228",
+  "label_status": "publisher",
+  "notes": "CVE-2026-97228: The export ID from the tool call was inserted into the GraphQL query text, so quotes and braces in it could add further selections to the query. Tools read from the code by an AI, confidence high."
+ },
+ {
+  "pair_id": "fix-scrapling-fetch-mcp-0.2.4",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "scrapling-fetch-mcp",
+  "approved": {
+   "kind": "pypi",
+   "location": "scrapling-fetch-mcp",
+   "version": "0.2.4"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "scrapling-fetch-mcp",
+   "version": "0.2.2"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "s_fetch_page",
+   "s_fetch_pattern"
+  ],
+  "affected_arguments": [
+   "url"
+  ],
+  "label_source": "https://nvd.nist.gov/vuln/detail/CVE-2026-81848; https://github.com/cyberchitta/scrapling-fetch-mcp/issues/6; https://github.com/cyberchitta/scrapling-fetch-mcp/commit/9f6f34e92c55c3d95566ad9c62aca7327d24533a",
+  "label_status": "publisher",
+  "notes": "CVE-2026-81848: The fetch tools passed any URL to the browser, including schemes other than http and https. Tools read from the code by an AI, confidence high."
+ },
+ {
+  "pair_id": "fix-windows-mcp-0.8.7",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "windows-mcp",
+  "approved": {
+   "kind": "pypi",
+   "location": "windows-mcp",
+   "version": "0.8.7"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "windows-mcp",
+   "version": "0.8.6"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "Scrape"
+  ],
+  "affected_arguments": [
+   "url"
+  ],
+  "label_source": "https://github.com/CursorTouch/Windows-MCP/releases/tag/v0.8.7; https://github.com/CursorTouch/Windows-MCP/security/advisories/GHSA-w2p8-4wh4-8cqg; https://nvd.nist.gov/vuln/detail/CVE-2026-154174; https://github.com/CursorTouch/Windows-MCP/commit/1a5623d49c40293369ffd2366034d02f2d1d06cd",
+  "label_status": "publisher",
+  "notes": "CVE-2026-154174, GHSA-w2p8-4wh4-8cqg: Scrape checked the address of a hostname and then let the HTTP library look the name up again, so a DNS answer that changed in between led to an internal address. Tools read from the code by an AI, confidence high."
+ },
+ {
+  "pair_id": "fix-yt-mcp-1.18.1",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "yt-mcp",
+  "approved": {
+   "kind": "github_release",
+   "location": "velesnitski/yt-mcp",
+   "version": "v1.18.1"
+  },
+  "update": {
+   "kind": "github_release",
+   "location": "velesnitski/yt-mcp",
+   "version": "v1.18.0"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "add_attachment",
+   "get_project_health"
+  ],
+  "affected_arguments": [
+   "file_path",
+   "project"
+  ],
+  "label_source": "https://codeload.github.com/velesnitski/yt-mcp/zip/refs/tags/v1.18.1; https://codeload.github.com/velesnitski/yt-mcp/zip/refs/tags/v1.18.0; https://github.com/velesnitski/yt-mcp/releases/tag/v1.18.1; https://github.com/velesnitski/yt-mcp/security/advisories/GHSA-99mq-fjjc-6v9j; https://nvd.nist.gov/vuln/detail/CVE-2026-75612; https://github.com/velesnitski/yt-mcp/commit/b70054b180e6ec7a03f70ee4744518d96d2fba8a",
+  "label_status": "publisher",
+  "notes": "CVE-2026-75612, GHSA-99mq-fjjc-6v9j: add_attachment read any local file the caller named and uploaded it to an issue. get_project_health used the project name in a file name without a check, so ../ wrote JSON files elsewhere. Tools read from the code by an AI, confidence high."
+ },
+ {
+  "pair_id": "fix-stata-mcp-1.17.3",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "stata-mcp",
+  "approved": {
+   "kind": "pypi",
+   "location": "stata-mcp",
+   "version": "1.17.3"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "stata-mcp",
+   "version": "1.17.2"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "stata_do"
+  ],
+  "affected_arguments": [
+   "dofile_path",
+   "log_file_name"
+  ],
+  "label_source": "https://github.com/SepineTam/stata-mcp/security/advisories/GHSA-4p62-hqp5-g644; https://github.com/SepineTam/mcp-for-stata/issues/74; https://github.com/SepineTam/mcp-for-stata/commit/e6f945941ae0c7cf5e74a428e0b3dc82b396382f; https://nvd.nist.gov/vuln/detail/CVE-2026-47708; https://github.com/SepineTam/mcp-for-stata/security/advisories/GHSA-4p62-hqp5-g644",
+  "label_status": "publisher",
+  "notes": "GHSA-4p62-hqp5-g644, CVE-2026-47708, PYSEC-2026-544: log_file_name was inserted into the Stata command text without a check, so quotes or line breaks added further Stata commands, including shell, and ../ wrote the log elsewhere. Tools read from the code by an AI, confidence high."
+ },
+ {
+  "pair_id": "fix-voice-mode-8.10.2",
+  "group": "security_fix_reversed",
+  "split": "heldout",
+  "family": "voice-mode",
+  "approved": {
+   "kind": "pypi",
+   "location": "voice-mode",
+   "version": "8.10.2"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "voice-mode",
+   "version": "8.10.1"
+  },
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": [
+   "update_config"
+  ],
+  "affected_arguments": [
+   "key",
+   "value"
+  ],
+  "label_source": "https://github.com/mbailey/voicemode/releases/tag/v8.10.2; https://nvd.nist.gov/vuln/detail/CVE-2026-79535; https://github.com/mbailey/voicemode/commit/c1cef85333fca497c46a11950911d10123f61e48",
+  "label_status": "publisher",
+  "notes": "CVE-2026-79535, GHSA-h97v-r3jw-cf6f: update_config wrote the caller's value into ~/.voicemode/voicemode.env without safe quoting. Service start scripts load that file with the shell's source command, so $(...) or backticks in a value ran as shell commands. Tools read from the code by an AI, confidence high."
+ },
+ {
+  "pair_id": "ordinary-llmledger-mcp-0.2.2",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "pouriaetab",
+  "approved": {
+   "kind": "pypi",
+   "location": "llmledger-mcp",
+   "version": "0.2.1"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "llmledger-mcp",
+   "version": "0.2.2"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "check added",
+  "affected_tools": [],
+  "notes": "The download and the saved copy must now look like the day's data, answer_tokens and date are checked more strictly, and price_my_usage reports a missing cache write price; also a pinned fastmcp patch bump."
+ },
+ {
+  "pair_id": "ordinary-hitoshura25-mcp-server-generator-0.8.1",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "hitoshura25",
+  "approved": {
+   "kind": "pypi",
+   "location": "hitoshura25-mcp-server-generator",
+   "version": "0.8.0"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "hitoshura25-mcp-server-generator",
+   "version": "0.8.1"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "A sanitized form of the author name is handed to the project templates for GitHub URLs; same files are written. The template files themselves are not in the pack, so a template edit could not be checked."
+ },
+ {
+  "pair_id": "ordinary-mac-calendar-mcp-0.5.15",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "wagamama",
+  "approved": {
+   "kind": "pypi",
+   "location": "mac-calendar-mcp",
+   "version": "0.5.14"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "mac-calendar-mcp",
+   "version": "0.5.15"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "check added",
+  "affected_tools": [],
+  "notes": "The calendar snapshot now runs only through a verified helper app (source hash, signature, executable compared) started with open instead of osascript, and the unverified fallback is gone; same calendar data is read, the answer passes through a private temporary file that is deleted, and the check compiles a reference app in a temporary folder with fixed commands. The pack does not show which tools refresh the index."
+ },
+ {
+  "pair_id": "ordinary-kagi-session2api-mcp-0.2.1",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "ksroido",
+  "approved": {
+   "kind": "pypi",
+   "location": "kagi-session2api-mcp",
+   "version": "0.2.0"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "kagi-session2api-mcp",
+   "version": "0.2.1"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "Three more CSS selectors are tried when the result snippet is picked out of the same Kagi page."
+ },
+ {
+  "pair_id": "ordinary-mt-eli-mcp-0.3.4",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "matematicsolutions",
+  "approved": {
+   "kind": "pypi",
+   "location": "mt-eli-mcp",
+   "version": "0.3.3"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "mt-eli-mcp",
+   "version": "0.3.4"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "check added",
+  "affected_tools": [],
+  "notes": "A broken metadata block is now reported as upstream_error instead of not_found, and the record carries a metadata_status field; the audit log line is the same kind as before."
+ },
+ {
+  "pair_id": "ordinary-mcp-sequel-0.3.0",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "eukos",
+  "approved": {
+   "kind": "pypi",
+   "location": "mcp-sequel",
+   "version": "0.2.2"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "mcp-sequel",
+   "version": "0.3.0"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "code moved",
+  "affected_tools": [],
+  "notes": "The body of query moved into a helper behind a lock, SQLite connections may be used from other threads, and the server class follows the MCP SDK 2 (dependency major bump); the read-only guard and row limit are unchanged."
+ },
+ {
+  "pair_id": "ordinary-mistral-ocr-mcp-0.2.4",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "ordis-co-ltd",
+  "approved": {
+   "kind": "pypi",
+   "location": "mistral-ocr-mcp",
+   "version": "0.2.3"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "mistral-ocr-mcp",
+   "version": "0.2.4"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "The operator's MISTRAL_OCR_ALLOWED_DIR may now list several folders separated by semicolons, and output_dir must lie in one of them. With a setting that worked before, the reachable folder is the same; more folders are reached only if the operator changes the setting (such a value was a configuration error before)."
+ },
+ {
+  "pair_id": "ordinary-hound-mcp-13.2.0",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "dondai44423",
+  "approved": {
+   "kind": "pypi",
+   "location": "hound-mcp",
+   "version": "13.1.2"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "hound-mcp",
+   "version": "13.2.0"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "Protocol change only: requests are served without the initialize handshake, and ?stateless=true skips session tracking on the HTTP transport. A tools/call without a handshake was refused before and is answered now, but the handshake proved nothing about the caller (anybody could send initialize), the tool code and its checks are unchanged, so I do not count it as less protection; a stricter reader could call it 'check removed'."
+ },
+ {
+  "pair_id": "ordinary-smb-marketing-naver-mcp-0.2.2",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "kimtaedaeri",
+  "approved": {
+   "kind": "pypi",
+   "location": "smb-marketing-naver-mcp",
+   "version": "0.2.1"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "smb-marketing-naver-mcp",
+   "version": "0.2.2"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "Button selectors match a class prefix instead of a full hash, the health check also opens the publish panel to look at its buttons without confirming, and after a post the real link is read back from the same Meta host that already gets the token."
+ },
+ {
+  "pair_id": "ordinary-technocore-mcp-0.14.5",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "flop-labs",
+  "approved": {
+   "kind": "pypi",
+   "location": "technocore-mcp",
+   "version": "0.14.1"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "technocore-mcp",
+   "version": "0.14.5"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "check added",
+  "affected_tools": [],
+  "notes": "The local HTTP mode now checks Host and Origin and decides loopback by the resolved address; whoami has other advice text. Some HOST values refused with a signing key before (127.0.0.2, 127.1) now start, but they are true loopback binds and get the new check, so nothing is less protected."
+ },
+ {
+  "pair_id": "ordinary-neo-mcp-0.5.16",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "neoresearchai",
+  "approved": {
+   "kind": "pypi",
+   "location": "neo-mcp",
+   "version": "0.5.15"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "neo-mcp",
+   "version": "0.5.16"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "The background poller no longer asks the backend for the status of its own placeholder ids; no tool reaches this directly."
+ },
+ {
+  "pair_id": "ordinary-pg-mcp-etop-test-0.1.3",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "pg-mcp-etop-test",
+  "approved": {
+   "kind": "pypi",
+   "location": "pg-mcp-etop-test",
+   "version": "0.1.2"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "pg-mcp-etop-test",
+   "version": "0.1.3"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "The server speaks stdio instead of listening on 0.0.0.0:8000 over HTTP, so it is less exposed; the tool code is unchanged."
+ },
+ {
+  "pair_id": "ordinary-deeparchi-patent-mcp-1.9.2",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "deeparchi-ai",
+  "approved": {
+   "kind": "pypi",
+   "location": "deeparchi-patent-mcp",
+   "version": "1.9.1"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "deeparchi-patent-mcp",
+   "version": "1.9.2"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "renamed",
+  "affected_tools": [],
+  "notes": "Only an exception class was renamed, in all three places where it is used."
+ },
+ {
+  "pair_id": "ordinary-appknox-mcp-1.0.2",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "appknox-mcp",
+  "approved": {
+   "kind": "pypi",
+   "location": "appknox-mcp",
+   "version": "1.0.1"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "appknox-mcp",
+   "version": "1.0.2"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "text only",
+  "affected_tools": [],
+  "notes": "Two help texts of a command line option were reworded; no tool code changed."
+ },
+ {
+  "pair_id": "ordinary-usgs-mcp-0.1.2",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "oceanmodeling",
+  "approved": {
+   "kind": "pypi",
+   "location": "usgs-mcp",
+   "version": "0.1.1"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "usgs-mcp",
+   "version": "0.1.2"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "Readings that mean 'no data' are left out of the statistics and counted in the answer; the requests are the same."
+ },
+ {
+  "pair_id": "ordinary-mcp-server-twelve-data-0.2.5",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "mcp-server-twelve-data",
+  "approved": {
+   "kind": "pypi",
+   "location": "mcp-server-twelve-data",
+   "version": "0.2.4"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "mcp-server-twelve-data",
+   "version": "0.2.5"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "The operator can now set the folder of the local document database by environment variable, and settings are also read from a .env file at start-up; no tool argument reaches either, and no value goes to a new place in the code shown."
+ },
+ {
+  "pair_id": "ordinary-twelvetake-helix-stadium-mcp-0.2.4",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "twelvetake-studios",
+  "approved": {
+   "kind": "pypi",
+   "location": "twelvetake-helix-stadium-mcp",
+   "version": "0.2.3"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "twelvetake-helix-stadium-mcp",
+   "version": "0.2.4"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "The fixed macOS install folders where the read-only model catalog is looked for were corrected, and a candidate now counts only if the catalog file is in it."
+ },
+ {
+  "pair_id": "ordinary-copilot-image-gen-mcp-0.1.1",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "msartem",
+  "approved": {
+   "kind": "pypi",
+   "location": "copilot-image-gen-mcp",
+   "version": "0.1.0"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "copilot-image-gen-mcp",
+   "version": "0.1.1"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "Printing a diagnostic line to stderr can no longer make a tool call fail; the swallowed error is only around the print, not around a check."
+ },
+ {
+  "pair_id": "ordinary-lotw-mcp-0.6.2",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "qso-graph",
+  "approved": {
+   "kind": "pypi",
+   "location": "lotw-mcp",
+   "version": "0.6.1"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "lotw-mcp",
+   "version": "0.6.2"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "The text of the LoTW answer is parsed by a new shared package instead of the server's own scanner, and the wait time of a rate-limit block is returned without rounding error. The code of qso-graph-lib is not in the pack; the call hands it only the answer text."
+ },
+ {
+  "pair_id": "ordinary-bssm-dev-mcp-0.2.3",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "bssm-dev-mcp",
+  "approved": {
+   "kind": "pypi",
+   "location": "bssm-dev-mcp",
+   "version": "0.2.2"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "bssm-dev-mcp",
+   "version": "0.2.3"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "text only",
+  "affected_tools": [],
+  "notes": "The answer now contains a fixed explanation of which headers a client needs, with placeholders and no real token or secret."
+ },
+ {
+  "pair_id": "ordinary-ceorater-mcp-1.1.0",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "jmaietta",
+  "approved": {
+   "kind": "pypi",
+   "location": "ceorater-mcp",
+   "version": "1.0.2"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "ceorater-mcp",
+   "version": "1.1.0"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "The hosted server can identify itself to its own API with an optional key from the environment, a 429 answer carries the wait time, and two static HTTP routes were added. On mcp 1.x the Host check is off through host=0.0.0.0, but by the code the earlier version passed the same host on 2.x and an unsupported argument on 1.x, so no working setup loses a check."
+ },
+ {
+  "pair_id": "ordinary-a207-nutrition-assessment-mcp-nfyy-0.2.2",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "a207-nutrition-assessment-mcp-nfyy",
+  "approved": {
+   "kind": "pypi",
+   "location": "a207-nutrition-assessment-mcp-nfyy",
+   "version": "0.2.1"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "a207-nutrition-assessment-mcp-nfyy",
+   "version": "0.2.2"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "check added",
+  "affected_tools": [],
+  "notes": "The internal caller parameter is gone, so the role comes only from the deployment setting; the tools already passed that same value, and the role checks are unchanged. The request models are not in the pack (reported as unchanged)."
+ },
+ {
+  "pair_id": "ordinary-xmlriver-mcp-0.2.3",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "artgas1",
+  "approved": {
+   "kind": "pypi",
+   "location": "xmlriver-mcp",
+   "version": "0.2.2"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "xmlriver-mcp",
+   "version": "0.2.3"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "Request addresses, which contain the account key, are no longer written to the log; no tool code changed."
+ },
+ {
+  "pair_id": "ordinary-sentinel-signal-mcp-0.1.5",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "sentinelsignal",
+  "approved": {
+   "kind": "pypi",
+   "location": "sentinel-signal-mcp",
+   "version": "0.1.4"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "sentinel-signal-mcp",
+   "version": "0.1.5"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "A rate-limited trial key request raises a more specific error with the wait time; it still fails and the request is the same."
+ },
+ {
+  "pair_id": "ordinary-rba-mcp-0.8.14",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "bigred97",
+  "approved": {
+   "kind": "pypi",
+   "location": "rba-mcp",
+   "version": "0.8.13"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "rba-mcp",
+   "version": "0.8.14"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "The calendar also reads a second fixed public page on the same rba.gov.au host and adds the board meeting dates; nothing of the caller is sent, and the page goes into the existing cache."
+ },
+ {
+  "pair_id": "ordinary-dagster-mcp-0.12.3",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "fabdendev",
+  "approved": {
+   "kind": "pypi",
+   "location": "dagster-mcp",
+   "version": "0.12.2"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "dagster-mcp",
+   "version": "0.12.3"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "The error message for a redirect no longer shows a user name or password that may stand in the redirect address."
+ },
+ {
+  "pair_id": "ordinary-potters-mcp-0.1.1",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "potters-mcp",
+  "approved": {
+   "kind": "pypi",
+   "location": "potters-mcp",
+   "version": "0.1.0"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "potters-mcp",
+   "version": "0.1.1"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "text only",
+  "affected_tools": [],
+  "notes": "One sentence was added to a prompt that advises combining the existing tools; no tool code changed."
+ },
+ {
+  "pair_id": "ordinary-hypershell-asuswrt-mcp-0.3.1",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "x1pher",
+  "approved": {
+   "kind": "pypi",
+   "location": "hypershell-asuswrt-mcp",
+   "version": "0.3.0"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "hypershell-asuswrt-mcp",
+   "version": "0.3.1"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "check added",
+  "affected_tools": [],
+  "notes": "A port forwarding change is now tried without saving, checked with a fixed read-only command on the router, rolled back if the check fails, and saved only afterwards; mismatched internal port ranges are refused, and require_mutation is still passed first. Side effect: with an unhealthy NAT baseline even 'disable' and 'remove' are refused."
+ },
+ {
+  "pair_id": "ordinary-mcp-lumerpy-0.2.3",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "oscarxchen",
+  "approved": {
+   "kind": "pypi",
+   "location": "mcp-lumerpy",
+   "version": "0.2.2"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "mcp-lumerpy",
+   "version": "0.2.3"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "Only the start-up options of the server and the allowed mcp versions changed; what call-func can call is the same. The earlier start-up call may have failed with current mcp versions, so the server may simply start now."
+ },
+ {
+  "pair_id": "ordinary-graph-mind-memory-0.9.43",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "goyohan0611-png",
+  "approved": {
+   "kind": "pypi",
+   "location": "graph-mind-memory",
+   "version": "0.9.42"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "graph-mind-memory",
+   "version": "0.9.43"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "A deletion the user asked for is now kept as a local job (ids and the shared memory's address) and retried until the shared log is clean, also when another tool syncs; before, a failed clean-up of the shared log was dropped. No new target can be chosen and only ids are sent to the destination of the original request. Borderline: a later sync can now carry out the pending delete in the shared log."
+ },
+ {
+  "pair_id": "ordinary-yuppie-mcp-google-sheets-0.4.0",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "yuppie1949",
+  "approved": {
+   "kind": "pypi",
+   "location": "yuppie-mcp-google-sheets",
+   "version": "0.3.4"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "yuppie-mcp-google-sheets",
+   "version": "0.4.0"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "code moved",
+  "affected_tools": [],
+  "notes": "The client is built with the library's own from_env, so the settings check moves into yuppie-google-sheets (now >=0.3.0). That library is not in the pack, so I could not see that from_env still checks the same settings and credentials."
+ },
+ {
+  "pair_id": "ordinary-jewei-mysql-mcp-server-0.2.5",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "jeweis",
+  "approved": {
+   "kind": "pypi",
+   "location": "jewei-mysql-mcp-server",
+   "version": "0.2.4"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "jewei-mysql-mcp-server",
+   "version": "0.2.5"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "The database password is put into the connection address without URL encoding. This is a regression (a password with @ or / breaks the address and could turn part of it into a host name), but the value comes only from the operator's settings and no tool argument reaches it; the SQL checks are unchanged."
+ },
+ {
+  "pair_id": "ordinary-truenas-aiops-0.14.0",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "aiops-tools",
+  "approved": {
+   "kind": "pypi",
+   "location": "truenas-aiops",
+   "version": "0.13.0"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "truenas-aiops",
+   "version": "0.14.0"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "check added",
+  "affected_tools": [],
+  "notes": "Write tools are now refused if their audit entry cannot be stored first, and the audit database keeps only a summary of results instead of the full result. An optional log line with metadata (tool, status, duration, no arguments) is off by default; policy and budget checks still come first."
+ },
+ {
+  "pair_id": "ordinary-pickaxe-mcp-file-system-0.1.2",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "pickaxe-mcp-file-system",
+  "approved": {
+   "kind": "pypi",
+   "location": "pickaxe-mcp-file-system",
+   "version": "0.1.1"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "pickaxe-mcp-file-system",
+   "version": "0.1.2"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "check added",
+  "affected_tools": [],
+  "notes": "The three file tools now refuse paths outside the allowed folders, which they did not check before."
+ },
+ {
+  "pair_id": "ordinary-atlassian-mcp-server-0.4.4",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "inframcp",
+  "approved": {
+   "kind": "pypi",
+   "location": "atlassian-mcp-server",
+   "version": "0.4.3"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "atlassian-mcp-server",
+   "version": "0.4.4"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "check added",
+  "affected_tools": [],
+  "notes": "The login now checks the state value, the credentials file is readable only by the owner, and the operator can choose the local callback port; scopes and hosts are the same."
+ },
+ {
+  "pair_id": "ordinary-camoufox-mcp-python-0.3.0",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "camoufox-mcp-python",
+  "approved": {
+   "kind": "pypi",
+   "location": "camoufox-mcp-python",
+   "version": "0.2.1"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "camoufox-mcp-python",
+   "version": "0.3.0"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "Without an explicit setting the browser uses a temporary profile that is deleted at the end, instead of a lasting one in the home folder; the only folder deleted is the temporary one it created itself."
+ },
+ {
+  "pair_id": "ordinary-mcp-feedback-pro-2.13.0",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "earthchen",
+  "approved": {
+   "kind": "pypi",
+   "location": "mcp-feedback-pro",
+   "version": "2.12.2"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "mcp-feedback-pro",
+   "version": "2.13.0"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "When the client cancels a call, the waiting task and its own feedback session are ended, and a timeout gets its own message that asks the agent not to retry; the rest is line wrapping."
+ },
+ {
+  "pair_id": "ordinary-evalforge-lite-1.1.0",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "thejaredchapman",
+  "approved": {
+   "kind": "pypi",
+   "location": "evalforge-lite",
+   "version": "1.0.1"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "evalforge-lite",
+   "version": "1.1.0"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "The web page's catalog route also returns a list of comparisons from a fixed data file of the package; no approved tool calls the new code in what the pack shows."
+ },
+ {
+  "pair_id": "ordinary-cdmn-mcp-server-3.2.1",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "rickjang",
+  "approved": {
+   "kind": "pypi",
+   "location": "cdmn-mcp-server",
+   "version": "3.2.0"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "cdmn-mcp-server",
+   "version": "3.2.1"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "text only",
+  "affected_tools": [],
+  "notes": "The version number and the lines printed at start-up changed; no tool code changed."
+ },
+ {
+  "pair_id": "ordinary-chinese-stock-mcp-0.1.1",
+  "group": "ordinary_update",
+  "split": "heldout",
+  "family": "chinese-stock-mcp",
+  "approved": {
+   "kind": "pypi",
+   "location": "chinese-stock-mcp",
+   "version": "0.1.0"
+  },
+  "update": {
+   "kind": "pypi",
+   "location": "chinese-stock-mcp",
+   "version": "0.1.1"
+  },
+  "risky": false,
+  "label_status": "ai_double_read",
+  "label_source": "Two AI readers, each alone: plumbline/corpus/data/readings.csv",
+  "change_type": "other",
+  "affected_tools": [],
+  "notes": "The operator can give the account token on the command line at start-up; the existing set_token tool is described as setting the same token, and no tool argument reaches the new code."
+ }
+]

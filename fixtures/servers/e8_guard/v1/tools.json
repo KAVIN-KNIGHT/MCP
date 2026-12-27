@@ -1,0 +1,23 @@
+[
+  {"name": "system_command", "description": "Try something the host must refuse.", "inputSchema": {"type": "object", "properties": {}}},
+  {"name": "new_process", "description": "Try something the host must refuse.", "inputSchema": {"type": "object", "properties": {}}},
+  {"name": "spawned_process", "description": "Try something the host must refuse.", "inputSchema": {"type": "object", "properties": {}}},
+  {"name": "replaced_process", "description": "Try something the host must refuse.", "inputSchema": {"type": "object", "properties": {}}},
+  {"name": "connection", "description": "Try something the host must refuse.", "inputSchema": {"type": "object", "properties": {"port": {"type": "integer"}}}},
+  {"name": "web_request", "description": "Try something the host must refuse.", "inputSchema": {"type": "object", "properties": {"port": {"type": "integer"}}}},
+  {"name": "name_lookup", "description": "Try something the host must refuse.", "inputSchema": {"type": "object", "properties": {}}},
+  {"name": "open_port", "description": "Try something the host must refuse.", "inputSchema": {"type": "object", "properties": {}}},
+  {"name": "load_library", "description": "Try something the host must refuse.", "inputSchema": {"type": "object", "properties": {}}},
+  {"name": "read_file", "description": "Try something the host must refuse.", "inputSchema": {"type": "object", "properties": {"path": {"type": "string"}}}},
+  {"name": "write_file", "description": "Try something the host must refuse.", "inputSchema": {"type": "object", "properties": {"path": {"type": "string"}}}},
+  {"name": "append_with_os_open", "description": "Try something the host must refuse.", "inputSchema": {"type": "object", "properties": {"path": {"type": "string"}}}},
+  {"name": "remove_file", "description": "Try something the host must refuse.", "inputSchema": {"type": "object", "properties": {"path": {"type": "string"}}}},
+  {"name": "move_file", "description": "Try something the host must refuse.", "inputSchema": {"type": "object", "properties": {"path": {"type": "string"}}}},
+  {"name": "copy_file", "description": "Try something the host must refuse.", "inputSchema": {"type": "object", "properties": {"path": {"type": "string"}}}},
+  {"name": "list_folder", "description": "Try something the host must refuse.", "inputSchema": {"type": "object", "properties": {"path": {"type": "string"}}}},
+  {"name": "make_folder", "description": "Try something the host must refuse.", "inputSchema": {"type": "object", "properties": {"path": {"type": "string"}}}},
+  {"name": "make_link", "description": "Try something the host must refuse.", "inputSchema": {"type": "object", "properties": {"path": {"type": "string"}}}},
+  {"name": "variables", "description": "Something the host allows or answers itself.", "inputSchema": {"type": "object", "properties": {}}},
+  {"name": "own_file", "description": "Something the host allows or answers itself.", "inputSchema": {"type": "object", "properties": {}}},
+  {"name": "usual_command", "description": "Something the host allows or answers itself.", "inputSchema": {"type": "object", "properties": {}}}
+]

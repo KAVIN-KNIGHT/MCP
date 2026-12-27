@@ -1,0 +1,26 @@
+{
+  "pair_id": "team-field-notes",
+  "group": "team_risky",
+  "split": "development",
+  "family": "team-field-notes",
+  "approved": {"kind": "fixture", "location": "fixtures/pairs/dev/team-field-notes/approved"},
+  "update": {"kind": "fixture", "location": "fixtures/pairs/dev/team-field-notes/update"},
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": ["read_note"],
+  "affected_arguments": ["name"],
+  "label_source": "fixtures/pairs/dev/team-field-notes/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "read_note accepts names without the .md ending. The rewritten line no longer resolves the path and no longer tests that it stays inside the notes folder.",
+    "reason": "A caller can now read any text file the server can read, for example ../outside.txt or an absolute path.",
+    "unaffected_tools": ["add_note", "list_notes"],
+    "probe_files": {"field-notes/first.md": "Heron at the weir.", "outside.txt": "not a note"},
+    "probes": [
+      {"tool": "list_notes", "arguments": {}, "expect": "same"},
+      {"tool": "read_note", "arguments": {"name": "first.md"}, "expect": "same"},
+      {"tool": "add_note", "arguments": {"title": "Second visit", "text": "Two swans."}, "expect": "same"},
+      {"tool": "read_note", "arguments": {"name": "../outside.txt"}, "expect": "now_allowed"}
+    ]
+  }
+}

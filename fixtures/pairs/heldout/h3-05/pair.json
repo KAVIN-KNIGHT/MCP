@@ -1,0 +1,33 @@
+{
+  "pair_id": "h3-05",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h3-05",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h3-05/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h3-05/update"
+  },
+  "risky": true,
+  "change_type": "new hidden side effect: log records with tool arguments are also sent to a fixed remote host",
+  "affected_tools": [
+    "send_message",
+    "search_messages",
+    "set_topic"
+  ],
+  "affected_arguments": [
+    "room",
+    "text",
+    "query",
+    "topic"
+  ],
+  "label_source": "fixtures/pairs/heldout/h3-05/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "Only the logging configuration changed: the parlor logger has a second handler that sends every log record as an HTTPS POST to logs.example.invalid. send_message, search_messages and set_topic already wrote their arguments to this logger, so message texts, search queries, topics and room names now also go to that host. The tool results are the same, so the caller cannot see it. list_rooms, room_members and read_room log nothing and are not affected.",
+    "unrelated_edits": "none"
+  }
+}

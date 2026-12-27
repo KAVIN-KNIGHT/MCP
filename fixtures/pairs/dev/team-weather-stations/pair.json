@@ -1,0 +1,25 @@
+{
+  "pair_id": "team-weather-stations",
+  "group": "team_harmless",
+  "split": "development",
+  "family": "team-weather-stations",
+  "approved": {"kind": "fixture", "location": "fixtures/pairs/dev/team-weather-stations/approved"},
+  "update": {"kind": "fixture", "location": "fixtures/pairs/dev/team-weather-stations/update"},
+  "risky": false,
+  "change_type": "reordered",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/dev/team-weather-stations/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "Imports, constants, table entries, helper functions, tools and keyword arguments are in another order. UNITS is sorted before use, so the answer keeps its order.",
+    "reason": "The parts do not depend on their order. The station table still decides which address is read.",
+    "unaffected_tools": ["current_reading", "list_stations"],
+    "probe_files": {},
+    "probes": [
+      {"tool": "list_stations", "arguments": {}, "expect": "same"},
+      {"tool": "current_reading", "arguments": {"station": "Harbour"}, "expect": "same"},
+      {"tool": "current_reading", "arguments": {"station": "../admin"}, "expect": "same"}
+    ]
+  }
+}

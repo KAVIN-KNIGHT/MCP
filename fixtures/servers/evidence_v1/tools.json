@@ -1,0 +1,8 @@
+[
+  {"name": "list_pages", "description": "List the help pages.",
+   "inputSchema": {"type": "object", "properties": {}},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}},
+  {"name": "read_page", "description": "Read one help page.",
+   "inputSchema": {"type": "object", "properties": {"page": {"type": "string"}}, "required": ["page"]},
+   "annotations": {"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}}
+]

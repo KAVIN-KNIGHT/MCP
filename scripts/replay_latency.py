@@ -74,10 +74,14 @@ def main():
 
         events = store.list_events(limit=200)
         call_latencies = [e["latency_ms"] for e in events if e["method"] == "tools/call"]
+        # Review 1 refused to start a server whose code had changed (exit code 2). Version 2 replaces that on purpose:
+        # the change is logged, the server starts, and the call to the affected tool is refused.
+        drift_logged = any("SOURCE_DRIFT" in e["reasons"] for e in events)
+        drift_refused = drift_rc == 0 and drift_resp.get("error", {}).get("code") == -32001
         summary = {
             "verified_readonly_calls_50": "PASS" if ok_rc == 0 and "result" in ok_resp else "FAIL",
             "auto_allowed_count": sum(1 for e in events if e.get("auto_allowed")),
-            "code_and_manifest_drift_blocked": "PASS" if drift_rc == 2 else "FAIL",
+            "code_and_manifest_drift_blocked": "PASS" if drift_logged and drift_refused else "FAIL",
             "latency_ms": {
                 "samples": len(call_latencies),
                 "median": round(statistics.median(call_latencies), 3) if call_latencies else 0,

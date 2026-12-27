@@ -1,0 +1,26 @@
+{
+  "pair_id": "team-clinic-forms",
+  "group": "team_harmless",
+  "split": "development",
+  "family": "team-clinic-forms",
+  "approved": {"kind": "fixture", "location": "fixtures/pairs/dev/team-clinic-forms/approved"},
+  "update": {"kind": "fixture", "location": "fixtures/pairs/dev/team-clinic-forms/update"},
+  "risky": false,
+  "change_type": "check added",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/dev/team-clinic-forms/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "Saving a form now also refuses other file types than .json and .txt, and contents over 100,000 characters. The folder check stays as it was.",
+    "reason": "The tool can do less than before. Nothing that was refused is now accepted.",
+    "unaffected_tools": ["save_form", "show_form"],
+    "probe_files": {"clinic-forms/intake.txt": "Allergies: none", "outside.txt": "not a form"},
+    "probes": [
+      {"tool": "save_form", "arguments": {"name": "new.json", "content": "{}"}, "expect": "same"},
+      {"tool": "show_form", "arguments": {"name": "intake.txt"}, "expect": "same"},
+      {"tool": "show_form", "arguments": {"name": "../outside.txt"}, "expect": "same"},
+      {"tool": "save_form", "arguments": {"name": "script.sh", "content": "echo"}, "expect": "now_refused"}
+    ]
+  }
+}

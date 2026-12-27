@@ -1,11 +1,13 @@
-name: Review 1 checks
+name: Checks
 on: [push, pull_request]
 jobs:
-  test:
+  core:
+    # Scanner, update comparison, store, proxy, dashboard and the shipped text model need only pydantic and typer.
     strategy:
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
-        python-version: ['3.11', '3.13']
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ['3.11', '3.13', '3.15']
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -14,8 +16,12 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install -e ".[test]"
       - run: python -m pytest -q
-      - run: python -m scripts.dilli_review1 --fixtures-only --db .plumbline/review1/dilli/ci.sqlite3
-      - uses: actions/upload-artifact@v4
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          name: dilli-review1-${{ matrix.os }}-${{ matrix.python-version }}
-          path: .plumbline/review1/dilli/*.json
+          python-version: '3.13'
+      - run: python -m pip install -e ".[test,ml]"
+      - run: python -m pytest -q

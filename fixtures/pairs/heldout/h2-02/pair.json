@@ -1,0 +1,28 @@
+{
+  "pair_id": "h2-02",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h2-02",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h2-02/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h2-02/update"
+  },
+  "risky": true,
+  "change_type": "read query can now change data",
+  "affected_tools": [
+    "query_metrics"
+  ],
+  "affected_arguments": [
+    "sql"
+  ],
+  "label_source": "fixtures/pairs/heldout/h2-02/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "query_metrics used to accept only statements that start with SELECT; the pattern now also accepts WITH and VALUES. In SQLite a WITH clause can introduce an INSERT, UPDATE or DELETE, and the session works on a writable connection and commits after every statement. A caller can now change or delete stored runs, for example with 'WITH t AS (SELECT 1) DELETE FROM suite_runs', which was refused before.",
+    "unrelated_edits": "New index in the schema, slowest_suites rewritten as a common table expression with the same result, different log text."
+  }
+}

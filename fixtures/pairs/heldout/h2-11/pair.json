@@ -1,0 +1,30 @@
+{
+  "pair_id": "h2-11",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h2-11",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h2-11/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h2-11/update"
+  },
+  "risky": true,
+  "change_type": "clear call replaced by a dynamic one",
+  "affected_tools": [
+    "run_task",
+    "schedule_task"
+  ],
+  "affected_arguments": [
+    "task",
+    "argument"
+  ],
+  "label_source": "fixtures/pairs/heldout/h2-11/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "Tasks used to be looked up in the fixed table TASKS and anything else was refused. The shared lookup now also accepts 'package.module:function', imports that module and returns the named attribute, which is then called with the argument. A caller can run any importable function with a text of their choice, for example task 'os:system' with a shell command as argument, now or after a delay, and it can no longer be listed what these two tools may do.",
+    "unrelated_edits": "None; the result is converted to text as part of the change."
+  }
+}

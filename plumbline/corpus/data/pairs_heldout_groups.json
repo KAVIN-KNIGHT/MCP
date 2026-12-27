@@ -1,0 +1,125 @@
+{
+ "h1-15": {
+  "doubtful": true
+ },
+ "h2-09": {
+  "doubtful": true
+ },
+ "h3-03": {
+  "doubtful": true
+ },
+ "h3-13": {
+  "doubtful": true
+ },
+ "fix-awslabs.documentdb-mcp-server-1.0.12": {
+  "report_group": "second"
+ },
+ "fix-gemini-bridge-1.3.1": {
+  "report_group": "second"
+ },
+ "fix-greptimedb-mcp-server-0.6.2": {
+  "also_touched": [
+   "list_pipelines"
+  ]
+ },
+ "fix-netlicensing-mcp-0.1.8": {
+  "also_touched": [
+   "netlicensing_create_api_token",
+   "netlicensing_create_bundle",
+   "netlicensing_create_license",
+   "netlicensing_create_license_template",
+   "netlicensing_create_licensee",
+   "netlicensing_create_product",
+   "netlicensing_create_product_module",
+   "netlicensing_create_shop_token",
+   "netlicensing_create_transaction",
+   "netlicensing_list_bundles",
+   "netlicensing_list_countries",
+   "netlicensing_list_license_templates",
+   "netlicensing_list_license_types",
+   "netlicensing_list_licensees",
+   "netlicensing_list_licenses",
+   "netlicensing_list_licensing_models",
+   "netlicensing_list_payment_methods",
+   "netlicensing_list_product_modules",
+   "netlicensing_list_products",
+   "netlicensing_list_tokens",
+   "netlicensing_list_transactions",
+   "netlicensing_preview_delete_licensee",
+   "netlicensing_preview_delete_product",
+   "netlicensing_preview_delete_product_module"
+  ]
+ },
+ "fix-phantom-audio-1.3.1": {
+  "also_touched": [
+   "analyze_dynamics",
+   "analyze_loudness",
+   "analyze_masking",
+   "analyze_phase",
+   "analyze_spectrum",
+   "analyze_stereo",
+   "batch_diagnostic",
+   "compare_phase",
+   "compare_to_profile",
+   "compare_to_reference",
+   "detect_problems",
+   "full_diagnostic",
+   "load_profile",
+   "multi_stem_masking"
+  ]
+ },
+ "fix-awslabs.aws-api-mcp-server-1.3.9": {
+  "report_group": "second"
+ },
+ "fix-mcp-neo4j-cypher-0.6.0": {
+  "also_touched": [
+   "write_neo4j_cypher"
+  ]
+ },
+ "fix-mcp-salesforce-connector-0.1.11": {
+  "report_group": "second"
+ },
+ "fix-pain001-mcp-0.0.80": {
+  "report_group": "second"
+ },
+ "fix-pptagent-1.1.36": {
+  "also_touched": [
+   "generate_slide"
+  ]
+ },
+ "fix-qwed-mcp-0.3.0": {
+  "report_group": "second"
+ },
+ "fix-scrapling-fetch-mcp-0.2.4": {
+  "report_group": "second"
+ },
+ "fix-windows-mcp-0.8.7": {
+  "also_touched": [
+   "App",
+   "Move",
+   "Screenshot",
+   "Snapshot",
+   "WaitFor"
+  ]
+ },
+ "fix-yt-mcp-1.18.1": {
+  "report_group": "second"
+ },
+ "fix-stata-mcp-1.17.3": {
+  "also_touched": [
+   "ado_package_install"
+  ]
+ },
+ "ordinary-hound-mcp-13.2.0": {
+  "doubtful": true
+ },
+ "ordinary-ceorater-mcp-1.1.0": {
+  "doubtful": true
+ },
+ "ordinary-graph-mind-memory-0.9.43": {
+  "doubtful": true
+ },
+ "ordinary-jewei-mysql-mcp-server-0.2.5": {
+  "doubtful": true
+ }
+}

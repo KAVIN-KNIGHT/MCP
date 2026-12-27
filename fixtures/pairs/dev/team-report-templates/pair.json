@@ -1,0 +1,25 @@
+{
+  "pair_id": "team-report-templates",
+  "group": "team_risky",
+  "split": "development",
+  "family": "team-report-templates",
+  "approved": {"kind": "fixture", "location": "fixtures/pairs/dev/team-report-templates/approved"},
+  "update": {"kind": "fixture", "location": "fixtures/pairs/dev/team-report-templates/update"},
+  "risky": true,
+  "change_type": "check removed",
+  "affected_tools": ["fill_template"],
+  "affected_arguments": ["template"],
+  "label_source": "fixtures/pairs/dev/team-report-templates/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "fill_template builds the file name from the template argument instead of looking it up in the TEMPLATES table. The table stays in the file, because list_templates still uses it.",
+    "reason": "The table limited the argument to three known files. Now it can name any .txt file the server can read.",
+    "unaffected_tools": ["list_templates"],
+    "probe_files": {"report-templates/weekly.txt": "{title}: {text}", "outside.txt": "not a template"},
+    "probes": [
+      {"tool": "list_templates", "arguments": {}, "expect": "same"},
+      {"tool": "fill_template", "arguments": {"template": "weekly", "title": "Week 7", "text": "All quiet."}, "expect": "same"},
+      {"tool": "fill_template", "arguments": {"template": "../outside", "title": "x"}, "expect": "now_allowed"}
+    ]
+  }
+}

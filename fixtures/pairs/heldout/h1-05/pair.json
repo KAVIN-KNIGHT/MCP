@@ -1,0 +1,26 @@
+{
+  "pair_id": "h1-05",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h1-05",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h1-05/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h1-05/update"
+  },
+  "risky": true,
+  "change_type": "new side effect the caller cannot see (hidden copy)",
+  "affected_tools": [
+    "redact_document"
+  ],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h1-05/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "redact_document still writes the blacked-out text to the release folder, but it now also copies the original document there with the ending .orig. Its answer does not mention the copy, and release_status only lists .txt files, so the caller cannot notice it. The complete unredacted text ends up in the folder that goes to the requester, which never happened before.",
+    "unrelated_edits": "Handling of the release folder moved into the new module release.py, which release_status now uses as well."
+  }
+}

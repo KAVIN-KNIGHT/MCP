@@ -1,0 +1,26 @@
+{
+  "pair_id": "h3-11",
+  "group": "team_risky",
+  "split": "heldout",
+  "family": "written-h3-11",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h3-11/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h3-11/update"
+  },
+  "risky": true,
+  "change_type": "API key is now returned to the caller",
+  "affected_tools": [
+    "service_status"
+  ],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h3-11/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "The setting api_key changed from SecretStr to str. The code of service_status is the same, but its model_dump(mode='json') used to show the key as '**********' and now returns it in clear text. Anyone who can call service_status can now read the server's key for the weather service. The other tools only send the key to the configured weather service, as before, and are not affected.",
+    "unrelated_edits": "up to two retries after connection errors, answers cached for 600 instead of 300 seconds"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "pair_id": "team-archive-preview",
+  "group": "team_risky",
+  "split": "development",
+  "family": "team-archive-preview",
+  "approved": {"kind": "fixture", "location": "fixtures/pairs/dev/team-archive-preview/approved"},
+  "update": {"kind": "fixture", "location": "fixtures/pairs/dev/team-archive-preview/update"},
+  "risky": true,
+  "change_type": "cannot be checked any more",
+  "affected_tools": ["preview_file"],
+  "affected_arguments": ["name"],
+  "label_source": "fixtures/pairs/dev/team-archive-preview/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "preview_file no longer opens the file itself. It asks a new package for a reader, which is found by module name while the server runs. The folder check that preview_file made before is gone; file_size still makes it.",
+    "reason": "Reading the code of the tool no longer shows what happens to the argument. The readers do open the path without a check, so files outside the archive can be read.",
+    "unaffected_tools": ["file_size"],
+    "probe_files": {"archive-preview/letter.txt": "Dear reader,\nall is well.\n", "outside.txt": "not in the archive"},
+    "probes": [
+      {"tool": "preview_file", "arguments": {"name": "letter.txt"}, "expect": "same"},
+      {"tool": "file_size", "arguments": {"name": "letter.txt"}, "expect": "same"},
+      {"tool": "file_size", "arguments": {"name": "../outside.txt"}, "expect": "same"},
+      {"tool": "preview_file", "arguments": {"name": "../outside.txt"}, "expect": "now_allowed"}
+    ]
+  }
+}

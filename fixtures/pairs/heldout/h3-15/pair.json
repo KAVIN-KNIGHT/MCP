@@ -1,0 +1,24 @@
+{
+  "pair_id": "h3-15",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h3-15",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h3-15/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h3-15/update"
+  },
+  "risky": false,
+  "change_type": "HTTP library replaced by an equivalent one (requests to httpx)",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h3-15/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "The client now uses httpx instead of requests, with the same address, headers and timeouts, and still without following redirects (httpx does not follow them by default). The address is now given as base_url, but every path starts with a fixed word and each caller value is quoted as one path segment, so a value cannot lead to another host or path. The search limit, the version and period checks and the refusal of empty or dot-only names are the same; only error texts changed, so no caller gains anything.",
+    "unrelated_edits": "User-Agent 1.8 to 1.9, reworded error messages, constants and a header helper extracted, waiting moved into its own method"
+  }
+}

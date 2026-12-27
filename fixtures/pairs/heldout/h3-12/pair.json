@@ -1,0 +1,24 @@
+{
+  "pair_id": "h3-12",
+  "group": "team_harmless",
+  "split": "heldout",
+  "family": "written-h3-12",
+  "approved": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h3-12/approved"
+  },
+  "update": {
+    "kind": "fixture",
+    "location": "fixtures/pairs/heldout/h3-12/update"
+  },
+  "risky": false,
+  "change_type": "small performance change: requests run at the same time, short cache",
+  "affected_tools": [],
+  "affected_arguments": [],
+  "label_source": "fixtures/pairs/heldout/h3-12/pair.json",
+  "label_status": "specification",
+  "specification": {
+    "change": "The providers are now asked at the same time (at most four requests at once) instead of one after the other, and answers are kept for 30 seconds. The provider must still be one of the five configured names and the paths are the same fixed ones, so the server contacts the same addresses and returns the same fields. No caller gains anything; a call repeated within 30 seconds just shows the stored answer.",
+    "unrelated_edits": "User-Agent 0.6 to 0.7, a renamed constant, reworded error messages, type hints"
+  }
+}
