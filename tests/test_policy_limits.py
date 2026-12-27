@@ -62,6 +62,25 @@ def test_links_are_followed(place, text, reason):
     assert check_arguments([kept(place / "notes")], {"name": str(place / "notes" / text)}) in (reason, "LINK_OUTSIDE_FOLDER" if reason else "")
 
 
+def test_an_outside_link_is_checked_before_parent_normalisation(tmp_path, monkeypatch):
+    """Exercise Windows' lexical collapse even on accounts without symlink rights."""
+    notes, outside = tmp_path / "notes", tmp_path / "outside"
+    notes.mkdir()
+    outside.mkdir()
+    realpath = os.path.realpath
+
+    def resolved(path):
+        if Path(path) == notes / "link":
+            return str(outside)
+        return realpath(path)
+
+    monkeypatch.setattr(os.path, "realpath", resolved)
+    limit = kept(notes)
+    limit.limit.joined = True
+    assert check_arguments([limit], {"name": "link/../today.txt"}) == "LINK_OUTSIDE_FOLDER"
+    assert check_arguments([limit], {"name": "work/../today.txt"}) == ""
+
+
 def test_a_folder_that_is_itself_a_link(place):
     (place / "alias").symlink_to(place / "notes", target_is_directory=True)
     assert check_arguments([kept(place / "alias")], {"name": "today.txt"}) == ""

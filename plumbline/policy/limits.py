@@ -151,8 +151,18 @@ def check_links(value: str, folder: Path, working: Path | None, *, only_reads: b
         here = folder.is_dir()
         root = os.path.realpath(folder)
         for text in _spellings(value):
-            if here and not _inside(os.path.realpath(os.path.join(folder, text)), root):
-                return "LINK_OUTSIDE_FOLDER"
+            if here:
+                target = Path(os.path.join(folder, text))
+                if not target.is_relative_to(folder):
+                    return "LINK_OUTSIDE_FOLDER"
+                # Windows can collapse link/.. before realpath follows the
+                # link. Check each prefix so an outside link cannot disappear
+                # during that normalisation and revive an approved limit.
+                prefix = folder
+                for part in target.relative_to(folder).parts:
+                    prefix = prefix / part
+                    if not _inside(os.path.realpath(prefix), root):
+                        return "LINK_OUTSIDE_FOLDER"
             if working is None or os.path.isabs(text):
                 continue
             # The server may use a bare name as it is instead of joining it to the folder. Reading a name that does
