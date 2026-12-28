@@ -165,7 +165,7 @@ for the experiments, as text and only when you call it.
 | `plumbline/store`, `service.py` | Versions, decisions and the rules for what may run |
 | `plumbline/proxy`, `policy` | Sits between client and server and enforces the decisions |
 | `plumbline/dashboard`, `cli` | Browser and command line |
-| `plumbline/ml`, `fusion` | Text model and combined risk score |
+| `plumbline/ml`, `fusion` | Text model; combined score (experiments only) |
 | `plumbline/corpus`, `attacks`, `evalkit` | Test data, scripted attacks and experiments |
 | `fixtures` | Harmless servers and version pairs written for this project |
 | `docs_src` | Evaluation rules and the guide for labelling |

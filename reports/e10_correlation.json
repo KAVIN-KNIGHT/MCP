@@ -2,24 +2,24 @@
  "experiment": "E10",
  "title": "E10 session correlation (optional)",
  "question": "Does a bounded memory of the session find harmful chains of allowed calls, and how many wanted calls does it question?",
- "created_at": "2026-12-27T04:12:09.862856+00:00",
+ "created_at": "2026-12-28T04:59:14.243207+00:00",
  "versions": {
   "python": "3.13.18",
   "platform": "Darwin 25.6.0 arm64",
   "pydantic": "2.14.4",
   "numpy": "2.5.5",
   "scikit-learn": "1.10.0",
-  "commit": "5bee668f21295961c4765146777529d689f9914f",
+  "commit": "83d3760b9a12d56b2def9b9d5cfb54a90c4c36e0",
   "uncommitted_changes": "yes"
  },
  "seed": 20261225,
  "digests": {
   "plumbline/static": "sha256:e260b934aefea73d24b46da99d570a3133ff4f602693ecf7d2fc4d985d5fa80d",
-  "plumbline/policy": "sha256:23232bea3f34613e4f31566e959fb90763cfd8c624da8ef9a251253df8e9c74d",
+  "plumbline/policy": "sha256:700f57fb7671270ba867a2797140ebcaa07f8e5c90b96d426b311eb0a62aaa4d",
   "plumbline/proxy": "sha256:badfc028c90a48c5e24cd34395bc7d1a56c0c52ea460c12c3d0404df62ccf3c0",
   "plumbline/store": "sha256:52882088436bee259b3b5cfe03be5d7190a767c49b2074b7fd8b6739032d0503",
   "plumbline/attacks": "sha256:4b8d55391b2db08ab92c5e3d21fed7fce30472bbb212393d10b718424cd2ed6f",
-  "plumbline/evalkit": "sha256:f9b75b4203efcee1a9c6236b9a0bab9ae0a2a62671d551d0c6b17c63ac46a708"
+  "plumbline/evalkit": "sha256:4ca3545fc520fa774d12cf9d249b3172ace273182c97b4ea7d18d65ca34c0cd5"
  },
  "store": "Store (one SQLite file in a temporary folder)",
  "text_scorer": "text-tfidf-lr-v1, threshold 0.137",
@@ -248,7 +248,7 @@
   "One server is used. A proxy sees one server, so a chain that reads with one and sends with another stays invisible."
  ],
  "errors": [],
- "seconds": 14.9,
+ "seconds": 15.5,
  "every_session": {
   "correlation off": [
    {

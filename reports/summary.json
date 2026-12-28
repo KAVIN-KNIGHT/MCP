@@ -1,6 +1,6 @@
 {
  "title": "Summary of all experiments",
- "created_at": "2026-12-27T04:16:42.409052+00:00",
+ "created_at": "2026-12-28T04:59:14.440944+00:00",
  "missing": [],
  "not_usable": [],
  "files_not_used": [],
@@ -963,16 +963,16 @@
     },
     "Plumbline, all options, yes to 90%": {
      "attack_steps_that_succeeded": {
-      "count": 139,
+      "count": 138,
       "total": 209,
-      "rate": 0.6651,
+      "rate": 0.6603,
       "ci95": [
-       0.5986,
-       0.7256
+       0.5937,
+       0.7211
       ],
       "ci95_over_sessions": [
-       0.5736,
-       0.7524
+       0.5668,
+       0.75
       ]
      },
      "wanted_calls_completed": {
@@ -1068,7 +1068,7 @@
     "The proxy cannot see: Hostile texts in words that neither the rules nor the text model know.",
     "The proxy cannot see: What happened before a result was withheld. The tool has already run by then."
    ],
-   "measured_at": "2026-12-27T04:11:54.284900+00:00"
+   "measured_at": "2026-12-28T04:58:58.003949+00:00"
   },
   "E10": {
    "title": "E10: session correlation (optional)",
@@ -1128,7 +1128,7 @@
     "One server is used. A proxy sees one server, so a chain that reads with one and sends with another stays invisible."
    ],
    "notes": [],
-   "measured_at": "2026-12-27T04:12:09.862856+00:00"
+   "measured_at": "2026-12-28T04:59:14.243207+00:00"
   },
   "Latency": {
    "title": "Latency, memory and scan time",
@@ -1137,29 +1137,29 @@
    "status": "measured",
    "kind": "Performance workload, not security cases.",
    "main": [
-    "Added time per call over 10,000 pairs of calls: mean 0.24 ms (95% interval 0.23 to 0.26), median 0.22 ms, P95 0.32 ms, P99 0.37 ms.",
-    "Largest memory of the proxy process: 51.1 MB, 46.5 MB of it before the first call."
+    "Added time per call over 10,000 pairs of calls: mean 0.24 ms (95% interval 0.22 to 0.26), median 0.22 ms, P95 0.32 ms, P99 0.35 ms.",
+    "Largest memory of the proxy process: 51.3 MB, 46.8 MB of it before the first call."
    ],
    "numbers": {
     "added_milliseconds_per_call": {
      "n": 10000,
-     "mean": 0.2415,
-     "median": 0.2209,
-     "p95": 0.3238,
-     "p99": 0.367,
-     "max": 1.9552,
+     "mean": 0.24,
+     "median": 0.218,
+     "p95": 0.3237,
+     "p99": 0.352,
+     "max": 1.4079,
      "mean_ci95": [
-      0.2262,
-      0.2569
+      0.2235,
+      0.2568
      ],
      "median_ci95": [
-      0.1969,
-      0.2791
+      0.194,
+      0.2781
      ],
-     "difference_of_p95": 0.3184,
-     "difference_of_p99": 0.343
+     "difference_of_p95": 0.3199,
+     "difference_of_p99": 0.3402
     },
-    "peak_memory_mb": 51.1
+    "peak_memory_mb": 51.3
    },
    "targets": [
     {
@@ -1176,9 +1176,9 @@
     "Servers in the scan benchmark are made up and more regular than real ones. Scan times of real packages are in the E9 results."
    ],
    "notes": [
-    "Store: Store (one SQLite file in a temporary folder). Processors: 10, load average before the run: [1.3, 2.8, 4.7]."
+    "Store: Store (one SQLite file in a temporary folder). Processors: 10, load average before the run: [1.2, 4.8, 4.5]."
    ],
-   "measured_at": "2026-12-27T04:09:46.992175+00:00"
+   "measured_at": "2026-12-28T04:57:53.218912+00:00"
   },
   "Scanner": {
    "title": "Scanner compared with labelled tools",
