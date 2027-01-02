@@ -15,7 +15,7 @@ import sys
 import tempfile
 import threading
 import unicodedata
-from typing import Sequence
+from collections.abc import Mapping, Sequence
 
 from plumbline.proxy.command import PYTHON
 from plumbline.proxy.wire import LineReader, Output, TooLong
@@ -34,12 +34,13 @@ if not os.read(0, 1):
 
 
 class ServerProcess:
-    def __init__(self, command: Sequence[str], limit: int):
+    def __init__(self, command: Sequence[str], limit: int, *, environment: Mapping[str, str] | None = None, pass_on: Sequence[int] = ()):
+        """`environment` instead of this process's own; `pass_on`: open files the server may use, too."""
         group = {"start_new_session": True} if POSIX else {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP}
         self._cache = tempfile.mkdtemp(prefix="plumbline-")          # readable for this user only
         try:
             self.child = subprocess.Popen(with_cache(command, self._cache), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0,
-                                          env={**os.environ, "PYTHONPYCACHEPREFIX": self._cache}, **group)
+                                          env={**(os.environ if environment is None else environment), "PYTHONPYCACHEPREFIX": self._cache}, pass_fds=tuple(pass_on), **group)
         except BaseException:
             shutil.rmtree(self._cache, ignore_errors=True)
             raise

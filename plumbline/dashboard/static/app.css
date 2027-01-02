@@ -336,3 +336,4 @@ dialog dl:not(.was-now) { display: grid; grid-template-columns: 108px minmax(0, 
 }
 @media (prefers-reduced-motion: no-preference) { .button, .rail a { transition: background-color .12s, border-color .12s; } }
 @media (forced-colors: active) { .meter i[data-fill="on"], .meter i[data-fill="gained"], .split-bar i, .rate-bar i, .histogram i { forced-color-adjust: none; } .rail a[aria-current] { outline: 2px solid Highlight; } }
+.tick-list li[data-tool] { display: flex; align-items: center; gap: 10px; padding: 8px 12px; }

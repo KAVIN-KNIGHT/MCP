@@ -20,6 +20,8 @@ from typing import Any, Iterator, Sequence
 
 from plumbline.common.protocols import Service, TextScorer
 from plumbline.common.schemas import PolicyConfig
+from plumbline.confine import sandbox
+from plumbline.confine.twin import Twins
 from plumbline.proxy.audit import EventLog
 from plumbline.proxy.process import ServerProcess, printable
 from plumbline.proxy.responses import TextCheck
@@ -38,12 +40,13 @@ EXIT_S = 1.5                # how long an idle server may take to exit; clients 
 
 def run_stdio(command: Sequence[str], server_id: str, store_path: str | Path | Any, input_stream=None, output_stream=None, *,
               source: str | Path | None = None, policy: PolicyConfig | None = None, text_scorer: TextScorer | None = None,
-              service: Service | None = None) -> int:
+              service: Service | None = None, approved_limits: bool = False) -> int:
     """Run a server behind the proxy until the client leaves or the server stops.
 
     `store_path` is a database file, or a store object. `source` is the folder with the server's code; without it, the
     last command argument is used if it is a folder. Nothing may have been read from `input_stream` before. Protocol
-    messages go to `output_stream` only, notes to stderr. Returns the server's exit code, or 2 if it was not started.
+    messages go to `output_stream` only, notes to stderr. `approved_limits`: stopped tools may run in a locked copy of the
+    server that reaches no more than their approved version could, see plumbline.confine. Returns the server's exit code, or 2 if it was not started.
     """
     command, policy = list(command), policy or PolicyConfig()
     notes = Output(_descriptor(sys.stderr), "plumbline-notes", limit=1_000_000)
@@ -68,6 +71,9 @@ def run_stdio(command: Sequence[str], server_id: str, store_path: str | Path | A
                 raise Refused("LOG_UNAVAILABLE", "The log cannot be written, so the server is not started.")
             if start.message:
                 say(start.message)
+            if approved_limits and not sandbox.available():
+                say("This system has no sandbox Plumbline can use, so stopped tools stay stopped.")
+                approved_limits = False
             server = _launch(start, policy)
         except Refused as refusal:
             if log is not None:
@@ -82,7 +88,7 @@ def run_stdio(command: Sequence[str], server_id: str, store_path: str | Path | A
         wake = threading.Event()
         with _signals(wake) as stopped_by:
             try:
-                return _talk(server, server_id, start, policy, text, log, notes, input_stream, output_stream, wake, stopped_by)
+                return _talk(server, server_id, start, policy, text, log, notes, input_stream, output_stream, wake, stopped_by, approved_limits)
             finally:
                 server.end()
     finally:
@@ -94,9 +100,12 @@ def run_stdio(command: Sequence[str], server_id: str, store_path: str | Path | A
 
 
 def _talk(server: ServerProcess, server_id: str, start: Start, policy: PolicyConfig, text: TextCheck, log: EventLog, notes: Output,
-          input_stream, output_stream, wake: threading.Event, stopped_by: list[int]) -> int:
+          input_stream, output_stream, wake: threading.Event, stopped_by: list[int], approved_limits: bool) -> int:
     output = Output(_descriptor(sys.stdout) if output_stream is None else output_stream, "plumbline-to-client")
-    session = Session(server_id, start.approved, start.watch, start.digest, policy, text, log, server, output)
+    twins = None
+    if approved_limits:
+        twins = Twins(start.command, start.watch.root, policy.max_message_bytes, lambda: _measured(start) == session.checked_code)
+    session = Session(server_id, start.approved, start.watch, start.digest, policy, text, log, server, output, twins)
     client_left, server_left = threading.Event(), threading.Event()
 
     def read(lines: LineReader, handle, ended: threading.Event) -> None:
@@ -120,6 +129,8 @@ def _talk(server: ServerProcess, server_id: str, start: Start, policy: PolicyCon
         return _until_the_end(server, session, log, output, client_left, server_left, wake, stopped_by)
     finally:
         client.stop()
+        if twins:
+            twins.close()
 
 
 def _until_the_end(server: ServerProcess, session: Session, log: EventLog, output: Output, client_left: threading.Event,
@@ -138,7 +149,9 @@ def _until_the_end(server: ServerProcess, session: Session, log: EventLog, outpu
     server.close_input()
     patience = 0.5 if stopped_by or output.broken.is_set() else ANSWER_S
     began = time.monotonic()
-    while not server_left.wait(0.05):
+    while not server_left.wait(0.05) or session.in_limits:
+        if server_left.is_set():
+            time.sleep(0.05)                    # a limited copy may still be working on an answer
         waited = time.monotonic() - began
         if waited > patience or stopped_by and waited > 0.5 or not session.unanswered and waited > EXIT_S:
             break
@@ -177,10 +190,15 @@ def _launch(start: Start, policy: PolicyConfig) -> ServerProcess:
 
 
 def _unchanged(start: Start) -> bool:
+    return _measured(start) == start.digest
+
+
+def _measured(start: Start) -> str | None:
+    """The digest of the code on disk right now. None: it cannot be read."""
     try:
-        return start.watch.measure() == start.digest
+        return start.watch.measure()
     except OSError:
-        return False
+        return None
 
 
 def _open(path: str | Path, opened: list[Store], patience: float) -> Store:

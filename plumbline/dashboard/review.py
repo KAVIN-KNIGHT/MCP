@@ -2,6 +2,7 @@
 import re
 from collections import Counter
 
+from plumbline.causes import Cause, causes
 from plumbline.common.protocols import Service
 from plumbline.common.schemas import ArgumentPath, CapabilityProfile, Finding, ToolDiff, ToolState
 from plumbline.dashboard import definition, sidebyside, wording
@@ -46,6 +47,7 @@ def review(service: Service, records: Records, server_id: str, version_id: int) 
     waiting, running = found["blocked"] + found["review"], found["asked"] + found["approved"] + found["carried"]
     total, whole = sum(found.values()) - found["removed"], _whole_server(snapshot)
     asking = sum(len(snapshot.open(row["id"])) for row in rows if row["group"] == "asked")
+    shared = [] if snapshot.off else [cause for cause in causes(service, server_id, snapshot.record.version_id) if not any(missing(snapshot, tool) for tool in cause.tools)]
     approved_before = any(item.decision == "approved" and item.version_id != version_id for item in snapshot.decisions)
     return {
         "server": server_id, "server_label": wording.name(server_id), "server_note": wording.name_note(server_id), "version": snapshot.record.version_id, "newest": snapshot.newest.version_id,
@@ -54,7 +56,15 @@ def review(service: Service, records: Records, server_id: str, version_id: int) 
         "waiting": waiting, "total": total,
         "hidden": _hidden_change(snapshot, [row["id"] for row in rows if row["group"] in ("blocked", "review")]), "whole": whole,
         "groups": [{"key": key, "label": label, "note": note, "count": found[key]} for key, label, note in GROUPS if found[key]], "tools": rows,
+        "causes": [_cause(cause) for cause in shared], "questions": waiting - sum(len(cause.tools) - 1 for cause in shared),
     }
+
+
+def _cause(cause: Cause) -> dict:
+    """One change that stops several tools, with everything the comparison found. It is the same for each of them."""
+    texts = list(dict.fromkeys(wording.finding_sentence(finding) for finding in by_grade(cause.findings)))
+    return {"key": cause.key, "tools": list(cause.tools), "blocked": cause.grade == "BLOCK", "texts": texts[:MAX_ROWS], "more_texts": max(0, len(texts) - MAX_ROWS),
+            "changed": [wording.one_line(name, 200) for name in cause.changed[:10]], "more_changed": max(0, len(cause.changed) - 10)}
 
 
 def _update(snapshot: Snapshot) -> bool:

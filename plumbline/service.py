@@ -338,6 +338,18 @@ class PlumblineService:
         self._decide(record, chosen, decision, by, reason, request_id, seen)
         return self._one(record, tool)
 
+    def decide_together(self, server_id: str, version_id: int, tools: Sequence[str], decision: str, *, by: str = "user", reason: str = "",
+                        seen: Collection[int] | None = None) -> list[ToolState]:
+        """The same answer for several named tools, saved for each of them, all or none. `seen` as in approve_version()."""
+        if decision == "approved":
+            return self.approve_version(server_id, version_id, list(tools), by=by, reason=reason, seen=seen)
+        if decision != "denied":
+            raise InvalidInput(f'A decision is "approved" or "denied", not {decision!r}')
+        record = self._version(server_id, version_id)
+        chosen = self._chosen(record, self._tools(record, self.store.profile(server_id, version_id)), list(tools))
+        self._decide(record, chosen, decision, by, reason, None, seen)
+        return [self._one(record, name) for name in chosen]
+
     def _decide(self, record: VersionRecord, tools: list[str], decision: str, by: str, reason: str, request_id: int | None, seen: Collection[int] | None) -> None:
         _name("person who decides", by)
         reason = _reason(reason)

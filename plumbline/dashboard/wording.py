@@ -303,6 +303,10 @@ _REASONS = {
     "APPROVAL_CARRIED_OVER": "Approval carried over",
     "VERIFIED_READONLY": "The code confirms that it only reads",
     "KEPT_LIMIT": "Stayed inside the approved limit",
+    "APPROVED_LIMITS": "Ran in a locked copy, inside what the approved version could reach",
+    "OUTSIDE_APPROVED_LIMITS": "Tried to go beyond what the approved version could reach",
+    "LIMITS_NOT_ENOUGH": "Approved limits cannot make up for this update",
+    "LIMITS_UNAVAILABLE": "The locked copy of the server could not be used",
     # The proxy did not let it run, or asked.
     "TOOL_STOPPED": "The tool waits for a decision",
     "OUTSIDE_KEPT_LIMIT": "Outside the approved limit",

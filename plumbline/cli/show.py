@@ -3,6 +3,7 @@ import re
 from collections import Counter
 from collections.abc import Iterable, Sequence
 
+from plumbline.causes import Cause
 from plumbline.cli.render import clean, command, count, listing, name, paragraph, say, table, when
 from plumbline.common.schemas import ApprovalRequest, ArgumentPath, CapabilityProfile, ScanReport, ToolApproval, ToolDiff, ToolProfile, ToolState, UpdateDiffReport, VersionRecord
 from plumbline.store.ledger import WHOLE_SERVER
@@ -157,9 +158,33 @@ def next_steps(server_id: str, version_id: int, waiting: Sequence[ToolState], wh
         say("Accept the start-up code and dependencies for every tool:")
         say(f"  {command('decide', server_id, WHOLE_SERVER, 'approve', '--version', version_id)}{options}")
     tool = waiting[0].tool
+    if len(waiting) > 1:
+        say(f"Tools that wait for the same reason can be decided together: {command('causes', server_id, '--version', version_id)}{options}")
     say(f"{count(len(waiting), 'tool')} stopped. Decide one by one, for example:")
     for answer in ("approve", "deny"):
         say(f"  {command('decide', server_id, tool, answer, '--version', version_id)}{options}")
+
+
+def causes(server_id: str, version_id: int, found: Sequence[Cause], waiting: int, profile: CapabilityProfile | None, around: str = "", options: str = "") -> None:
+    """Tools that wait because of one change, each group with the two commands that answer for all of it."""
+    if not found:
+        say("No two stopped tools wait for exactly the same reason.")
+        return
+    say(f"{count(waiting, 'tool')} stopped, {count(waiting - sum(len(cause.tools) - 1 for cause in found), 'question')}.")
+    if around:
+        paragraph(around)
+    for cause in found:
+        say()
+        say(f"Cause {cause.key}: {cause.grade}, {count(len(cause.tools), 'tool')}")
+        for text in dict.fromkeys(finding.detail for finding in cause.findings):
+            paragraph(clean(text), "  ")
+        paragraph(f"Changed code: {listing(cause.changed)}", "  ")
+        tool = profile.tool(cause.tools[0]) if profile else None
+        if tool:
+            paragraph(f"Each of them can now: {_abilities(tool)}", "  ")
+        paragraph(f"Tools: {', '.join(map(name, cause.tools))}", "  ")       # all of them: this is what a yes covers
+        for answer in ("approve", "deny"):
+            say(f"    {command('decide-cause', server_id, cause.key, answer, '--version', version_id)}{options}")
 
 
 def questions(items: Sequence[ApprovalRequest], options: str = "") -> None:
