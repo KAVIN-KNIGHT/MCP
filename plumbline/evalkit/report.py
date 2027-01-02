@@ -218,7 +218,7 @@ def texts(section: Section, data: dict) -> None:
     section.labels = "" if data.get("protocol", {}).get("human_signoff") else NO_SIGNOFF
 
 
-FUSION = {"size_only": "Number of lines only", "e5_rules": "E5 code, rules", "e5_rules_reach": "E5 code, rules with reach", "e5_learned": "E5 code, learned", "e5_learned_reach": "E5 code, learned with reach",
+FUSION = {"size_only": "Size only (lines, files, tools)", "e5_rules": "E5 code, rules", "e5_rules_reach": "E5 code, rules with reach", "e5_learned": "E5 code, learned", "e5_learned_reach": "E5 code, learned with reach",
           "text_only": "Text model only", "e6_rules_text": "E6 code and fixed text rules", "e6_rules_score": "E6 code, rules and text score", "e6_rules_score_reach": "E6 the same with reach",
           "e7_learned": "E7 learned fusion", "e7_learned_reach": "E7 learned fusion with reach"}
 

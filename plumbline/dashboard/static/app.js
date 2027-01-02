@@ -1,7 +1,7 @@
 // Routing, refreshing and decisions. What the views look like is in views.js and review.js.
 import { h, icon, morph } from "./dom.js";
 import { clock, empty, link, plural } from "./parts.js";
-import { review, severalDialog, WHOLE } from "./review.js";
+import { causeDialog, review, severalDialog, WHOLE } from "./review.js";
 import { activity, overview, results, server } from "./views.js";
 
 const EVERY = 3000;
@@ -45,12 +45,12 @@ async function get(path, params = {}) {
   return data;
 }
 
-async function decide(decision, tools, reason, { confirmed = false, question = null } = {}) {
+async function decide(decision, tools, reason, { confirmed = false, question = null, cause = null } = {}) {
   const { server: serverId, version } = shown.data.review;
   const response = await fetch("/api/decide", {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-Plumbline-Token": TOKEN },
-    body: JSON.stringify({ server: serverId, version, decision, tools, reason, confirmed, question }),
+    body: JSON.stringify({ server: serverId, version, decision, tools, reason, confirmed, question, cause }),
   });
   const data = await response.json();
   if (!response.ok) throw new Problem(response.status, data.error);
@@ -228,6 +228,27 @@ const ACTIONS = {
       await load();
     }
   },
+  cause(button) {
+    button.focus();
+    dialog.replaceChildren(causeDialog(shown.data.review, button.dataset.cause));
+    dialog.showModal();
+  },
+  async "confirm-cause"(button) {
+    const form = dialog.querySelector("form");
+    const tools = [...form.querySelectorAll("[data-tool]")].map((item) => ({ tool: item.dataset.tool, stamp: item.dataset.stamp }));
+    const buttons = form.querySelectorAll('[data-action="confirm-cause"]');
+    for (const item of buttons) item.disabled = true;
+    try {
+      const saved = await decide(button.dataset.decision, tools, form.querySelector('input[name="reason"]').value, { confirmed: true, cause: form.dataset.cause });
+      dialog.close();
+      announce(`${plural(saved.length, "tool")} ${button.dataset.decision}.`);
+      renew = true;
+    } catch (error) {
+      form.querySelector(".form-error").textContent = error instanceof Problem ? error.message : "The dashboard server does not answer. Nothing was saved.";
+      for (const item of buttons) item.disabled = false;
+    }
+    await load();
+  },
   close: (button) => button.closest("dialog").close(),
   words: () => words.showModal(),
   refresh() {
@@ -252,6 +273,7 @@ const ACTIONS = {
 function countTicks() {
   const count = dialog.querySelectorAll('input[name="tool"]:checked').length;
   const button = dialog.querySelector('[data-action="confirm-several"]');
+  if (!button) return;
   button.textContent = count ? `Approve ${count === 1 ? "this tool" : `these ${plural(count, "tool")}`}` : "Tick at least one tool";
   button.disabled = !count;
 }

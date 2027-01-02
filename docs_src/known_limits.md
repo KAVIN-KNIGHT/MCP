@@ -37,3 +37,11 @@ COSMETIC means "no difference that matters was found in the record", never "safe
 19. "Justified" and "needless" are readings by an AI. No person has checked them.
 20. The rules were tuned on the 79 development pairs, and after the review also on its 403 pairs. Results on both are optimistic. Held-out pairs were not opened.
 21. By tools, 40 of 54 ordinary updates ask something; with the server findings it is 49 of 54.
+
+## Found after the held-out run
+- **Hints written as an object are not read.** For `@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True))` the scan records the default hints, as if the server had
+  said nothing. So a false "read-only" claim in this form is not reported, and `--strict` asks about a tool that is in fact read-only. Hints written as a dictionary and
+  hints in `tools.json` are read. The scanner is frozen for the held-out result, so this is written down and not changed. [tested, 28 Dec 2026]
+- **Two tools with the same name in one program.** If a program offers `read_file` over MCP and also has an internal assistant tool called `read_file`, the scan can record the
+  wrong one. This is why the held-out pair code-graph-rag 0.0.345 was missed. [seen in the held-out run]
+- **Combined score.** `plumbline/fusion` is used by the experiments E5 to E7 only, not by scanner, proxy or dashboard. [by design]

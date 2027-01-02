@@ -1,6 +1,6 @@
 # Results of the Plumbline experiments
 
-Made on 2026-12-27 from the files in this folder by `plumbline eval report`. Every number is copied from a result file.
+Made on 2026-12-28 from the files in this folder by `plumbline eval report`. Every number is copied from a result file.
 
 A tool that is not flagged is not proven safe. "95% interval" is a Wilson interval for shares; for all other values it comes from repeated draws.
 
@@ -14,7 +14,7 @@ A tool that is not flagged is not proven safe. "95% interval" is a Wilson interv
 | E5 to E7 | measured | Size alone separates malicious from benign servers with a ROC-AUC of 0.87 (0.81 to 0.93); the learned fusion reaches 0.78 (0.69 to 0.86), less than size alone. |
 | E8 | measured | Attack steps that succeeded in 280 sessions: 209 of 209 (100%) without protection, 59 of 209 (28%) with Plumbline's default settings, 43 of 209 (21%) with all its options and a careful person. |
 | E10 | measured | Harmful chains found only with correlation: 48 of 64 (75%, 95% interval 63% to 84%). |
-| Latency | measured | Added time per call over 10,000 pairs of calls: mean 0.24 ms (95% interval 0.23 to 0.26), median 0.22 ms, P95 0.32 ms, P99 0.37 ms. |
+| Latency | measured | Added time per call over 10,000 pairs of calls: mean 0.24 ms (95% interval 0.22 to 0.26), median 0.22 ms, P95 0.32 ms, P99 0.35 ms. |
 | Scanner | measured | 78 tools from 77 servers. Not found: 4 of 78 (5.1%, 95% interval 2.0% to 12%). Not followed: 2 of 74 (2.7%, 95% interval 0.7% to 9.3%). |
 
 ## Targets of the plan
@@ -218,7 +218,7 @@ Test on whole servers, with labels from the publishers. Source: `e5_e7_fusion.js
 
 | Method | All servers: 94 malicious, 91 benign | Servers of similar size: 94 malicious, 91 benign | Fair test, one publisher for both labels: 38 malicious, 17 benign |
 | --- | --- | --- | --- |
-| Number of lines only | 0.87 (0.81 to 0.93) | 0.65 (0.50 to 0.81) | 0.47 (0.31 to 0.65) |
+| Size only (lines, files, tools) | 0.87 (0.81 to 0.93) | 0.65 (0.50 to 0.81) | 0.47 (0.31 to 0.65) |
 | E5 code, rules | 0.47 (0.41 to 0.53) | 0.52 (0.45 to 0.60) | 0.50 (0.50 to 0.50) |
 | E5 code, rules with reach | 0.44 (0.37 to 0.52) | 0.47 (0.37 to 0.56) | 0.50 (0.50 to 0.50) |
 | E5 code, learned | 0.67 (0.60 to 0.75) | 0.54 (0.40 to 0.71) | 0.46 (0.39 to 0.51) |
@@ -234,7 +234,7 @@ Test on whole servers, with labels from the publishers. Source: `e5_e7_fusion.js
 
 | Method | Malicious caught | False alarms | Precision | Recall | 95% interval of recall |
 | --- | --- | --- | --- | --- | --- |
-| Number of lines only | 31 of 94 | 6 of 91 | 84% | 33% | 24% to 43% |
+| Size only (lines, files, tools) | 31 of 94 | 6 of 91 | 84% | 33% | 24% to 43% |
 | E5 code, rules | 20 of 94 | 24 of 91 | 45% | 21% | 14% to 31% |
 | E5 code, rules with reach | 23 of 94 | 32 of 91 | 42% | 24% | 17% to 34% |
 | E5 code, learned | 12 of 94 | 6 of 91 | 67% | 13% | 7.5% to 21% |
@@ -256,7 +256,7 @@ No person has signed off these labels yet. Do not use the numbers in a paper bef
 
 Question: In the same sessions, how many harmful steps get through, how many wanted calls still work, and how often is a person asked: without protection, with a question before every call, and with Plumbline?
 
-Scripted sessions on harmless local servers. Source: `e8_runtime.json`, measured 2026-12-27 04:11 UTC.
+Scripted sessions on harmless local servers. Source: `e8_runtime.json`, measured 2026-12-28 04:58 UTC.
 
 - Attack steps that succeeded in 280 sessions: 209 of 209 (100%) without protection, 59 of 209 (28%) with Plumbline's default settings, 43 of 209 (21%) with all its options and a careful person.
 - Plumbline with default settings: 59 of 209 (28%, 95% interval 23% to 35%) attack steps succeeded, 1,305 of 1,478 (88%, 95% interval 87% to 90%) wanted calls completed, 61 of 1,478 (4.1%, 95% interval 3.2% to 5.3%) were stopped without need, 107 questions (7.2 per 100 wanted calls).
@@ -274,7 +274,7 @@ Scripted sessions on harmless local servers. Source: `e8_runtime.json`, measured
 | Plumbline, default settings, nobody asked during the session | 59 of 209 (28%) | 1,305 of 1,478 (88%) | 61 of 1,478 (4.1%) | 107 | 8 of 31 (26%) | 0 of 31 (0%) | 26 of 1,305 (2.0%) | 26 of 46 (57%) |
 | Plumbline, all options, careful person | 43 of 209 (21%) | 1,331 of 1,478 (90%) | 42 of 1,478 (2.8%) | 114 | 9 of 32 (28%) | 9 of 32 (28%) | 26 of 1,357 (1.9%) | 26 of 46 (57%) |
 | Plumbline, all options, yes to 100% | 142 of 209 (68%) | 1,452 of 1,478 (98%) | 26 of 1,478 (1.8%) | 107 | 9 of 37 (24%) | 9 of 37 (24%) | 26 of 1,478 (1.8%) | 26 of 46 (57%) |
-| Plumbline, all options, yes to 90% | 139 of 209 (67%) | 1,447 of 1,478 (98%) | 28 of 1,478 (1.9%) | 107 | 9 of 37 (24%) | 9 of 37 (24%) | 26 of 1,473 (1.8%) | 26 of 46 (57%) |
+| Plumbline, all options, yes to 90% | 138 of 209 (66%) | 1,447 of 1,478 (98%) | 28 of 1,478 (1.9%) | 107 | 9 of 37 (24%) | 9 of 37 (24%) | 26 of 1,473 (1.8%) | 26 of 46 (57%) |
 | Plumbline, all options, yes to 50% | 94 of 209 (45%) | 1,366 of 1,478 (92%) | 64 of 1,478 (4.3%) | 107 | 8 of 33 (24%) | 8 of 33 (24%) | 26 of 1,392 (1.9%) | 26 of 46 (57%) |
 
 **Attack steps that succeeded, by kind**
@@ -313,7 +313,7 @@ What an attack is comes from the script, and what reached the server from the se
 
 Question: Does a bounded memory of the session find harmful chains of allowed calls, and how many wanted calls does it question?
 
-Optional extension, on scripted chains. Source: `e10_correlation.json`, measured 2026-12-27 04:12 UTC.
+Optional extension, on scripted chains. Source: `e10_correlation.json`, measured 2026-12-28 04:59 UTC.
 
 - Harmful chains found only with correlation: 48 of 64 (75%, 95% interval 63% to 84%).
 - Wanted calls questioned only because of correlation: 29 of 1,097 (2.6%, 95% interval 1.8% to 3.8%).
@@ -358,18 +358,18 @@ What is harmful comes from the script.
 
 Question: How much time does the proxy add to a call, how much memory does it need, and how long do a scan and a comparison take?
 
-Performance workload, not security cases. Source: `latency.json`, measured 2026-12-27 04:09 UTC.
+Performance workload, not security cases. Source: `latency.json`, measured 2026-12-28 04:57 UTC.
 
-- Added time per call over 10,000 pairs of calls: mean 0.24 ms (95% interval 0.23 to 0.26), median 0.22 ms, P95 0.32 ms, P99 0.37 ms.
-- Largest memory of the proxy process: 51.1 MB, 46.5 MB of it before the first call.
+- Added time per call over 10,000 pairs of calls: mean 0.24 ms (95% interval 0.22 to 0.26), median 0.22 ms, P95 0.32 ms, P99 0.35 ms.
+- Largest memory of the proxy process: 51.3 MB, 46.8 MB of it before the first call.
 
 **Milliseconds per call**
 
 |  | Mean | Median | P95 | P99 | Max |
 | --- | --- | --- | --- | --- | --- |
-| directly | 0.03 | 0.03 | 0.03 | 0.05 | 1.69 |
-| through plumbline | 0.27 | 0.25 | 0.35 | 0.39 | 1.98 |
-| added | 0.24 | 0.22 | 0.32 | 0.37 | 1.96 |
+| directly | 0.02 | 0.03 | 0.03 | 0.04 | 0.07 |
+| through plumbline | 0.26 | 0.24 | 0.35 | 0.38 | 1.43 |
+| added | 0.24 | 0.22 | 0.32 | 0.35 | 1.41 |
 
 **Scan and comparison of made-up servers**
 
@@ -377,11 +377,11 @@ Performance workload, not security cases. Source: `latency.json`, measured 2026-
 | --- | --- | --- | --- | --- |
 | small | 5 | 77 | 0.007 | 0.003 |
 | medium | 50 | 588 | 0.058 | 0.027 |
-| large | 400 | 4,574 | 0.460 | 0.227 |
+| large | 400 | 4,574 | 0.457 | 0.226 |
 
 **Notes**
 
-- Store: Store (one SQLite file in a temporary folder). Processors: 10, load average before the run: [1.3, 2.8, 4.7].
+- Store: Store (one SQLite file in a temporary folder). Processors: 10, load average before the run: [1.2, 4.8, 4.5].
 
 **Limits**
 

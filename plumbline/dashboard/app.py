@@ -27,6 +27,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from plumbline.causes import causes
 from plumbline.common.protocols import Service
 from plumbline.dashboard import wording
 from plumbline.dashboard.activity import FILTERS, MAX_EVENTS, activity
@@ -82,6 +83,7 @@ class DecisionRequest(BaseModel):
     reason: str = Field(default="", max_length=500)
     confirmed: bool = False                 # required when several tools are approved at once
     question: int | None = None             # a yes to this one question, not to the tool
+    cause: str | None = Field(default=None, max_length=64)      # these tools wait because of this one change, and get one answer
 
 
 class DashboardServer(ThreadingHTTPServer):
@@ -124,7 +126,7 @@ class DashboardServer(ThreadingHTTPServer):
             raise Refused(HTTPStatus.BAD_REQUEST, "Approving several tools at once needs a second confirmation.")
         if len(set(names)) != len(names):
             raise Refused(HTTPStatus.BAD_REQUEST, "The same tool is listed twice.")
-        if len(names) > 1 and (not yes or request.question is not None):
+        if len(names) > 1 and (not yes and request.cause is None or request.question is not None):
             raise Refused(HTTPStatus.BAD_REQUEST, "Deny tools and answer questions one at a time. Nothing was saved.")
         if request.question is not None and not yes:
             raise Refused(HTTPStatus.BAD_REQUEST, "To say no, deny the tool. Nothing was saved.")
@@ -132,9 +134,13 @@ class DashboardServer(ThreadingHTTPServer):
             for _ in range(MAX_LOOKS):
                 snapshot = Snapshot(self.service, self.records, request.server, request.version)
                 self._check(request, snapshot)
+                if request.cause is not None and not any(cause.key == request.cause and set(cause.tools) == set(names) for cause in causes(self.service, request.server, request.version)):
+                    raise Refused(HTTPStatus.CONFLICT, "These tools no longer wait for the same reason. Nothing was saved. Look at the current state and decide again.")
                 common = {"by": "user", "reason": request.reason.strip(), "seen": [found.request_id for name in names for found in snapshot.open(name)]}
                 try:
-                    if yes and request.question is None:
+                    if request.cause is not None:
+                        self.service.decide_together(request.server, request.version, names, request.decision, **common)
+                    elif yes and request.question is None:
                         self.service.approve_version(request.server, request.version, names, **common)
                     else:
                         self.service.decide(request.server, request.version, names[0], request.decision, request_id=request.question, **common)

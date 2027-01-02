@@ -72,7 +72,8 @@ started at all until you decide, because that code runs before any call could be
 | Option of `run` | Effect |
 | --- | --- |
 | `--approval-timeout 60` | A stopped call waits up to 60 seconds for your decision. |
-| `--keep-limits` | A stopped tool may still run inside the folder or list it was approved with. |
+| `--keep-limits` | A stopped tool may still run inside the folder or list it was approved with. Only the arguments of the call are checked. |
+| `--approved-limits` | New, macOS only. A stopped tool may run in a locked copy of the server that reaches no more than the approved version could. If it tries to, you are asked and told what it tried. An experiment: no tool of the real packages we measured qualifies yet, see [docs_src/approved_limits.md](docs_src/approved_limits.md). |
 | `--withhold-flagged` | Results whose text looks like an instruction to the assistant are held back. |
 | `--correlate` | Ask when one session reads something and then sends it. |
 | `--strict` | Ask before every call that is not confirmed to be read-only. |
@@ -111,6 +112,8 @@ never approve a tool or lower a grade.
 | `plumbline diff SERVER_ID FOLDER` | Compares an update with what you approved. `--details` shows both sides. |
 | `plumbline status`, `history`, `requests` | What may run, every version and decision, and calls that wait for you. |
 | `plumbline decide SERVER_ID TOOL approve` | Decides one tool, `deny` refuses it. `--request N` answers one single question. The tool `'*'` stands for start-up code and dependencies; denying it stops the whole version. |
+| `plumbline causes SERVER_ID` | Stopped tools that wait because of the same change. |
+| `plumbline decide-cause SERVER_ID CAUSE approve` | One answer, or `deny`, for all tools of one cause. It is stored for each tool. |
 | `plumbline run --server-id ID -- COMMAND` | Starts a server behind the proxy. |
 | `plumbline dashboard` | Shows everything in the browser, on this computer only. |
 | `plumbline events`, `sessions` | What the proxy decided. |
@@ -146,7 +149,9 @@ these numbers in a paper before that. All results: [reports/SUMMARY.md](reports/
 - **Resources and prompts** of a server pass through and are logged. Their text is scanned, but versions are not compared.
 - **The first approval is your judgement.** Plumbline compares with what you approved. If that version was already bad, only the
   scan warnings point to it.
-- **Tested on macOS.** The project has a test set-up for Linux and Windows that has not been run yet. No commercial MCP client
+- **The locked copies need macOS**, and no server built with the official MCP library was tried in one yet. On other systems a stopped tool
+  stays stopped.
+- **Tested on macOS, Linux and Windows** up to 27 December 2026; what was added later was tested on macOS only. No commercial MCP client
   has been tried; the tests use a client written for this project.
 
 ## Safety of the project itself
@@ -164,8 +169,10 @@ for the experiments, as text and only when you call it.
 | `plumbline/update` | Compares two versions and grades the difference |
 | `plumbline/store`, `service.py` | Versions, decisions and the rules for what may run |
 | `plumbline/proxy`, `policy` | Sits between client and server and enforces the decisions |
+| `plumbline/confine` | Locked copies of a server for stopped tools (`--approved-limits`) |
+| `plumbline/causes.py` | Puts stopped tools with the same reason together |
 | `plumbline/dashboard`, `cli` | Browser and command line |
-| `plumbline/ml`, `fusion` | Text model and combined risk score |
+| `plumbline/ml`, `fusion` | Text model; combined score (experiments only) |
 | `plumbline/corpus`, `attacks`, `evalkit` | Test data, scripted attacks and experiments |
 | `fixtures` | Harmless servers and version pairs written for this project |
 | `docs_src` | Evaluation rules and the guide for labelling |

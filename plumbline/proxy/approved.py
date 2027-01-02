@@ -11,6 +11,8 @@ from typing import Any, Literal
 
 from plumbline.common.protocols import Service
 from plumbline.common.schemas import ToolState, UpdateDiffReport, VersionRecord
+from plumbline.confine.limits import Limits, NoLimits
+from plumbline.confine.limits import limits as approved_limits
 from plumbline.policy import limits
 from plumbline.policy.engine import worst
 from plumbline.proxy.definitions import Change, TooDeep, Tool, changes, contradictions, parameters, same, tool_digest, unseen_texts, worth_showing
@@ -214,6 +216,18 @@ class Approved:
             if problem:
                 return "outside", problem
         return "inside", ""
+
+    def confined(self, name: str, source: Path) -> Limits:
+        """What a stopped tool may reach while it waits: what its approved version could. Raises NoLimits if that is not enough."""
+        with self._lock:
+            if len(self._running) != 1:
+                raise NoLimits("the code changed while the server was running")
+            version = self._running[0]
+            state, diff = version.states.get(name), version.diff.tool(name) if version.diff else None
+            if state is None or state.status != "stopped" or diff is None or state.approved_version is None or diff.baseline_version != state.approved_version:
+                raise NoLimits("there is no approved version of this tool to take limits from")
+            old, new = (self.service.profile(self.server_id, number) for number in (state.approved_version, version.version_id))
+            return approved_limits(old.tool(name) if old else None, new.tool(name) if new else None, diff, version.diff.server_findings, source)
 
     def operations(self, name: str) -> set[str]:
         """What the scan found this tool doing. Empty also when the scan could not tell."""

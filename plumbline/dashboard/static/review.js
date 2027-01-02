@@ -28,6 +28,7 @@ function head(data, tool) {
       h("li", { "aria-current": "page" }, title))),
     h("h1", { tabindex: "-1" }, data.headline),
     data.detail ? h("p", { class: "lead-text" }, data.detail) : null,
+    data.causes.length ? h("p", { class: "lead-text", "data-key": "causes" }, `Counting tools that wait because of the same change once, this is ${plural(data.questions, "question")}.`) : null,
     data.server_note ? h("p", { class: "callout", "data-tone": "ask" }, icon("review"), h("span", null, h("strong", null, "Look at the name of this server. "), data.server_note)) : null,
     data.mode === "not_compared" ? h("p", { class: "callout", "data-tone": "ask" }, icon("review"), h("span", null, h("strong", null, "Not compared yet. "), "This version was scanned but not compared with the approved one, so nothing may run.")) : null,
     wholeWaits ? h("p", { class: "callout", "data-tone": "ask" }, icon("server"), h("span", { class: "grow" }, h("strong", null, "The whole server waits, too. "), `${data.whole.headline}. This can affect every tool.`),
@@ -88,8 +89,17 @@ function detail(data, tool, ui) {
       tool.evidence ? evidence(tool.evidence) : null,
       tool.definition ? flagged(tool.definition) : null,
       tool.questions?.length ? questions(tool, ui) : null,
+      shared(data, tool),
       tool.disclosure ? h("p", { class: "disclosure" }, icon(tool.disclosure_kind === "described" ? "seen" : "hidden"), h("span", null, tool.disclosure)) : null),
     removed ? null : [compare(tool), found(tool), ownWords(tool), unseen(tool), decide(data, tool, ui)]);
+}
+
+/** The same change stops other tools, too: offer one answer for all of them. */
+function shared(data, tool) {
+  const cause = data.causes.find((item) => item.tools.includes(tool.tool));
+  if (!cause) return null;
+  return h("p", { class: "callout", "data-tone": "plumb", "data-key": "cause" }, icon("server"), h("span", { class: "grow" }, h("strong", null, `The same change stops ${plural(cause.tools.length, "tool")}. `), "Plumbline found exactly the same in each of them."),
+    h("button", { type: "button", class: "button button-small", "data-action": "cause", "data-cause": cause.key }, `Decide about all ${number(cause.tools.length)}…`));
 }
 
 /** Texts in the definition that read like an instruction, with their place. They are marked again where they stand. */
@@ -296,6 +306,25 @@ function decide(data, tool, ui) {
         tool.group !== "denied" ? button("denied", tool.group === "asked" ? "Deny the tool" : first ? "Deny the whole server" : waiting ? "Deny" : "Deny after all", tool.group === "blocked" ? "button-strong" : waiting ? "button-line" : "button-plain") : null,
         tool.group === "blocked" ? button("approved", "Approve anyway", "button-line") : tool.group === "review" && !first ? button("approved", "Approve", "button-line") : tool.group === "denied" ? button("approved", "Approve after all", "button-plain") : null,
         !waiting && next ? h("a", { class: "button button-strong", "data-key": "next", href: link("review", { server: data.server, version: data.version, tool: next.id }) }, h("span", null, "Next: ", h("bdi", null, next.label)), icon("next")) : null)));
+}
+
+/** One answer for every tool that waits because of one change. It shows what changed and names every tool. */
+export function causeDialog(data, key) {
+  const cause = data.causes.find((item) => item.key === key);
+  if (!cause) return h("p", null, "These tools no longer wait for the same reason.");
+  const rows = data.tools.filter((row) => cause.tools.includes(row.id));
+  return h("form", { method: "dialog", class: "several", "data-cause": cause.key },
+    h("h2", { id: "several-title" }, `One change, ${plural(rows.length, "tool")}`),
+    h("ul", { class: "plain" }, cause.texts.map((text) => h("li", null, rich(text))), cause.more_texts ? h("li", null, more(cause.more_texts, "more finding")) : null),
+    h("p", { class: "quiet" }, "Changed code: ", cause.changed.map((name, place) => [place ? ", " : "", code(name)]), cause.more_changed ? ` and ${number(cause.more_changed)} more` : null, ". The same code can matter more in one tool than in another, so look at the names."),
+    h("ul", { class: "tick-list" }, rows.map((row) => h("li", { "data-tool": row.id, "data-stamp": row.stamp }, icon(row.group), h("span", null, h("bdi", { class: "tool-name" }, row.label), nameNote(row))))),
+    data.whole?.accepts ? h("p", null, `If you approve, you also accept ${data.whole.accepts}.`) : null,
+    h("label", { class: "field" }, h("span", null, "Reason (optional)"), h("input", { type: "text", name: "reason", maxlength: "500", autocomplete: "off" })),
+    h("p", { class: "form-error", role: "alert" }),
+    h("div", { class: "dialog-buttons" },
+      h("button", { type: "button", class: "button button-line", "data-action": "close" }, "Cancel"),
+      h("button", { type: "button", class: "button button-line", "data-action": "confirm-cause", "data-decision": "approved" }, `Approve all ${number(rows.length)}`),
+      h("button", { type: "button", class: "button button-strong", "data-action": "confirm-cause", "data-decision": "denied" }, `Deny all ${number(rows.length)}`)));
 }
 
 /** The second confirmation. Lists every name; blocked tools start unticked, so approving one is always a choice of its own. */

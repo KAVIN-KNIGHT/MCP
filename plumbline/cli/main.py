@@ -17,6 +17,7 @@ from typing import Annotated
 import typer
 from typer.core import TyperGroup
 
+from plumbline.causes import causes as shared_causes
 from plumbline.cli import extras, show
 from plumbline.cli.render import clean, command, count, listing, name, path_option, say, say_json, when
 from plumbline.common.features import extract_fusion_features
@@ -299,6 +300,46 @@ def decide(server_id: ServerId, tool: Annotated[str, typer.Argument(metavar="TOO
         say(f"Still stopped in this version: {listing(item.tool for item in left)}." if left else "No tool of this version is waiting for a decision.")
 
 
+@app.command()
+def causes(server_id: ServerId, version: Version = None, db: Db = None, as_json: AsJson = False):
+    """Stopped tools that wait because of the same change, so that one answer is enough for them."""
+    with _service(db) as service:
+        chosen = version or _latest(service, server_id)
+        found, waiting = shared_causes(service, server_id, chosen), _waiting(service.states(server_id, chosen).values())
+        if as_json:
+            say_json({"version_id": chosen, "stopped": len(waiting), "causes": [{"key": item.key, "grade": item.grade, "tools": item.tools, "changed": item.changed, "findings": [finding.model_dump() for finding in item.findings]} for item in found]})
+        else:
+            show.causes(server_id, chosen, found, len(waiting), service.profile(server_id, chosen), _accepts_around(service, server_id, chosen), _db(db))
+
+
+def _accepts_around(service: PlumblineService, server_id: str, version: int) -> str:
+    """What a yes to any tool accepts as well, when something that affects the whole server waits."""
+    whole = service.server_state(server_id, version)
+    if whole.status != "stopped" or whole.approved_version is None:
+        return ""
+    return f"A yes also accepts the start-up code and dependencies for these tools. They run as soon as the server starts: {' '.join(map(show.sentence, whole.reasons))}"
+
+
+@app.command("decide-cause")
+def decide_cause(server_id: ServerId, cause: Annotated[str, typer.Argument(metavar="CAUSE", help="As shown by plumbline causes. It names exactly the tools listed there.")],
+                 answer: Annotated[Answer, typer.Argument(metavar="approve|deny")], version: Version = None, reason: Reason = "", by: By = "user", db: Db = None):
+    """Approve or deny every tool that waits because of one change. The answer is stored for each tool."""
+    with _service(db) as service:
+        chosen = version or _latest(service, server_id)
+        pending, around = service.pending(server_id), _accepts_around(service, server_id, chosen)     # first: a question that arrives later was not seen
+        found = next((item for item in shared_causes(service, server_id, chosen) if item.key == cause), None)
+        if found is None:
+            raise InvalidInput(f"Version {chosen} has no such cause now. Something may have changed since you looked. See: {command('causes', server_id, '--version', chosen)}")
+        seen = [item.request_id for item in pending if item.version_id == chosen and item.tool in found.tools]
+        decision = "approved" if answer is Answer.approve else "denied"
+        service.decide_together(server_id, chosen, found.tools, decision, by=by, reason=reason, seen=seen)
+        say(f"{decision.capitalize()} in version {chosen} of {name(server_id)}: {', '.join(map(name, found.tools))}.")
+        if around and answer is Answer.approve:
+            say(around)
+        left = _waiting(service.states(server_id, chosen).values())
+        say(f"Still stopped in this version: {listing(item.tool for item in left)}." if left else "No tool of this version is waiting for a decision.")
+
+
 def _asked(service: PlumblineService, server_id: str, tool: str, version: int | None, number: int) -> ApprovalRequest:
     item = service.request(number)
     if item is None or (item.server_id, item.tool) != (server_id, tool) or version not in (None, item.version_id):
@@ -330,18 +371,21 @@ def run(command: Annotated[list[str], typer.Argument(metavar="-- COMMAND...", he
         source: Annotated[Path | None, typer.Option("--source", help="Folder with the server's code. Default: the last command argument, if it is a folder.")] = None,
         approval_timeout: Annotated[float, typer.Option("--approval-timeout", min=0, help="Seconds a stopped call may wait for your decision.")] = 0,
         keep_limits: Annotated[bool, typer.Option("--keep-limits", help="Run a stopped tool inside the folder or list it was approved with.")] = False,
+        approved_limits: Annotated[bool, typer.Option("--approved-limits", help="Run a stopped tool in a locked copy of the server that reaches no more than the approved version could. Only for tools that read files or reach nothing; macOS only.")] = False,
         withhold_flagged: Annotated[bool, typer.Option("--withhold-flagged", help="Hold back results whose text looks like an attack.")] = False,
         correlate: Annotated[bool, typer.Option("--correlate", help="Ask when calls of one session form a risky chain.")] = False,
         strict: Annotated[bool, typer.Option("--strict", help="Ask before every call that is not confirmed to be read-only.")] = False,
         db: Db = None):
     """Start a server behind the proxy. Standard output carries only the protocol."""
     from plumbline.proxy.source import find_source
+    if keep_limits and approved_limits:
+        raise InvalidInput("Choose one of --keep-limits and --approved-limits. The first looks at the arguments of a call only, the second at what the tool does.")
     db = _database(db)
     _check_place(db, find_source(command, source))
     _check_exists(db)
     from plumbline.proxy.stdio import run_stdio
     policy = PolicyConfig(approval_timeout_s=approval_timeout, keep_limits=keep_limits, response_action="withhold" if withhold_flagged else "log", correlation=correlate, prompt_unverified=strict)
-    raise typer.Exit(run_stdio(command, server_id, db, source=source, policy=policy, text_scorer=shipped_text_scorer()))
+    raise typer.Exit(run_stdio(command, server_id, db, source=source, policy=policy, text_scorer=shipped_text_scorer(), **({"approved_limits": True} if approved_limits else {})))
 
 
 @app.command()

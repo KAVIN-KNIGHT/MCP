@@ -25,6 +25,7 @@ class Call:
     subject: str = ""                                           # which definition or which call, as the store knows it
     codes: frozenset[str] = frozenset()                         # the questions shown; a yes covers these and no others
     reasons: list[str] = field(default_factory=list)            # shown with the question
+    note: list[str] = field(default_factory=list)               # what a run inside limits found out, for the question about the tool
     request_id: int | None = None
     asked_at: float = 0
 
@@ -75,15 +76,17 @@ class WaitingRoom:
         self._closed = False
         self._thread: threading.Thread | None = None
 
-    def add(self, call: Call) -> None:
+    def add(self, call: Call) -> bool:
+        """False when nobody is asked any more, because the session is ending."""
         with self._change:
             if self._closed:
-                return
+                return False
             self._arrived.append(call)
             self._change.notify_all()
             if self._thread is None:
                 self._thread = threading.Thread(target=self._run, name="plumbline-approvals", daemon=True)
                 self._thread.start()
+            return True
 
     def cancel(self, request: Any) -> None:
         """The client does not want this call any more. A question about this call alone is withdrawn with it."""
