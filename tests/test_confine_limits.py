@@ -1,4 +1,5 @@
 """When may a stopped tool run inside its approved limits? Real scans and real comparisons of small servers."""
+import os
 import tempfile
 from pathlib import Path
 
@@ -7,6 +8,9 @@ import pytest
 from plumbline.confine.limits import Limits, NoLimits, limits
 from plumbline.static.scanner import scan_files
 from plumbline.update.compare import Baseline, compare_versions
+
+# Limits are only used where there is a sandbox, and that is macOS. Folders such as /srv are no full paths on Windows.
+posix = pytest.mark.skipif(os.name == "nt", reason="Limits are not used on Windows")
 
 HEAD = '''
 import os, subprocess, tempfile
@@ -36,6 +40,7 @@ def judged(old: str, new: str, source: Path = Path("/srv/app/server")) -> Limits
     return limits(before.tool(name), after.tool(name), report.tool(name), report.server_findings, source)
 
 
+@posix
 def test_a_lost_folder_check_is_made_up_for():
     assert judged(READ, GONE) == Limits(folders=("/srv/app/server/notes",))
 
@@ -85,13 +90,14 @@ SETTINGS = 'Path(__file__).resolve().parent / "notes"'
     (READ, GONE.replace('"""Read"""', '"""Read any note"""')), (READ, GONE.replace("name: str)", "name: str, all: bool = False)")),
     # The folder is not known, or limits nothing.
     (READ.replace(SETTINGS, 'Path(os.environ["NOTES"])'), GONE.replace(SETTINGS, 'Path(os.environ["NOTES"])')),
-    (READ.replace(SETTINGS, 'Path("/")'), GONE.replace(SETTINGS, 'Path("/")')), (READ.replace(SETTINGS, f'Path("{Path.home()}")'), GONE.replace(SETTINGS, f'Path("{Path.home()}")')),
+    (READ.replace(SETTINGS, 'Path("/")'), GONE.replace(SETTINGS, 'Path("/")')), (READ.replace(SETTINGS, f'Path("{Path.home().as_posix()}")'), GONE.replace(SETTINGS, f'Path("{Path.home().as_posix()}")')),
 ])
 def test_everything_else_waits_for_a_person(old, new):
     with pytest.raises(NoLimits):
         judged(old, new)
 
 
+@posix
 def test_a_tool_that_listed_names_gets_the_names_only():
     found = judged(tool(LISTED, ""), tool("print(1)\nPath('/tmp/x').write_text('x')\n" + LISTED, ""))
     assert found.folders == found.files == () and found.lists == ("/srv/app/server/notes",)
